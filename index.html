@@ -2433,10 +2433,12 @@
                     lightBright.value = v; setSliderBackground(lightBright, '#4361EE');
                     document.getElementById('light-bright-val').textContent = v + '%';
                     if (on) lightStatus.textContent = `${v}% | Living Room`;
+                    syncDemoRoom();
                 }, bright);
                 demoAnimateNumber(() => parseInt(lightTemp.value, 10) || 0, (v) => {
                     lightTemp.value = v; setSliderBackground(lightTemp, '#F4D03F');
                     document.getElementById('light-temp-val').textContent = demoTempKFromPct(v) + 'K';
+                    syncDemoRoom();
                 }, demoTempPctFromK(tempK));
                 updateAppDemoUI();
             }
@@ -2519,7 +2521,7 @@
             // ==========================================
             const demoScenes = {
                 home:  { vi: 'Về nhà',  en: 'Home',  light: { on: true,  bright: 80, tempK: 3000 }, curtain: 80,  ac: { on: true,  temp: 25 } },
-                movie: { vi: 'Xem phim', en: 'Movie', light: { on: true,  bright: 20, tempK: 2700 }, curtain: 0,   ac: { on: true,  temp: 24 } },
+                movie: { vi: 'Xem phim', en: 'Movie', light: { on: true,  bright: 15, tempK: 2700 }, curtain: 0,   ac: { on: true,  temp: 24 } },
                 sleep: { vi: 'Đi ngủ',  en: 'Sleep', light: { on: false, bright: 0,  tempK: 2700 }, curtain: 0,   ac: { on: true,  temp: 26 } },
                 away:  { vi: 'Rời nhà', en: 'Away',  light: { on: false, bright: 0,  tempK: 2700 }, curtain: 0,   ac: { on: false, temp: 25 } }
             };
