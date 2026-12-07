@@ -160,6 +160,45 @@
            min-h-screen, tạo vùng trống lớn sau footer. */
         #product-detail-page.page-hidden { position: absolute !important; }
         .v4-demo-label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #374151; margin-bottom: 6px; padding: 0 4px; }
+        /* v4.1 demo đầy: phòng phản ứng trực quan theo điều khiển (chỉ CSS overlay
+           trên ảnh demo-can-ho.jpg có sẵn, không cần ảnh mới). */
+        #demo-light-overlay, #demo-dark-overlay { transition: opacity 1s ease, background-color 1s ease; pointer-events: none; }
+        #demo-curtain-left, #demo-curtain-right { transition: width 0.9s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none;
+            background: repeating-linear-gradient(90deg, rgba(71, 85, 105, 0.92) 0 14px, rgba(100, 116, 139, 0.92) 14px 28px); }
+        #demo-airflow { opacity: 0; transition: opacity 0.8s ease; pointer-events: none; }
+        #demo-airflow.on { opacity: 1; }
+        #demo-airflow span { display: block; height: 3px; border-radius: 999px; margin: 14px 0;
+            background: linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.95), transparent);
+            background-size: 200% 100%; animation: demo-airflow-move 2.2s linear infinite; }
+        #demo-airflow span:nth-child(2) { animation-delay: 0.5s; margin-left: 18px; }
+        #demo-airflow span:nth-child(3) { animation-delay: 1s; margin-left: 8px; }
+        @keyframes demo-airflow-move { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        .demo-scene-btn, .demo-preset-btn { min-height: 44px; border-radius: 14px; font-weight: 700; font-size: 13px;
+            background: rgba(255, 255, 255, 0.5); border: 1px solid rgba(255, 255, 255, 0.8); color: #1f2937;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+            padding: 8px 6px; cursor: pointer; transition: all 0.25s ease; line-height: 1.25; }
+        .demo-scene-btn small, .demo-preset-btn small { font-size: 11px; font-weight: 600; color: #4b5563; }
+        .demo-scene-btn:hover, .demo-preset-btn:hover { background: rgba(255, 255, 255, 0.85); transform: translateY(-1px); }
+        .demo-scene-btn.active, .demo-preset-btn.active { background: linear-gradient(135deg, rgba(90, 146, 230, 0.92), rgba(59, 118, 214, 0.85));
+            color: #fff; border-color: rgba(255, 255, 255, 0.45); box-shadow: 0 6px 20px rgba(90, 146, 230, 0.4); }
+        .demo-scene-btn.active small, .demo-preset-btn.active small { color: rgba(255, 255, 255, 0.85); }
+        #demo-tour-progress { transition: width 0.2s linear; }
+        .demo-product-link { font-size: 12px; font-weight: 700; color: #2563eb; background: none; border: none;
+            padding: 0; cursor: pointer; text-align: left; }
+        .demo-product-link:hover { text-decoration: underline; }
+        .demo-adaptive-toggle { width: 48px; height: 28px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.5); position: relative; cursor: pointer; flex-shrink: 0; transition: background 0.3s ease; }
+        .demo-adaptive-toggle::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+            border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); transition: left 0.3s ease; }
+        .demo-adaptive-toggle[aria-checked="true"] { background: #4361EE; }
+        .demo-adaptive-toggle[aria-checked="true"]::after { left: 23px; }
+        #light-temp { background: linear-gradient(to right, #f59e0b, #fef3c7 50%, #dbeafe) !important; }
+        /* v4.1 mobile: panel demo thành tấm trượt ở dưới, ảnh phòng vẫn thấy rõ phía trên. */
+        @media (max-width: 768px) {
+            #demo .demo-frame { flex-direction: column; justify-content: flex-end; align-items: stretch; padding: 12px; min-height: 760px; }
+            #demo .demo-panel { max-width: 100%; margin-left: 0; }
+            #demo-room-summary { max-width: calc(100% - 24px); }
+        }
         details.v4-faq summary { cursor: pointer; list-style: none; }
         details.v4-faq summary::-webkit-details-marker { display: none; }
         .page-hidden { opacity: 0; pointer-events: none; position: absolute; top: 0; left: 0; width: 100%; transform: translateY(16px); visibility: hidden; }
@@ -349,11 +388,36 @@
                     <p class="lang-text text-gray-700 max-w-2xl mx-auto text-lg font-medium" data-vi="Giao diện điều khiển ứng dụng chuẩn Apple Home. Hãy thử bật/tắt và kéo các thanh trượt bên dưới." data-en="Apple Home standard control interface. Try toggling and sliding the controls below.">Giao diện điều khiển ứng dụng chuẩn Apple Home. Hãy thử bật/tắt và kéo các thanh trượt bên dưới.</p>
                 </div>
 
-                <div class="relative w-full rounded-[48px] overflow-hidden shadow-[0_30px_60px_-15px_rgba(0,0,0,0.3)] min-h-[600px] md:min-h-[750px] flex items-center p-6 md:p-12 group border-[8px] border-white/40 bg-white/20 backdrop-blur-sm">
+                <div class="demo-frame relative w-full rounded-[48px] overflow-hidden shadow-[0_30px_60px_-15px_rgba(0,0,0,0.3)] min-h-[600px] md:min-h-[750px] flex items-center p-6 md:p-12 group border-[8px] border-white/40 bg-white/20 backdrop-blur-sm">
                     <img src="images/demo-can-ho.jpg" alt="Căn hộ Otiz" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" onerror="this.src='https://via.placeholder.com/1920x1080/e2e8f0/9ca3af?text=images/demo-can-ho.jpg'" />
                     <div class="absolute inset-0 bg-black/10"></div>
+                    <!-- v4.1: lớp phản ứng trực quan trên ảnh phòng (đèn / rèm / máy lạnh) -->
+                    <div id="demo-dark-overlay" class="absolute inset-0 z-[5]" style="background: rgba(15, 23, 42, 0.5); opacity: 0.5;"></div>
+                    <div id="demo-light-overlay" class="absolute inset-0 z-[6]" style="background: rgba(255, 196, 110, 0.35); opacity: 0;"></div>
+                    <div id="demo-curtain-left" class="absolute top-0 left-0 bottom-0 z-[7]" style="width: 50%;"></div>
+                    <div id="demo-curtain-right" class="absolute top-0 right-0 bottom-0 z-[7]" style="width: 50%;"></div>
+                    <div id="demo-airflow" class="absolute left-[8%] top-[22%] w-[42%] z-[8]" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <div id="demo-room-summary" class="absolute top-4 left-4 z-[15] glass-panel rounded-2xl px-4 py-3 max-w-[420px]">
+                        <p class="text-[13px] font-bold text-gray-900 leading-snug" id="demo-room-summary-text">Phòng đang tối, rèm đóng kín, máy lạnh đang tắt.</p>
+                        <p class="text-[12px] font-semibold text-gray-700 mt-0.5"><span id="demo-room-temp">--°C</span> · <span class="lang-text" data-vi="Phòng khách" data-en="Living Room">Phòng khách</span></p>
+                    </div>
 
-                    <div class="w-full max-w-[450px] glass-panel p-6 md:p-8 rounded-[40px] relative z-20 mx-auto lg:mx-0 lg:ml-auto transition-transform duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.2)]">
+                    <div class="demo-panel w-full max-w-[450px] glass-panel p-6 md:p-8 rounded-[40px] relative z-20 mx-auto lg:mx-0 lg:ml-auto transition-transform duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.2)]">
+                        <!-- v4.1: kịch bản 1 chạm + tour tự động -->
+                        <div class="mb-6">
+                            <p class="lang-text text-[13px] font-extrabold text-gray-900 mb-2" data-vi="Kịch bản 1 chạm" data-en="One-tap scenes">Kịch bản 1 chạm</p>
+                            <div class="grid grid-cols-4 gap-2" id="demo-scenes">
+                                <button type="button" class="demo-scene-btn" data-scene="home"><i class="fa-solid fa-house"></i><span class="lang-text" data-vi="Về nhà" data-en="Home">Về nhà</span></button>
+                                <button type="button" class="demo-scene-btn" data-scene="movie"><i class="fa-solid fa-film"></i><span class="lang-text" data-vi="Xem phim" data-en="Movie">Xem phim</span></button>
+                                <button type="button" class="demo-scene-btn" data-scene="sleep"><i class="fa-solid fa-moon"></i><span class="lang-text" data-vi="Đi ngủ" data-en="Sleep">Đi ngủ</span></button>
+                                <button type="button" class="demo-scene-btn" data-scene="away"><i class="fa-solid fa-door-open"></i><span class="lang-text" data-vi="Rời nhà" data-en="Away">Rời nhà</span></button>
+                            </div>
+                            <button type="button" id="demo-tour-btn" class="w-full mt-2 min-h-[44px] rounded-[14px] font-bold text-[14px] text-white shadow-md transition-all" style="background: linear-gradient(135deg, #5A92E6, #3B76D6);"><span class="lang-text" data-vi="▶ Tự động trải nghiệm" data-en="▶ Auto tour">▶ Tự động trải nghiệm</span></button>
+                            <div id="demo-tour-status" class="hidden mt-2">
+                                <p class="text-[12px] font-bold text-gray-800"><span class="lang-text" data-vi="Đang chạy:" data-en="Now playing:">Đang chạy:</span> <span id="demo-tour-label">Về nhà</span> <span id="demo-tour-count" class="text-gray-500">1/4</span></p>
+                                <div class="h-2 rounded-full bg-white/60 mt-1 overflow-hidden"><div id="demo-tour-progress" class="h-full rounded-full" style="width: 0%; background: #4361EE;"></div></div>
+                            </div>
+                        </div>
                         <div class="flex justify-between items-end mb-8 pl-2">
                             <div>
                                 <h3 class="text-3xl font-extrabold text-gray-900 tracking-tight drop-shadow-md">Otiz Smarthome</h3>
@@ -378,6 +442,25 @@
                             <div class="mb-4 transition-opacity duration-300 opacity-50 pointer-events-none" id="light-bright-wrap"><input type="range" min="0" max="100" value="83" class="apple-slider" id="light-bright"></div>
                             <div class="v4-demo-label"><span class="lang-text" data-vi="Nhiệt độ màu" data-en="Colour temperature">Nhiệt độ màu</span><span id="light-temp-val">50%</span></div>
                             <div class="transition-opacity duration-300 opacity-50 pointer-events-none" id="light-temp-wrap"><input type="range" min="0" max="100" value="50" class="apple-slider" id="light-temp"></div>
+                            <!-- v4.1: preset dim nhanh + ánh sáng thích ứng theo giờ -->
+                            <p class="text-[12px] font-bold text-gray-700 mt-4 mb-2"><span class="lang-text" data-vi="Dim nhanh theo nhu cầu" data-en="Quick dim presets">Dim nhanh theo nhu cầu</span></p>
+                            <div class="grid grid-cols-3 gap-2" id="demo-dim-presets">
+                                <button type="button" class="demo-preset-btn" data-preset="read"><span class="lang-text" data-vi="Đọc sách" data-en="Reading">Đọc sách</span><small>100% · 5000K</small></button>
+                                <button type="button" class="demo-preset-btn" data-preset="work"><span class="lang-text" data-vi="Làm việc" data-en="Working">Làm việc</span><small>90% · 4500K</small></button>
+                                <button type="button" class="demo-preset-btn" data-preset="dinner"><span class="lang-text" data-vi="Ăn tối" data-en="Dinner">Ăn tối</span><small>60% · 3000K</small></button>
+                                <button type="button" class="demo-preset-btn" data-preset="relax"><span class="lang-text" data-vi="Thư giãn" data-en="Relax">Thư giãn</span><small>40% · 2700K</small></button>
+                                <button type="button" class="demo-preset-btn" data-preset="movie"><span class="lang-text" data-vi="Xem phim" data-en="Movie">Xem phim</span><small>15% · 2700K</small></button>
+                                <button type="button" class="demo-preset-btn" data-preset="sleep"><span class="lang-text" data-vi="Ngủ" data-en="Sleep">Ngủ</span><small>5% · 2700K</small></button>
+                            </div>
+                            <p class="text-[12px] font-semibold text-gray-700 mt-2" id="dim-preset-desc">Chạm 1 preset để đèn đổi dần theo nhu cầu.</p>
+                            <div class="flex items-center justify-between gap-3 mt-3">
+                                <div>
+                                    <p class="text-[12px] font-bold text-gray-800"><span class="lang-text" data-vi="Ánh sáng thích ứng theo giờ" data-en="Adaptive Lighting">Ánh sáng thích ứng theo giờ</span></p>
+                                    <p class="text-[11px] font-semibold text-gray-600" id="adaptive-hint"><span class="lang-text" data-vi="Tự gợi ý nhiệt độ màu theo buổi trong ngày." data-en="Suggests colour temperature by time of day.">Tự gợi ý nhiệt độ màu theo buổi trong ngày.</span></p>
+                                </div>
+                                <button type="button" class="demo-adaptive-toggle" id="adaptive-toggle" role="switch" aria-checked="false" aria-label="Ánh sáng thích ứng theo giờ"></button>
+                            </div>
+                            <button type="button" class="demo-product-link mt-4" data-demo-product="switch:H1 Switch"><span class="lang-text" data-vi="Xem sản phẩm: Công tắc H1" data-en="View product: H1 Switch">Xem sản phẩm: Công tắc H1</span> →</button>
                         </div>
 
                         <!-- RÈM -->
@@ -397,6 +480,7 @@
                                 <div class="flex flex-col items-center gap-2"><button class="app-ctrl-btn glass-btn" id="curtain-stop"><i class="fa-solid fa-pause"></i></button><span class="lang-text text-[13px] font-bold text-gray-800" data-vi="Dừng" data-en="Stop">Dừng</span></div>
                                 <div class="flex flex-col items-center gap-2"><button class="app-ctrl-btn glass-btn" id="curtain-close"><i class="fa-solid fa-chevron-right"></i><i class="fa-solid fa-chevron-left ml-[-6px]"></i></button><span class="lang-text text-[13px] font-bold text-gray-800" data-vi="Đóng" data-en="Close">Đóng</span></div>
                             </div>
+                            <button type="button" class="demo-product-link mt-4" data-demo-product="curtain:Curtain Motor CD-M01D"><span class="lang-text" data-vi="Xem sản phẩm: Động Cơ Rèm CD-M01D" data-en="View product: Curtain Motor CD-M01D">Xem sản phẩm: Động Cơ Rèm CD-M01D</span> →</button>
                         </div>
 
                         <!-- MÁY LẠNH -->
@@ -416,6 +500,7 @@
                                 <span id="ac-temp-display" class="text-[36px] font-black text-gray-900 tracking-tight drop-shadow-sm">24°</span>
                                 <button id="ac-up" class="w-[60px] h-[60px] glass-btn rounded-[20px] text-cyan-600 font-bold text-3xl flex items-center justify-center">+</button>
                             </div>
+                            <button type="button" class="demo-product-link mt-4" data-demo-product="hvac:Thermostat W400"><span class="lang-text" data-vi="Xem sản phẩm: Điều Khiển W400" data-en="View product: Thermostat W400">Xem sản phẩm: Điều Khiển W400</span> →</button>
                         </div>
                     </div>
                 </div>
@@ -2270,7 +2355,107 @@
                 const bv = document.getElementById('light-bright-val');
                 if (bv) bv.textContent = lightBright.value + '%';
                 const tv = document.getElementById('light-temp-val');
-                if (tv) tv.textContent = lightTemp.value + '%';
+                if (tv) tv.textContent = demoTempKFromPct(lightTemp.value) + 'K';
+                syncDemoRoom();
+            }
+
+            // v4.1: thanh trượt nhiệt độ màu 0-100% tương ứng 2700K (vàng ấm) - 6500K (trắng lạnh).
+            function demoTempKFromPct(pct) { return Math.round(2700 + (parseInt(pct, 10) / 100) * 3800); }
+            function demoTempPctFromK(k) { return Math.round(((k - 2700) / 3800) * 100); }
+
+            // v4.1: phòng phản ứng trực quan — lớp sáng / tối, rèm trượt, luồng gió máy lạnh,
+            // tóm tắt trạng thái bằng câu tự nhiên. Chỉ đọc trạng thái hiện tại, không đổi logic cũ.
+            function syncDemoRoom() {
+                const bright = parseInt(lightBright.value, 10) || 0;
+                const tempK = demoTempKFromPct(lightTemp.value);
+                const open = parseInt(curtainSlider.value, 10) || 0;
+                const dark = document.getElementById('demo-dark-overlay');
+                const light = document.getElementById('demo-light-overlay');
+                if (dark) dark.style.opacity = isLightOn ? String((1 - bright / 100) * 0.35) : '0.35';
+                if (light) {
+                    // Vàng ấm 2700K -> trắng lạnh 6500K: nội suy màu phủ.
+                    const t = (tempK - 2700) / 3800;
+                    const r = Math.round(255 - t * 40), g = Math.round(196 - t * 10), b = Math.round(110 + t * 130);
+                    light.style.background = `rgba(${r}, ${g}, ${b}, 0.4)`;
+                    light.style.opacity = isLightOn ? String(0.15 + (bright / 100) * 0.45) : '0';
+                }
+                const cl = document.getElementById('demo-curtain-left');
+                const cr = document.getElementById('demo-curtain-right');
+                // Rèm chỉ che tối đa 35% mỗi bên để ảnh phòng luôn thấy được ở giữa.
+                if (cl) cl.style.width = (((100 - open) / 2) * 0.7) + '%';
+                if (cr) cr.style.width = (((100 - open) / 2) * 0.7) + '%';
+                const air = document.getElementById('demo-airflow');
+                if (air) air.classList.toggle('on', isAcOn);
+                const rt = document.getElementById('demo-room-temp');
+                if (rt) {
+                    rt.textContent = isAcOn ? (currentTemp + '°C') : '--°C';
+                    rt.style.color = isAcOn ? (currentTemp <= 24 ? '#0369a1' : '#b45309') : '';
+                }
+                const summary = document.getElementById('demo-room-summary-text');
+                if (summary) {
+                    const warm = tempK <= 3200;
+                    if (currentLang === 'vi') {
+                        summary.textContent = isLightOn
+                            ? `Phòng đang sáng ${warm ? 'vàng ấm' : 'trắng'} ${bright}%, ${tempK}K, rèm mở ${open}%, ${isAcOn ? `máy lạnh ${currentTemp}°C` : 'máy lạnh đang tắt'}.`
+                            : `Phòng đang tối, rèm mở ${open}%, ${isAcOn ? `máy lạnh ${currentTemp}°C` : 'máy lạnh đang tắt'}.`;
+                    } else {
+                        summary.textContent = isLightOn
+                            ? `Room is lit ${warm ? 'warm' : 'cool white'} at ${bright}%, ${tempK}K, curtains ${open}% open, ${isAcOn ? `AC at ${currentTemp}°C` : 'AC off'}.`
+                            : `Room is dark, curtains ${open}% open, ${isAcOn ? `AC at ${currentTemp}°C` : 'AC off'}.`;
+                    }
+                }
+                highlightDemoPreset();
+            }
+
+            // v4.1: đổi dần độ sáng / nhiệt độ màu / rèm (transition mượt, không nhảy đột ngột).
+            function demoAnimateNumber(getter, setter, target, durationMs = 700) {
+                const from = getter();
+                if (from === target) return;
+                const start = performance.now();
+                const step = (now) => {
+                    const p = Math.min(1, (now - start) / durationMs);
+                    const eased = 1 - Math.pow(1 - p, 3);
+                    setter(Math.round(from + (target - from) * eased));
+                    if (p < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+            }
+            function demoSetLight(on, bright, tempK) {
+                isLightOn = on;
+                if (on && bright === 0) bright = 5;
+                lightPower.classList.toggle('active', on);
+                lightPower.classList.toggle('inactive', !on);
+                lightBrightWrap.classList.toggle('opacity-50', !on);
+                lightBrightWrap.classList.toggle('pointer-events-none', !on);
+                lightTempWrap.classList.toggle('opacity-50', !on);
+                lightTempWrap.classList.toggle('pointer-events-none', !on);
+                demoAnimateNumber(() => parseInt(lightBright.value, 10) || 0, (v) => {
+                    lightBright.value = v; setSliderBackground(lightBright, '#4361EE');
+                    document.getElementById('light-bright-val').textContent = v + '%';
+                    if (on) lightStatus.textContent = `${v}% | Living Room`;
+                }, bright);
+                demoAnimateNumber(() => parseInt(lightTemp.value, 10) || 0, (v) => {
+                    lightTemp.value = v; setSliderBackground(lightTemp, '#F4D03F');
+                    document.getElementById('light-temp-val').textContent = demoTempKFromPct(v) + 'K';
+                }, demoTempPctFromK(tempK));
+                updateAppDemoUI();
+            }
+            function demoSetCurtain(open) {
+                demoAnimateNumber(() => parseInt(curtainSlider.value, 10) || 0, (v) => {
+                    curtainSlider.value = v; setSliderBackground(curtainSlider, '#4361EE');
+                    curtainStatus.textContent = `${v}% | Living Room`; syncDemoRoom();
+                }, open);
+                syncDemoRoom();
+            }
+            function demoSetAc(on, temp) {
+                isAcOn = on;
+                if (typeof temp === 'number') currentTemp = Math.max(16, Math.min(30, temp));
+                acPower.classList.toggle('active', on);
+                acPower.classList.toggle('inactive', !on);
+                acControlsWrap.classList.toggle('opacity-50', !on);
+                acControlsWrap.classList.toggle('pointer-events-none', !on);
+                acTempDisplay.textContent = `${currentTemp}°`;
+                updateAppDemoUI();
             }
 
             if (lightPower) {
@@ -2298,18 +2483,22 @@
                     const bv = document.getElementById('light-bright-val');
                     if (bv) bv.textContent = e.target.value + '%';
                     if (isLightOn) lightStatus.textContent = `${e.target.value}% | Living Room`;
+                    syncDemoRoom();
                 });
             }
             if (lightTemp) lightTemp.addEventListener('input', (e) => {
                 setSliderBackground(e.target, '#F4D03F');
                 const tv = document.getElementById('light-temp-val');
-                if (tv) tv.textContent = e.target.value + '%';
+                if (tv) tv.textContent = demoTempKFromPct(e.target.value) + 'K';
+                setAdaptiveDemo(false);
+                syncDemoRoom();
             });
 
             if (curtainSlider) {
                 curtainSlider.addEventListener('input', (e) => {
                     setSliderBackground(e.target, '#4361EE');
                     curtainStatus.textContent = `${e.target.value}% | Living Room`;
+                    syncDemoRoom();
                 });
             }
 
@@ -2323,6 +2512,197 @@
                     });
                 }
             });
+
+            // ==========================================
+            // v4.1 DEMO ĐẦY: kịch bản 1 chạm, tour tự động,
+            // preset dim, ánh sáng thích ứng, link sản phẩm
+            // ==========================================
+            const demoScenes = {
+                home:  { vi: 'Về nhà',  en: 'Home',  light: { on: true,  bright: 80, tempK: 3000 }, curtain: 80,  ac: { on: true,  temp: 25 } },
+                movie: { vi: 'Xem phim', en: 'Movie', light: { on: true,  bright: 20, tempK: 2700 }, curtain: 0,   ac: { on: true,  temp: 24 } },
+                sleep: { vi: 'Đi ngủ',  en: 'Sleep', light: { on: false, bright: 0,  tempK: 2700 }, curtain: 0,   ac: { on: true,  temp: 26 } },
+                away:  { vi: 'Rời nhà', en: 'Away',  light: { on: false, bright: 0,  tempK: 2700 }, curtain: 0,   ac: { on: false, temp: 25 } }
+            };
+            let demoActiveScene = null;
+            function highlightDemoScene(name) {
+                demoActiveScene = name || null;
+                document.querySelectorAll('#demo-scenes .demo-scene-btn').forEach(b => {
+                    b.classList.toggle('active', b.getAttribute('data-scene') === demoActiveScene);
+                });
+            }
+            function applyDemoScene(name) {
+                const s = demoScenes[name];
+                if (!s) return;
+                stopDemoTour();
+                setAdaptiveDemo(false);
+                demoSetLight(s.light.on, s.light.bright, s.light.tempK);
+                demoSetCurtain(s.curtain);
+                demoSetAc(s.ac.on, s.ac.temp);
+                highlightDemoScene(name);
+                syncDemoRoom();
+            }
+            document.querySelectorAll('#demo-scenes .demo-scene-btn').forEach(b => {
+                b.addEventListener('click', () => applyDemoScene(b.getAttribute('data-scene')));
+            });
+
+            // --- Preset dim nhanh trong thẻ Đèn (không thay kịch bản chung) ---
+            const demoDimPresets = {
+                read:   { bright: 100, tempK: 5000, vi: 'Sáng trắng để đọc sách, rõ chữ mà không chói.', en: 'Bright white light for reading, clear without glare.' },
+                work:   { bright: 90,  tempK: 4500, vi: 'Sáng trắng để làm việc, tập trung cả buổi.', en: 'Bright white light for focused work.' },
+                dinner: { bright: 60,  tempK: 3000, vi: 'Vàng ấm vừa đủ cho bữa tối quây quần.', en: 'Warm light, just right for dinner together.' },
+                relax:  { bright: 40,  tempK: 2700, vi: 'Vàng ấm dịu để thư giãn sau một ngày dài.', en: 'Soft warm light to unwind after a long day.' },
+                movie:  { bright: 15,  tempK: 2700, vi: 'Mờ vàng ấm, đủ để xem phim mà không chói màn hình.', en: 'Dim warm light for movie nights without screen glare.' },
+                sleep:  { bright: 5,   tempK: 2700, vi: 'Chỉ còn ánh sáng rất mờ, chuẩn bị đi ngủ.', en: 'Barely-there warm glow, ready for sleep.' }
+            };
+            let demoActivePreset = null;
+            function highlightDemoPreset() {
+                const bright = parseInt(lightBright.value, 10) || 0;
+                const tempK = demoTempKFromPct(lightTemp.value);
+                demoActivePreset = null;
+                if (isLightOn) {
+                    for (const [key, p] of Object.entries(demoDimPresets)) {
+                        if (Math.abs(bright - p.bright) <= 2 && Math.abs(tempK - p.tempK) <= 150) { demoActivePreset = key; break; }
+                    }
+                }
+                document.querySelectorAll('#demo-dim-presets .demo-preset-btn').forEach(b => {
+                    b.classList.toggle('active', b.getAttribute('data-preset') === demoActivePreset);
+                });
+                const desc = document.getElementById('dim-preset-desc');
+                if (desc) {
+                    if (demoActivePreset) {
+                        desc.textContent = currentLang === 'vi' ? demoDimPresets[demoActivePreset].vi : demoDimPresets[demoActivePreset].en;
+                    } else if (!isLightOn) {
+                        desc.textContent = currentLang === 'vi' ? 'Đèn đang tắt. Chạm 1 preset để đèn đổi dần theo nhu cầu.' : 'Light is off. Tap a preset and the light fades to match.';
+                    }
+                }
+            }
+            document.querySelectorAll('#demo-dim-presets .demo-preset-btn').forEach(b => {
+                b.addEventListener('click', () => {
+                    const p = demoDimPresets[b.getAttribute('data-preset')];
+                    if (!p) return;
+                    stopDemoTour();
+                    setAdaptiveDemo(false);
+                    demoSetLight(true, p.bright, p.tempK);
+                    highlightDemoScene(null);
+                    const desc = document.getElementById('dim-preset-desc');
+                    if (desc) desc.textContent = currentLang === 'vi' ? p.vi : p.en;
+                    syncDemoRoom();
+                });
+            });
+
+            // --- Ánh sáng thích ứng theo giờ: chỉ gợi ý 1 lần khi bật,
+            // không tự đổi khi user đang chỉnh tay. ---
+            let demoAdaptiveOn = false;
+            function demoAdaptiveSuggestion() {
+                const h = new Date().getHours();
+                if (h >= 6 && h < 11) return { tempK: 4500, vi: 'Buổi sáng, gợi ý 4500K cho tỉnh táo.', en: 'Morning — suggesting 4500K to stay alert.' };
+                if (h >= 11 && h < 15) return { tempK: 5500, vi: 'Buổi trưa, gợi ý 5500K sáng rõ như nắng.', en: 'Midday — suggesting 5500K, bright like daylight.' };
+                if (h >= 15 && h < 21) return { tempK: 3500, vi: 'Buổi chiều, gợi ý 3500K dịu mắt.', en: 'Afternoon — suggesting 3500K, easy on the eyes.' };
+                return { tempK: 2700, vi: 'Buổi tối, gợi ý 2700K vàng ấm để thư giãn.', en: 'Evening — suggesting 2700K warm light to relax.' };
+            }
+            function setAdaptiveDemo(on, applyNow = false) {
+                demoAdaptiveOn = on;
+                const toggle = document.getElementById('adaptive-toggle');
+                if (toggle) toggle.setAttribute('aria-checked', on ? 'true' : 'false');
+                const hint = document.getElementById('adaptive-hint');
+                if (on) {
+                    const s = demoAdaptiveSuggestion();
+                    if (hint) hint.textContent = currentLang === 'vi' ? s.vi : s.en;
+                    if (applyNow && isLightOn) {
+                        demoAnimateNumber(() => parseInt(lightTemp.value, 10) || 0, (v) => {
+                            lightTemp.value = v; setSliderBackground(lightTemp, '#F4D03F');
+                            document.getElementById('light-temp-val').textContent = demoTempKFromPct(v) + 'K';
+                        }, demoTempPctFromK(s.tempK));
+                        syncDemoRoom();
+                    }
+                } else if (hint) {
+                    hint.textContent = currentLang === 'vi'
+                        ? 'Tự gợi ý nhiệt độ màu theo buổi trong ngày.'
+                        : 'Suggests colour temperature by time of day.';
+                }
+            }
+            document.getElementById('adaptive-toggle')?.addEventListener('click', () => {
+                setAdaptiveDemo(!demoAdaptiveOn, true);
+            });
+
+            // --- Tour tự động: chạy lần lượt 4 kịch bản, mỗi cảnh ~4 giây. ---
+            const demoTourOrder = ['home', 'movie', 'sleep', 'away'];
+            let demoTourTimer = null, demoTourProgressTimer = null, demoTourIndex = 0;
+            function stopDemoTour() {
+                if (demoTourTimer) { clearTimeout(demoTourTimer); demoTourTimer = null; }
+                if (demoTourProgressTimer) { clearInterval(demoTourProgressTimer); demoTourProgressTimer = null; }
+                const btn = document.getElementById('demo-tour-btn');
+                if (btn) {
+                    const label = btn.querySelector('.lang-text');
+                    if (label) label.textContent = currentLang === 'vi' ? '▶ Tự động trải nghiệm' : '▶ Auto tour';
+                    if (label) { label.setAttribute('data-vi', '▶ Tự động trải nghiệm'); label.setAttribute('data-en', '▶ Auto tour'); }
+                }
+                const status = document.getElementById('demo-tour-status');
+                if (status) status.classList.add('hidden');
+            }
+            function demoTourStep() {
+                if (demoTourIndex >= demoTourOrder.length) { stopDemoTour(); return; }
+                const name = demoTourOrder[demoTourIndex];
+                const s = demoScenes[name];
+                demoSetLight(s.light.on, s.light.bright, s.light.tempK);
+                demoSetCurtain(s.curtain);
+                demoSetAc(s.ac.on, s.ac.temp);
+                highlightDemoScene(name);
+                syncDemoRoom();
+                const labelEl = document.getElementById('demo-tour-label');
+                if (labelEl) labelEl.textContent = currentLang === 'vi' ? s.vi : s.en;
+                const countEl = document.getElementById('demo-tour-count');
+                if (countEl) countEl.textContent = (demoTourIndex + 1) + '/4';
+                const bar = document.getElementById('demo-tour-progress');
+                if (bar) bar.style.width = ((demoTourIndex + 1) / 4 * 100) + '%';
+                demoTourIndex++;
+                demoTourTimer = setTimeout(demoTourStep, 4000);
+            }
+            function startDemoTour() {
+                stopDemoTour();
+                setAdaptiveDemo(false);
+                demoTourIndex = 0;
+                const status = document.getElementById('demo-tour-status');
+                if (status) status.classList.remove('hidden');
+                const btn = document.getElementById('demo-tour-btn');
+                if (btn) {
+                    const label = btn.querySelector('.lang-text');
+                    if (label) { label.textContent = currentLang === 'vi' ? '■ Dừng tour' : '■ Stop tour'; label.setAttribute('data-vi', '■ Dừng tour'); label.setAttribute('data-en', '■ Stop tour'); }
+                }
+                demoTourStep();
+            }
+            document.getElementById('demo-tour-btn')?.addEventListener('click', () => {
+                if (demoTourTimer) stopDemoTour(); else startDemoTour();
+            });
+            // Bấm bất kỳ điều khiển demo nào (trừ nút kịch bản / tour) thì tour dừng lại.
+            document.getElementById('demo')?.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('#demo-scenes') || e.target.closest('#demo-tour-btn')) return;
+                stopDemoTour();
+            });
+            document.getElementById('demo')?.addEventListener('input', () => stopDemoTour());
+
+            // --- Link sản phẩm Aqara thật trong demo (tên có thật trong aqaraData) ---
+            function openDemoProduct(categoryId, enName) {
+                stopDemoTour();
+                const cat = aqaraData.find(c => c.id === categoryId);
+                const prod = cat && cat.products.find(p => p.en === enName);
+                if (prod && window.openProductDetail) {
+                    window.openProductDetail(encodeURIComponent(JSON.stringify(prod)), categoryId);
+                    return;
+                }
+                // Dự phòng: cuộn tới lưới sản phẩm và lọc đúng danh mục.
+                const grid = document.getElementById('products');
+                if (grid) grid.scrollIntoView({ behavior: 'smooth' });
+                const catBtn = document.querySelector(`.category-item[data-id="${categoryId}"]`);
+                if (catBtn) catBtn.click();
+            }
+            document.querySelectorAll('[data-demo-product]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const [cat, name] = btn.getAttribute('data-demo-product').split(':');
+                    openDemoProduct(cat, name);
+                });
+            });
+            syncDemoRoom();
 
             if (acPower) {
                 acPower.addEventListener('click', () => {
