@@ -555,4 +555,2098 @@
                         </div>
 
                         <!-- Hộp Ưu Đãi Đặc Quyền -->
-                        <div id="pd-promo-box" class="glass-input bg-gradient-to-r from-cyan-100/
+                        <div id="pd-promo-box" class="glass-input bg-gradient-to-r from-cyan-100/40 to-white/40 rounded-[32px] p-7 mb-8 shadow-sm">
+                            <h4 class="font-black text-cyan-800 flex items-center gap-3 mb-3 text-lg uppercase tracking-wide drop-shadow-sm">
+                                <div class="bg-white/80 p-2 rounded-full"><i class="fa-solid fa-gift text-xl text-cyan-600"></i></div>
+                                <span class="lang-text" data-vi="Ưu đãi đặc quyền" data-en="Special Offer">Ưu đãi đặc quyền</span>
+                            </h4>
+                            <p id="pd-promo-text" class="text-gray-800 text-[16px] leading-relaxed font-bold"></p>
+                        </div>
+
+                        <!-- Đặc điểm nổi bật -->
+                        <div class="mb-8">
+                            <h3 class="text-2xl font-black text-gray-900 mb-4 lang-text drop-shadow-sm" data-vi="Đặc điểm nổi bật" data-en="Key Features">Đặc điểm nổi bật</h3>
+                            <p id="pd-desc" class="text-gray-700 leading-relaxed text-[16px] font-medium mb-5"></p>
+                            <ul id="pd-features" class="space-y-3.5 font-semibold">
+                                <!-- JS render -->
+                            </ul>
+                        </div>
+
+                        <!-- Nút Liên hệ tư vấn -->
+                        <div class="mt-auto pt-6 flex gap-4">
+                            <a href="https://zalo.me/0363035960" target="_blank" class="flex-1 bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-center py-5 px-6 rounded-2xl font-black text-base md:text-lg hover:scale-[1.02] transition-transform shadow-[0_15px_30px_rgba(90,146,230,0.4)] flex items-center justify-center gap-3">
+                                <span class="lang-text" data-vi="TƯ VẤN GIẢI PHÁP QUA ZALO" data-en="CONSULT VIA ZALO">TƯ VẤN GIẢI PHÁP QUA ZALO</span> <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="tel:0363035960" class="w-20 glass-btn text-cyan-700 flex items-center justify-center rounded-2xl text-2xl hover:bg-white">
+                                <i class="fa-solid fa-phone"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Lightbox (Modal xem ảnh công trình thực tế) -->
+    <div id="global-lightbox" class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-2xl hidden flex-col items-center justify-center opacity-0 transition-opacity duration-400">
+        <button id="close-lightbox" class="absolute top-6 right-6 md:top-10 md:right-10 text-white/70 hover:text-white text-4xl transition-colors z-[110] p-4 cursor-pointer bg-white/10 rounded-full w-16 h-16 flex items-center justify-center hover:bg-white/20">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h3 id="lightbox-title" class="text-white text-2xl md:text-4xl font-black tracking-wide mb-8 z-[110] drop-shadow-2xl hidden"></h3>
+        <div class="relative w-full max-w-6xl h-[80vh] flex items-center justify-center px-4">
+            <img id="lightbox-img" src="" alt="Enlarged" class="max-w-full max-h-full object-contain rounded-[40px] shadow-[0_30px_60px_rgba(0,0,0,0.6)] transition-transform duration-500 transform scale-95" />
+        </div>
+    </div>
+
+    <!-- Scripts Điều Khiển Toàn Hệ Thống -->
+    <script>
+        // ==========================================
+        // DỮ LIỆU THIẾT BỊ CHUẨN DỰ ÁN (ĐÃ BỎ GIÁ, CHUẨN HÓA THÔNG SỐ)
+        // ==========================================
+        const aqaraData = [
+            {
+                id: 'hub',
+                name: { vi: 'Bộ Trung Tâm', en: 'Hub' },
+                products: [
+                    {
+                        vi: 'Hub M1S',
+                        en: 'Hub M1S',
+                        sku: 'HM1S-G02',
+                        desc: {
+                            vi: 'Bộ điều khiển trung tâm Zigbee 3.0 tích hợp loa báo động, chuông cửa thông minh và đèn ngủ LED RGB 16 triệu màu.',
+                            en: 'Zigbee 3.0 central hub with built-in alarm speaker, smart doorbell, and 16-million-color RGB night light.'
+                        },
+                        features: [
+                            { vi: 'Kết nối ổn định lên đến 128 thiết bị con Zigbee 3.0', en: 'Stably connects up to 128 Zigbee 3.0 child devices' },
+                            { vi: 'Tích hợp cảm biến ánh sáng và đèn LED RGB tùy biến theo ngữ cảnh', en: 'Built-in illuminance sensor and customizable RGB LED ring' },
+                            { vi: 'Tương thích Apple HomeKit, Aqara Home, Google Home và Alexa', en: 'Compatible with Apple HomeKit, Aqara Home, Google Home & Alexa' }
+                        ]
+                    },
+                    {
+                        vi: 'Hub M200',
+                        en: 'Hub M200',
+                        sku: 'HM-G03D',
+                        desc: {
+                            vi: 'Bộ điều khiển trung tâm thế hệ mới hỗ trợ đa giao thức Zigbee 3.0, Thread Border Router và Matter, kết nối ổn định cho dự án.',
+                            en: 'Next-generation multi-protocol hub supporting Zigbee 3.0, Thread Border Router, and Matter for reliable projects.'
+                        },
+                        features: [
+                            { vi: 'Hỗ trợ Wi-Fi băng tần kép, cổng mạng LAN RJ45 và nguồn USB-C', en: 'Dual-band Wi-Fi, RJ45 Ethernet port, and USB-C power' },
+                            { vi: 'Tích hợp điều khiển hồng ngoại IR cho TV, điều hòa truyền thống', en: 'Built-in IR blaster for traditional TVs and air conditioners' },
+                            { vi: 'Hoạt động như Thread Border Router và Matter Bridge đa nền tảng', en: 'Functions as a Thread Border Router and cross-platform Matter Bridge' }
+                        ]
+                    },
+                    {
+                        vi: 'Hub M3',
+                        en: 'Hub M3',
+                        sku: 'HM-G01D',
+                        desc: {
+                            vi: 'Bộ điều khiển trung tâm đầu bảng của Aqara với bộ nhớ cục bộ eMMC, chạy tự động hóa nội bộ không phụ thuộc Internet.',
+                            en: 'Aqara flagship hub with local eMMC storage, executing local automations seamlessly even without Internet.'
+                        },
+                        features: [
+                            { vi: 'Hỗ trợ đồng thời Matter Controller, Thread Border Router và Zigbee 3.0', en: 'Supports Matter Controller, Thread Border Router, and Zigbee 3.0' },
+                            { vi: 'Tích hợp hồng ngoại 360° phản hồi hai chiều và loa báo động 95dB', en: '360° IR blaster with feedback and powerful 95dB alarm speaker' },
+                            { vi: 'Cấp nguồn linh hoạt qua PoE (RJ45) hoặc USB-C, đồng bộ tự động dự phòng', en: 'Flexible PoE (RJ45) or USB-C power with automatic hub failover' }
+                        ]
+                    },
+                    {
+                        vi: 'Hub M100',
+                        en: 'Hub M100',
+                        sku: 'HM-G02D',
+                        desc: {
+                            vi: 'Bộ trung tâm dạng USB siêu nhỏ gọn, linh hoạt mở rộng sóng Zigbee và Thread cho căn hộ hoặc từng tầng riêng biệt.',
+                            en: 'Ultra-compact USB hub designed to expand Zigbee and Thread mesh coverage across rooms or floors.'
+                        },
+                        features: [
+                            { vi: 'Tích hợp Zigbee 3.0, Thread Border Router và chuẩn kết nối Matter', en: 'Integrates Zigbee 3.0, Thread Border Router, and Matter' },
+                            { vi: 'Kết nối Wi-Fi 6 băng tần 2.4GHz ổn định, tiêu thụ điện năng thấp', en: 'Stable 2.4GHz Wi-Fi 6 connectivity with low power consumption' },
+                            { vi: 'Cắm trực tiếp vào ổ cắm USB hoặc củ sạc, gọn gàng và thẩm mỹ', en: 'Direct USB plug-in design for clean, unobtrusive placement' }
+                        ]
+                    },
+                    {
+                        vi: 'Hub S1 Plus',
+                        en: 'Hub S1 Plus',
+                        sku: 'MP-K01D',
+                        desc: {
+                            vi: 'Màn hình điều khiển trung tâm gắn tường cao cấp kích thước 6.9 inch, tích hợp sẵn 3 lộ relay điều khiển đèn và Hub Zigbee 3.0.',
+                            en: 'Premium 6.9-inch wall-mounted control panel with 3 built-in lighting relays and an integrated Zigbee 3.0 Hub.'
+                        },
+                        features: [
+                            { vi: 'Màn hình cảm ứng 6.9 inch độ phân giải 1440×720 sắc nét, cá nhân hóa giao diện', en: 'Sharp 6.9-inch 1440×720 touchscreen with customizable themes and cards' },
+                            { vi: 'Tích hợp 3 lộ relay đèn, cảm biến tiệm cận tự sáng màn hình khi lại gần', en: '3 built-in light relays with proximity wake-up sensor' },
+                            { vi: 'Xem trực tiếp camera Aqara, đàm thoại hai chiều và mở khóa cửa từ màn hình', en: 'Live camera streaming, 2-way intercom, and direct door unlocking' }
+                        ]
+                    },
+                    {
+                        vi: 'Hub S1 Plus Để Bàn',
+                        en: 'Hub S1 Plus Desktop',
+                        sku: 'MP-K02D',
+                        desc: {
+                            vi: 'Phiên bản màn hình trung tâm S1 Plus bố trí linh hoạt trên bàn làm việc, tab đầu giường hoặc quầy lễ tân không cần đục tường.',
+                            en: 'Desktop version of the S1 Plus smart panel for desks, nightstands, or reception counters without wall recessing.'
+                        },
+                        features: [
+                            { vi: 'Cấp nguồn tiện lợi qua cổng USB-C hoặc nguồn 220V chuẩn đế EU', en: 'Convenient USB-C or 220V EU standard power supply' },
+                            { vi: 'Màn hình 6.9 inch điều khiển toàn bộ ánh sáng, rèm cửa, điều hòa và ngữ cảnh', en: '6.9-inch display controlling lights, curtains, HVAC, and scenes' },
+                            { vi: 'Tích hợp Hub Zigbee 3.0, hỗ trợ Apple HomeKit và đàm thoại trực tiếp', en: 'Built-in Zigbee 3.0 Hub with Apple HomeKit and intercom support' }
+                        ]
+                    },
+                    {
+                        vi: 'Hub G3',
+                        en: 'Hub G3',
+                        sku: 'CH-H03',
+                        desc: {
+                            vi: 'Camera Hub cao cấp tích hợp AI nhận diện khuôn mặt, cử chỉ tay và điều khiển hồng ngoại IR cho thiết bị gia dụng.',
+                            en: 'Flagship Camera Hub with local AI facial & gesture recognition and built-in IR appliance control.'
+                        },
+                        features: [
+                            { vi: 'Độ phân giải 2K 1296p, xoay ngang 360° bám bắt chuyển động mượt mà', en: '2K 1296p clarity with 360° pan-tilt smart tracking' },
+                            { vi: 'AI nhận diện khuôn mặt, thú cưng và 5 cử chỉ tay kích hoạt ngữ cảnh', en: 'AI face, pet, and 5 hand-gesture recognition for scene triggers' },
+                            { vi: 'Tích hợp Hub Zigbee 3.0 (128 thiết bị) và Apple HomeKit Secure Video', en: 'Built-in Zigbee 3.0 Hub (128 devices) and HomeKit Secure Video' }
+                        ]
+                    },
+                    {
+                        vi: 'Hub G350',
+                        en: 'Hub G350',
+                        sku: 'CH-C14D',
+                        desc: {
+                            vi: 'Camera Hub xoay 360° thế hệ mới chuẩn Global, tích hợp đa giao thức Zigbee 3.0, Thread và Matter cho ngôi nhà hiện đại.',
+                            en: 'Next-gen Global 360° pan-tilt Camera Hub integrating Zigbee 3.0, Thread, and Matter protocols.'
+                        },
+                        features: [
+                            { vi: 'Tích hợp Hub đa giao thức Zigbee 3.0, Thread Border Router và Matter', en: 'Multi-protocol Zigbee 3.0, Thread Border Router, and Matter hub' },
+                            { vi: 'Độ phân giải siêu nét, góc quay toàn cảnh 360° và AI nhận diện chính xác', en: 'Ultra-clear imaging with 360° coverage and accurate AI detection' },
+                            { vi: 'Hỗ trợ Apple HomeKit Secure Video, lưu trữ linh hoạt thẻ nhớ & NAS', en: 'Supports HomeKit Secure Video, microSD, and NAS storage' }
+                        ]
+                    },
+                    {
+                        vi: 'Hub G5 Pro Wifi',
+                        en: 'Hub G5 Pro Wifi',
+                        sku: 'CH-C07D',
+                        desc: {
+                            vi: 'Camera Hub ngoài trời cao cấp phiên bản Wi-Fi băng tần kép, ghi hình có màu ban đêm siêu nét và tích hợp AI cục bộ.',
+                            en: 'Outdoor flagship Camera Hub (Dual-band Wi-Fi) with True Color night vision and on-device AI.'
+                        },
+                        features: [
+                            { vi: 'Cảm biến lớn ghi hình True Color ban đêm sắc nét, chuẩn chống nước ngoài trời', en: 'Large sensor True Color night vision with outdoor weather resistance' },
+                            { vi: 'AI cục bộ nhận diện khuôn mặt, xe cộ, thú cưng, gói hàng và âm thanh bất thường', en: 'Local AI detecting faces, vehicles, pets, packages, and abnormal sounds' },
+                            { vi: 'Tích hợp Hub Zigbee 3.0 / Thread / Matter, hỗ trợ HomeKit Secure Video & RTSP', en: 'Integrated Zigbee 3.0 / Thread / Matter Hub with HKSV & RTSP' }
+                        ]
+                    },
+                    {
+                        vi: 'Hub G5 Pro POE',
+                        en: 'Hub G5 Pro POE',
+                        sku: 'CH-C03D',
+                        desc: {
+                            vi: 'Camera Hub ngoài trời chuyên dụng dự án cấp nguồn và truyền dữ liệu qua 1 sợi cáp mạng PoE cho độ ổn định tuyệt đối.',
+                            en: 'Project-grade outdoor Camera Hub powered via single-cable PoE for rock-solid reliability.'
+                        },
+                        features: [
+                            { vi: 'Cấp nguồn & kết nối mạng qua chuẩn PoE (RJ45), ổn định tuyệt đối 24/7', en: 'Single-cable PoE power & data for 24/7 enterprise-grade stability' },
+                            { vi: 'Độ phân giải 2.6K 1520p, ghi hình màu ban đêm và đèn trợ sáng tích hợp', en: '2.6K 1520p resolution with True Color night vision and spotlight' },
+                            { vi: 'Tích hợp Hub Zigbee 3.0 / Thread / Matter, hỗ trợ HomeKit Secure Video & RTSP', en: 'Integrated Zigbee 3.0 / Thread / Matter Hub with HKSV & RTSP' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'switch',
+                name: { vi: 'Công Tắc & Ổ Cắm', en: 'Switch & Plug' },
+                products: [
+                    {
+                        vi: 'Công Tắc D1',
+                        en: 'D1 Switch',
+                        sku: 'Aqara D1 Series',
+                        hasMultiVariants: true,
+                        desc: {
+                            vi: 'Dòng công tắc thông minh chuẩn vuông 86×86mm kinh điển với phím nhấn cơ học chắc chắn, độ bền lên đến 50.000 lần bấm.',
+                            en: 'Classic 86×86mm square smart wall switch with crisp mechanical tactile feedback rated for 50,000 presses.'
+                        },
+                        variantGroups: [
+                            { id: 'color', label: { vi: 'Màu sắc', en: 'Color' }, options: [{ id: 'white', name: 'Trắng / White' }, { id: 'grey', name: 'Xám đen / Dark Grey' }] },
+                            { id: 'button', label: { vi: 'Số nút', en: 'Buttons' }, options: [{ id: '1btn', name: '1 Nút' }, { id: '2btn', name: '2 Nút' }, { id: '3btn', name: '3 Nút' }] },
+                            { id: 'wire', label: { vi: 'Loại dây', en: 'Wiring' }, options: [{ id: 'withN', name: 'Có dây N' }, { id: 'noN', name: 'Không dây N' }] }
+                        ],
+                        features: [
+                            { vi: 'Chuẩn kết nối Zigbee 3.0 ổn định, tương thích Apple HomeKit & Google Home', en: 'Stable Zigbee 3.0 protocol compatible with Apple HomeKit & Google Home' },
+                            { vi: 'Tùy chọn phiên bản Có dây N (đo điện năng) và Không dây N cho nhà cải tạo', en: 'Available in Neutral (energy monitoring) and No-Neutral versions' },
+                            { vi: 'Tích hợp bảo vệ quá nhiệt, quá tải an toàn tuyệt đối cho hệ thống điện', en: 'Built-in overheat and overload protection for electrical safety' }
+                        ]
+                    },
+                    {
+                        vi: 'Công Tắc H1',
+                        en: 'H1 Switch',
+                        sku: 'Aqara H1 EU Series',
+                        hasMultiVariants: true,
+                        desc: {
+                            vi: 'Công tắc thông minh thiết kế tràn viền tinh tế, hành trình phím ngắn êm ái và khả năng chuyển đổi sang chế độ công tắc ngữ cảnh không dây.',
+                            en: 'Frameless minimalist smart switch with short quiet travel and decoupled wireless switch mode.'
+                        },
+                        variantGroups: [
+                            { id: 'color', label: { vi: 'Màu sắc', en: 'Color' }, options: [{ id: 'white', name: 'Trắng / White' }, { id: 'grey', name: 'Xám đen / Dark Grey' }] },
+                            { id: 'button', label: { vi: 'Số nút', en: 'Buttons' }, options: [{ id: '1btn', name: '1 Nút' }, { id: '2btn', name: '2 Nút' }, { id: '3btn', name: '3 Nút' }] },
+                            { id: 'wire', label: { vi: 'Loại dây', en: 'Wiring' }, options: [{ id: 'withN', name: 'Có dây N' }, { id: 'noN', name: 'Không dây N' }] }
+                        ],
+                        features: [
+                            { vi: 'Hỗ trợ chế độ công tắc không dây (Decoupled Mode) kết hợp hoàn hảo với đèn thông minh', en: 'Decoupled wireless mode works seamlessly with smart ceiling & downlights' },
+                            { vi: 'Khung kim loại chắc chắn, lắp đặt chuẩn đế vuông 86×86mm và đế tròn EU', en: 'Rigid metal frame fitting both 86×86mm square and round EU wall boxes' },
+                            { vi: 'Bảo vệ quá nhiệt, quá tải và đo lượng điện tiêu thụ trên bản có dây N', en: 'Overheat/overload protection plus energy monitoring on Neutral version' }
+                        ]
+                    },
+                    {
+                        vi: 'Công Tắc Z1 Pro',
+                        en: 'Z1 Pro Switch',
+                        sku: 'Aqara Z1 Pro Series',
+                        hasMultiVariants: true,
+                        desc: {
+                            vi: 'Dòng công tắc flagship sở hữu thanh trượt cảm ứng (Touch Slider) độc quyền giúp dimming đèn và điều chỉnh rèm cửa chỉ bằng một cái vuốt.',
+                            en: 'Flagship smart switch featuring an exclusive touch slider for effortless light dimming and curtain control.'
+                        },
+                        variantGroups: [
+                            { id: 'color', label: { vi: 'Màu sắc', en: 'Color' }, options: [{ id: 'white', name: 'Trắng / White' }, { id: 'grey', name: 'Xám đen / Dark Grey' }] },
+                            { id: 'button', label: { vi: 'Số nút', en: 'Buttons' }, options: [{ id: '1btn', name: '1 Nút' }, { id: '2btn', name: '2 Nút' }, { id: '3btn', name: '3 Nút' }, { id: '4btn', name: '4 Nút' }] }
+                        ],
+                        features: [
+                            { vi: 'Dải trượt cảm ứng điều chỉnh độ sáng, nhiệt độ màu và độ mở rèm siêu mượt', en: 'Capacitive touch slider for smooth brightness, CCT, and curtain control' },
+                            { vi: 'Tương thích linh hoạt cả mạch điện có dây N và không dây N trên cùng 1 thiết bị', en: 'Universal compatibility for both Neutral and No-Neutral wiring' },
+                            { vi: 'Phiên bản 4 nút tích hợp 3 lộ đèn + 1 nút kích hoạt ngữ cảnh thông minh', en: '4-gang version offers 3 light relays plus 1 dedicated scene button' }
+                        ]
+                    },
+                    {
+                        vi: 'Công Tắc V1',
+                        en: 'V1 Switch',
+                        sku: 'Aqara V1 Series',
+                        desc: {
+                            vi: 'Công tắc thông minh thế hệ mới với mặt phím hoàn thiện cao cấp, tích hợp màn hình hiển thị nhãn từng nút rõ ràng trực quan.',
+                            en: 'Next-gen smart switch with premium finish and integrated crisp status labels for every key.'
+                        },
+                        features: [
+                            { vi: 'Hiển thị tên/biểu tượng từng lộ đèn trực tiếp trên mặt công tắc', en: 'Displays custom names and icons for each circuit right on the switch' },
+                            { vi: 'Tích hợp cảm biến tiệm cận tự động đánh thức màn hình khi đến gần', en: 'Built-in proximity sensor automatically wakes the display' },
+                            { vi: 'Kết nối Zigbee 3.0 tốc độ cao, tương thích toàn diện Apple Home', en: 'High-speed Zigbee 3.0 with full Apple Home compatibility' }
+                        ]
+                    },
+                    {
+                        vi: 'Công Tắc S100',
+                        en: 'S100 Switch',
+                        sku: 'Aqara S100 Series',
+                        hasMultiVariants: true,
+                        desc: {
+                            vi: 'Công tắc cảm ứng thông minh thiết kế phẳng hiện đại, tích hợp điều khiển đèn và ngữ cảnh trong cùng một mặt kính tinh tế.',
+                            en: 'Sleek flat-panel smart switch combining lighting control and smart scenes in a refined form factor.'
+                        },
+                        variantGroups: [
+                            { id: 'color', label: { vi: 'Màu sắc', en: 'Color' }, options: [{ id: 'white', name: 'Trắng / White' }, { id: 'grey', name: 'Xám / Grey' }] }
+                        ],
+                        features: [
+                            { vi: 'Hai tùy chọn màu Trắng và Xám dễ dàng phối hợp mọi phong cách nội thất', en: 'Available in White and Grey to match diverse interior styles' },
+                            { vi: 'Phản hồi nhanh nhạy, hỗ trợ chế độ tách nút không dây cho đèn thông minh', en: 'Fast response with decoupled wireless mode for smart lighting' },
+                            { vi: 'Theo dõi điện năng và tích hợp bảo vệ an toàn quá tải', en: 'Energy tracking with built-in overload safety protection' }
+                        ]
+                    },
+                    {
+                        vi: 'Công Tắc H2 US',
+                        en: 'H2 US Switch',
+                        sku: 'Aqara H2 US (Thread/Zigbee)',
+                        hasMultiVariants: true,
+                        desc: {
+                            vi: 'Công tắc thông minh chuẩn đế chữ nhật US hỗ trợ song song giao thức Thread (Matter) và Zigbee 3.0 cho độ linh hoạt cao nhất.',
+                            en: 'US rectangular smart wall switch supporting dual Thread (Matter) and Zigbee 3.0 protocols.'
+                        },
+                        variantGroups: [
+                            { id: 'type', label: { vi: 'Phân loại', en: 'Configuration' }, options: [{ id: '2b1c', name: '2 Nút 1 Kênh' }, { id: '2b2c', name: '2 Nút 2 Kênh' }, { id: '4b3c', name: '4 Nút 3 Kênh' }] }
+                        ],
+                        features: [
+                            { vi: 'Hỗ trợ kết nối kép Matter over Thread và Zigbee 3.0 linh hoạt theo dự án', en: 'Dual Matter-over-Thread and Zigbee 3.0 protocol support' },
+                            { vi: 'Lắp đặt được cho cả hệ điện có dây N và không dây N chuẩn đế chữ nhật Việt Nam', en: 'Supports both Neutral and No-Neutral wiring in standard rectangular wall boxes' },
+                            { vi: 'Tích hợp nút không dây phụ để kích hoạt ngữ cảnh ngay trên mặt công tắc', en: 'Includes extra wireless buttons for instant scene activation' }
+                        ]
+                    },
+                    {
+                        vi: 'Công Tắc H2 EU',
+                        en: 'H2 EU Switch',
+                        sku: 'Aqara H2 EU (Thread/Zigbee)',
+                        hasMultiVariants: true,
+                        desc: {
+                            vi: 'Công tắc thông minh chuẩn vuông EU 55mm thế hệ mới, tương thích đa nền tảng qua Matter over Thread hoặc Zigbee 3.0.',
+                            en: 'Next-gen 55mm EU square smart switch compatible across ecosystems via Matter over Thread or Zigbee 3.0.'
+                        },
+                        variantGroups: [
+                            { id: 'type', label: { vi: 'Phân loại', en: 'Buttons' }, options: [{ id: '2btn', name: '2 Nút' }, { id: '4btn', name: '4 Nút' }] }
+                        ],
+                        features: [
+                            { vi: 'Chuyển đổi linh hoạt giữa giao thức Thread (Matter) và Zigbee 3.0', en: 'Switchable between Matter over Thread and Zigbee 3.0' },
+                            { vi: 'Tương thích khung viền chuẩn 55mm châu Âu, ghép liền khung nhiều mặt sang trọng', en: 'Compatible with 55mm European multi-gang frames for seamless rows' },
+                            { vi: 'Hỗ trợ cả mạch có dây N và không dây N, bảo vệ quá nhiệt quá tải', en: 'Works with or without Neutral wire, featuring thermal & overload safety' }
+                        ]
+                    },
+                    {
+                        vi: 'Màn Hình V1',
+                        en: 'Touchscreen Dial V1',
+                        sku: 'Aqara Dial V1',
+                        desc: {
+                            vi: 'Núm xoay màn hình cảm ứng thông minh cao cấp, mang lại trải nghiệm điều chỉnh ánh sáng, rèm cửa và điều hòa đầy cảm xúc.',
+                            en: 'Premium smart rotary dial with crisp touchscreen for tactile dimming, curtain, and climate control.'
+                        },
+                        features: [
+                            { vi: 'Núm xoay cơ học phản hồi rung Haptic chính xác từng nấc điều chỉnh', en: 'Precision rotary dial with crisp haptic feedback' },
+                            { vi: 'Màn hình tròn hiển thị trực quan nhiệt độ, độ sáng, phần trăm rèm và ngữ cảnh', en: 'Circular display showing temperature, brightness, curtain %, and scenes' },
+                            { vi: 'Tích hợp cảm biến nhiệt độ, độ ẩm và tiệm cận tự động bật sáng màn hình', en: 'Built-in temperature, humidity, and proximity sensors' }
+                        ]
+                    },
+                    {
+                        vi: 'Màn Hình S100 US',
+                        en: 'Touchscreen S100 US',
+                        sku: 'Aqara S100 US',
+                        desc: {
+                            vi: 'Công tắc màn hình cảm ứng chuẩn đế chữ nhật US kết hợp phím bấm vật lý, tối ưu thao tác nhanh cho căn hộ và nhà phố.',
+                            en: 'US-standard hybrid touchscreen and physical button smart switch for apartments and townhouses.'
+                        },
+                        features: [
+                            { vi: 'Màn hình cảm ứng sắc nét kết hợp phím vật lý dễ dùng cho mọi thành viên', en: 'Vivid touchscreen paired with intuitive physical buttons' },
+                            { vi: 'Điều khiển đa thiết bị: đèn, rèm, điều hòa và các ngữ cảnh tự động hóa', en: 'Controls lights, curtains, climate, and automated scenes' },
+                            { vi: 'Lắp đặt vừa khít đế âm chữ nhật phổ biến tại Việt Nam', en: 'Fits standard rectangular wall boxes commonly used in Vietnam' }
+                        ]
+                    },
+                    {
+                        vi: 'Công Tắc H1 20A',
+                        en: 'H1 20A Switch',
+                        sku: 'WS-EUK04 / H1 20A',
+                        desc: {
+                            vi: 'Công tắc thông minh công suất lớn 20A (lên tới 4400W), chuyên dụng cho bình nóng lạnh, máy lạnh và thiết bị điện tải nặng.',
+                            en: 'High-power 20A (up to 4400W) smart switch engineered for water heaters, ACs, and heavy loads.'
+                        },
+                        features: [
+                            { vi: 'Chịu tải cao 20A, hẹn giờ tự động bật/tắt bình nóng lạnh tiết kiệm điện', en: '20A heavy-duty rating with automated scheduling for energy savings' },
+                            { vi: 'Theo dõi công suất tức thời và thống kê điện năng tiêu thụ chi tiết', en: 'Real-time power wattage and historical energy consumption tracking' },
+                            { vi: 'Cơ chế ngắt bảo vệ tự động khi phát hiện quá dòng hoặc quá nhiệt', en: 'Automatic safety cutoff upon overcurrent or overheating detection' }
+                        ]
+                    },
+                    {
+                        vi: 'Ổ Cắm EU',
+                        en: 'EU Plug',
+                        sku: 'SP-EUC01',
+                        desc: {
+                            vi: 'Ổ cắm thông minh chuẩn chân tròn EU giúp điều khiển từ xa, hẹn giờ và đo lường điện năng cho mọi thiết bị điện dân dụng.',
+                            en: 'EU-standard smart plug enabling remote control, scheduling, and energy monitoring for household appliances.'
+                        },
+                        features: [
+                            { vi: 'Công suất chịu tải 2300W (10A), tích hợp tính năng đo điện năng tiêu thụ', en: '2300W (10A) load capacity with built-in energy monitoring' },
+                            { vi: 'Kiêm vai trò bộ kích sóng (Zigbee Repeater) mở rộng vùng phủ cho hệ thống', en: 'Acts as a Zigbee mesh repeater to extend signal coverage' },
+                            { vi: 'Trang bị màn trập an toàn trẻ em và vỏ nhựa chống cháy chuẩn V-0', en: 'Child-safe shutters and V-0 flame-retardant housing' }
+                        ]
+                    },
+                    {
+                        vi: 'Ổ Cắm US',
+                        en: 'US Plug',
+                        sku: 'SP-USC01',
+                        desc: {
+                            vi: 'Ổ cắm thông minh chuẩn US nhỏ gọn, bật/tắt thiết bị từ xa qua điện thoại, giọng nói và thiết lập tự động hóa theo mức công suất.',
+                            en: 'Compact US-standard smart plug with remote control, voice support, and power-based automations.'
+                        },
+                        features: [
+                            { vi: 'Chịu tải 1875W (15A), theo dõi điện năng và cảnh báo khi thiết bị chạy xong', en: '1875W (15A) load rating with power metering and completion alerts' },
+                            { vi: 'Mở rộng mạng lưới Zigbee 3.0 cho các cảm biến ở xa trung tâm', en: 'Extends Zigbee 3.0 mesh network for distant sensors' },
+                            { vi: 'Lưu trạng thái nguồn sau khi mất điện và bảo vệ quá tải thông minh', en: 'Power-off memory and built-in overload protection' }
+                        ]
+                    },
+                    {
+                        vi: 'Ổ Cắm Tường H2 EU',
+                        en: 'Wall Outlet H2 EU',
+                        sku: 'WP-P01D',
+                        desc: {
+                            vi: 'Ổ cắm âm tường thông minh H2 EU đồng bộ thẩm mỹ hoàn hảo với dòng công tắc H1/H2, hỗ trợ chịu tải 16A và đo điện năng.',
+                            en: 'In-wall smart outlet matching H1/H2 switch aesthetics with 16A capacity and power monitoring.'
+                        },
+                        features: [
+                            { vi: 'Chịu tải 16A (3680W), đồng bộ khung viền 55mm sang trọng cùng công tắc Aqara', en: '16A (3680W) capacity matching 55mm European frames' },
+                            { vi: 'Tự động kích hoạt kịch bản dựa trên trạng thái bật/tắt của thiết bị cắm vào', en: 'Triggers automations based on connected appliance power draw' },
+                            { vi: 'Chống quá nhiệt, quá tải và hoạt động như bộ lặp sóng Zigbee 3.0', en: 'Overheat/overload safety plus Zigbee 3.0 repeater functionality' }
+                        ]
+                    },
+                    {
+                        vi: 'Relay T1',
+                        en: 'Relay T1',
+                        sku: 'SSM-U01 / SSM-U02',
+                        desc: {
+                            vi: 'Module điều khiển 1 kênh âm đế nhỏ gọn giúp thông minh hóa công tắc cơ truyền thống mà vẫn giữ nguyên mặt công tắc yêu thích.',
+                            en: 'Ultra-compact single-channel in-wall relay module that smartens existing mechanical switches.'
+                        },
+                        features: [
+                            { vi: 'Tùy chọn bản Có dây N và Không dây N, lắp gọn phía sau đế âm tường', en: 'Available in Neutral and No-Neutral variants fitting behind wall boxes' },
+                            { vi: 'Tương thích cả công tắc bật/tắt thông thường và công tắc nhấn nhả', en: 'Compatible with both rocker and momentary mechanical switches' },
+                            { vi: 'Giữ nguyên thiết kế nội thất mặt công tắc có sẵn của kiến trúc sư', en: 'Preserves existing architectural switch faceplates' }
+                        ]
+                    },
+                    {
+                        vi: 'Relay T2',
+                        en: 'Relay T2',
+                        sku: 'DCM-K01',
+                        desc: {
+                            vi: 'Module rơ-le 2 kênh đa năng hỗ trợ tiếp điểm khô (Dry Contact) và tiếp điểm ướt (Wet Contact) chuyên dùng cho cổng tự động, cửa cuốn, đèn và rèm.',
+                            en: 'Versatile dual-channel relay supporting Dry and Wet Contact modes for gates, garage doors, lights, and motors.'
+                        },
+                        features: [
+                            { vi: 'Hỗ trợ chế độ khóa liên động (Interlock) an toàn cho động cơ hai chiều', en: 'Interlock mode for safe bi-directional motor and blind control' },
+                            { vi: 'Hoạt động linh hoạt với nguồn AC 100–250V hoặc DC 24–60V', en: 'Flexible AC 100–250V and DC 24–60V power input support' },
+                            { vi: 'Tích hợp đo điện năng, bảo vệ quá nhiệt và kết nối Zigbee 3.0 cực ổn định', en: 'Energy monitoring, overheat protection, and reliable Zigbee 3.0' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'lighting',
+                name: { vi: 'Chiếu Sáng', en: 'Lighting' },
+                products: [
+                    {
+                        vi: 'Đèn Ốp Trần T1M',
+                        en: 'Ceiling T1M',
+                        sku: 'CL-L02D',
+                        desc: {
+                            vi: 'Đèn ốp trần thông minh cao cấp kết hợp nguồn sáng chính CCT và vòng viền LED RGBIC 16 triệu màu tạo hiệu ứng không gian độc đáo.',
+                            en: 'Smart ceiling light combining tunable white main illumination with an independent 16M-color RGBIC ambient ring.'
+                        },
+                        features: [
+                            { vi: 'Điều chỉnh độ sáng và nhiệt độ màu 2700K–6500K mượt mà, CRI > 90', en: 'Smooth 2700K–6500K CCT dimming with CRI > 90' },
+                            { vi: 'Vòng sáng RGBIC độc lập dùng làm đèn báo trạng thái an ninh hoặc chill', en: 'Independent RGBIC ring for status alerts and ambient moods' },
+                            { vi: 'Hỗ trợ Apple Home Adaptive Lighting tự đổi màu theo thời gian trong ngày', en: 'Supports Apple Home Adaptive Lighting throughout the day' }
+                        ]
+                    },
+                    {
+                        vi: 'Đèn Chiếu Điểm T2 Pro',
+                        en: 'Spotlight T2 Pro',
+                        sku: 'Aqara T2 Pro Spotlight',
+                        desc: {
+                            vi: 'Đèn chiếu điểm kiến trúc chống chói sâu, chỉ số hoàn màu vượt trội RA>96 giúp tôn vinh trọn vẹn vẻ đẹp nội thất và tác phẩm nghệ thuật.',
+                            en: 'Deep anti-glare architectural spotlight with RA>96 CRI to vividly highlight interiors and artwork.'
+                        },
+                        features: [
+                            { vi: 'Công nghệ dimming siêu mịn 1/10000, không nhấp nháy, chuyển sáng tự nhiên', en: 'Ultra-smooth 1/10000 flicker-free dimming transitions' },
+                            { vi: 'Chỉ số hoàn màu cao RA>96, chóa chống chói sâu bảo vệ thị lực', en: 'High CRI RA>96 with deep anti-glare reflector for visual comfort' },
+                            { vi: 'Dải nhiệt độ màu 2700K–6000K đồng bộ nhịp sinh học và Apple Home', en: '2700K–6000K circadian lighting synced with Apple Home' }
+                        ]
+                    },
+                    {
+                        vi: 'Đèn Âm Trần T2 Pro',
+                        en: 'Downlight T2 Pro',
+                        sku: 'Aqara T2 Pro Downlight',
+                        desc: {
+                            vi: 'Giải pháp chiếu sáng âm trần chuẩn cao cấp với thân nhôm đúc nguyên khối tản nhiệt tối ưu và ánh sáng trung thực chuẩn bảo tàng.',
+                            en: 'Premium recessed downlight featuring die-cast aluminum heat dissipation and gallery-grade illumination.'
+                        },
+                        features: [
+                            { vi: 'Dimming siêu mịn 1/10000, hỗ trợ nhóm đèn bật/tắt đồng bộ không độ trễ', en: '1/10000 smooth dimming with synchronized multi-light grouping' },
+                            { vi: 'Chỉ số hoàn màu RA>96 tái hiện màu sắc gỗ, đá và nội thất sống động', en: 'CRI RA>96 accurately renders natural wood, stone, and fabric tones' },
+                            { vi: 'Điều chỉnh nhiệt độ màu 2700K–6000K theo kịch bản tiếp khách, thư giãn', en: '2700K–6000K tunable white tailored for hosting or relaxation' }
+                        ]
+                    },
+                    {
+                        vi: 'Dây Led RGB T1',
+                        en: 'RGB Led Strip T1',
+                        sku: 'RLS-K01D',
+                        desc: {
+                            vi: 'Dây LED thông minh RGBIC định địa chỉ từng phân đoạn 20cm kèm chip LED trắng chuyên biệt, lý tưởng cho hắt trần, kệ tủ và gaming.',
+                            en: 'Addressable RGBIC smart LED strip with dedicated tunable white diodes for coves, cabinets, and accents.'
+                        },
+                        features: [
+                            { vi: 'Hiển thị đồng thời nhiều dải màu chuyển sắc mượt mà, có chế độ nháy theo nhạc', en: 'Multi-color gradient effects with built-in music sync mode' },
+                            { vi: 'Tùy biến cắt ngắn hoặc nối dài linh hoạt lên đến 10 mét, chuẩn chống nước IP44', en: 'Cuttable and extendable up to 10m with IP44 strip protection' },
+                            { vi: 'Kết nối Zigbee 3.0 đồng bộ Apple HomeKit, Google Home và Matter', en: 'Zigbee 3.0 connectivity for Apple HomeKit, Google Home & Matter' }
+                        ]
+                    },
+                    {
+                        vi: 'Dây Led COB',
+                        en: 'COB Led Strip',
+                        sku: 'Aqara COB LED Strip',
+                        desc: {
+                            vi: 'Dải đèn LED COB ánh sáng liền mạch tuyệt đối không lộ điểm hạt, chuyên dụng cho khe hắt trần thạch cao, tủ rượu và nội thất cao cấp.',
+                            en: 'Dot-free seamless COB LED strip crafted for architectural ceiling coves, cabinetry, and luxury interiors.'
+                        },
+                        features: [
+                            { vi: 'Mật độ chip LED siêu dày tạo vệt sáng đều mịn như đường ánh sáng tự nhiên', en: 'High-density COB layout producing spotless, uniform light lines' },
+                            { vi: 'Chỉ số hoàn màu cao, điều chỉnh độ sáng và nhiệt độ màu mượt mà khi đi cùng Driver', en: 'High CRI with smooth dimming and CCT tuning via smart driver' },
+                            { vi: 'Dễ dàng uốn lượn và thi công theo mọi đường nét thiết kế kiến trúc', en: 'Flexible installation following any custom architectural contour' }
+                        ]
+                    },
+                    {
+                        vi: 'Đèn Ống Bơ T1',
+                        en: 'Surface T1',
+                        sku: 'Aqara Surface T1',
+                        desc: {
+                            vi: 'Đèn gắn nổi kiến trúc thiết kế tối giản sang trọng, giải pháp chiếu sáng thông minh hoàn hảo cho trần bê tông, hành lang và ban công.',
+                            en: 'Minimalist surface-mounted cylinder light tailored for concrete ceilings, corridors, and balconies.'
+                        },
+                        features: [
+                            { vi: 'Lắp nổi trực tiếp không cần khoét lỗ trần thạch cao, giữ thẩm mỹ hiện đại', en: 'Direct surface mounting without requiring ceiling cutouts' },
+                            { vi: 'Thân nhôm sơn tĩnh điện cao cấp, chóa chống chói sâu dịu mắt', en: 'Powder-coated aluminum body with deep anti-glare optics' },
+                            { vi: 'Điều chỉnh độ sáng & nhiệt độ màu 2700K–6000K mượt mà qua Zigbee 3.0', en: 'Smooth 2700K–6000K brightness and CCT control via Zigbee 3.0' }
+                        ]
+                    },
+                    {
+                        vi: 'Ray Nam Châm H1 Pro',
+                        en: 'Magnetic Track H1 Pro',
+                        sku: 'Aqara Track H1 Pro',
+                        desc: {
+                            vi: 'Hệ thống đèn ray nam châm thông minh cao cấp cho phép thay đổi vị trí và phối ghép đa dạng mô-đun đèn chiếu điểm, tán quang, đèn thả.',
+                            en: 'Architectural smart magnetic track system supporting modular spotlights, floodlights, and pendants.'
+                        },
+                        features: [
+                            { vi: 'Tùy biến lắp âm trần, lắp nổi hoặc thả treo theo bản vẽ thiết kế nội thất', en: 'Configurable for recessed, surface-mounted, or suspended installation' },
+                            { vi: 'Hút nam châm điện áp thấp 48V an toàn tuyệt đối, dễ dàng thêm bớt đèn', en: 'Safe 48V low-voltage magnetic snapping for effortless repositioning' },
+                            { vi: 'Điều khiển độc lập từng đèn hoặc theo nhóm ngữ cảnh chiếu sáng nghệ thuật', en: 'Individual or grouped smart control for architectural lighting scenes' }
+                        ]
+                    },
+                    {
+                        vi: 'Ray Nam Châm V1',
+                        en: 'Magnetic Track V1',
+                        sku: 'Aqara Track V1',
+                        desc: {
+                            vi: 'Hệ ray nam châm siêu mảnh thế hệ mới với thiết kế tối giản thanh thoát, hòa quyện hoàn hảo vào các không gian nội thất đương đại.',
+                            en: 'Ultra-slim next-gen magnetic track lighting blending effortlessly into contemporary spaces.'
+                        },
+                        features: [
+                            { vi: 'Kiểu dáng siêu mỏng tinh tế, đa dạng góc chiếu đáp ứng mọi kịch bản ánh sáng', en: 'Ultra-slim profile with multiple beam angles for every scene' },
+                            { vi: 'Hỗ trợ dimming mượt mà, đồng bộ nhiệt độ màu toàn bộ không gian sống', en: 'Smooth dimming and synchronized color temperature across rooms' },
+                            { vi: 'Tư vấn tính toán bố trí công suất và độ rọi lux chuẩn theo mặt bằng thực tế', en: 'Custom layout and lux calculation tailored to your floor plan' }
+                        ]
+                    },
+                    {
+                        vi: 'Dimmer H2 US',
+                        en: 'Dimmer H2 US',
+                        sku: 'Aqara Dimmer H2 US',
+                        desc: {
+                            vi: 'Công tắc chiết áp thông minh chuẩn US hỗ trợ Thread/Zigbee, cho phép điều chỉnh độ sáng mượt mà cho đèn truyền thống có hỗ trợ dim.',
+                            en: 'US-standard Thread/Zigbee smart dimmer switch providing smooth dimming for dimmable lamps.'
+                        },
+                        features: [
+                            { vi: 'Tương thích đa dạng bóng đèn LED, Halogen, sợi đốt hỗ trợ dimming', en: 'Compatible with dimmable LED, Halogen, and incandescent fixtures' },
+                            { vi: 'Hỗ trợ giao thức kép Matter over Thread và Zigbee 3.0 linh hoạt', en: 'Dual Matter-over-Thread and Zigbee 3.0 protocol support' },
+                            { vi: 'Thiết lập ngưỡng sáng tối thiểu/tối đa và tốc độ chuyển sáng theo ý muốn', en: 'Configurable min/max brightness limits and smooth fade rates' }
+                        ]
+                    },
+                    {
+                        vi: 'Dimmer T1 15/24W',
+                        en: 'Dimmer T1 15/24W',
+                        sku: 'Aqara Dimmer Driver T1',
+                        hasMultiVariants: true,
+                        desc: {
+                            vi: 'Bộ nguồn điều khiển dimming thông minh Zigbee 3.0 chuyên dụng cho hệ đèn âm trần, đèn chiếu điểm với 2 mức công suất 15W và 24W.',
+                            en: 'Zigbee 3.0 constant-current smart dimming driver available in 15W and 24W outputs for architectural lamps.'
+                        },
+                        variantGroups: [
+                            { id: 'power', label: { vi: 'Công suất', en: 'Power' }, options: [{ id: '15w', name: '15W' }, { id: '24w', name: '24W' }] }
+                        ],
+                        features: [
+                            { vi: 'Tùy chọn công suất 15W và 24W tương thích chuẩn xác từng dòng đèn dự án', en: '15W and 24W options matched precisely to project fixtures' },
+                            { vi: 'Điều chỉnh độ sáng và nhiệt độ màu siêu mịn, không gây nhấp nháy mắt', en: 'Flicker-free ultra-smooth brightness and CCT modulation' },
+                            { vi: 'Hiệu suất cao, bảo vệ ngắn mạch và ổn định dòng điện tăng tuổi thọ chip LED', en: 'High efficiency with short-circuit protection to extend LED lifespan' }
+                        ]
+                    },
+                    {
+                        vi: 'Driver Led Dây',
+                        en: 'Light Strip Driver',
+                        sku: 'Aqara LED Strip Driver',
+                        desc: {
+                            vi: 'Bộ điều khiển nguồn LED dây Zigbee 3.0 giúp biến các dòng LED dây kiến trúc 12V/24V (đơn sắc, CCT hoặc COB) thành hệ chiếu sáng thông minh.',
+                            en: 'Zigbee 3.0 LED strip controller transforming 12V/24V architectural single-color, CCT, or COB strips into smart lighting.'
+                        },
+                        features: [
+                            { vi: 'Hỗ trợ điều khiển mượt mà LED dây COB, LED hắt trần và LED tủ nội thất', en: 'Smooth control for COB strips, ceiling coves, and cabinet lighting' },
+                            { vi: 'Dimming êm ái từ 1% đến 100%, đồng bộ kịch bản cùng toàn bộ đèn Aqara', en: 'Smooth 1%–100% dimming synced with all Aqara lighting scenes' },
+                            { vi: 'Thiết kế nhỏ gọn dễ dàng giấu kín trên trần thạch cao hoặc hộp kỹ thuật', en: 'Compact form factor easily concealed in ceiling voids or cabinets' }
+                        ]
+                    },
+                    {
+                        vi: 'Dimmer H2 EU',
+                        en: 'Dimmer H2 EU',
+                        sku: 'Aqara Dimmer H2 EU',
+                        desc: {
+                            vi: 'Công tắc xoay dimming chuẩn vuông EU thế hệ mới, mang lại cảm giác xoay cơ học tinh tế kết hợp chuẩn kết nối Matter over Thread & Zigbee.',
+                            en: 'EU square smart rotary dimmer combining tactile dimming control with Matter over Thread & Zigbee.'
+                        },
+                        features: [
+                            { vi: 'Núm xoay mượt mà nhấn để bật/tắt, xoay để tăng giảm độ sáng chính xác', en: 'Smooth rotary knob: press to toggle, rotate for precise dimming' },
+                            { vi: 'Tương thích khung viền 55mm châu Âu, đồng bộ cùng công tắc H2 EU', en: 'Fits 55mm European frames matching the H2 EU switch series' },
+                            { vi: 'Hỗ trợ lắp đặt cả mạch có dây N và không dây N linh hoạt', en: 'Supports both Neutral and No-Neutral installation' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'sensor',
+                name: { vi: 'Cảm Biến', en: 'Sensor' },
+                products: [
+                    {
+                        vi: 'Chuyển Động P1',
+                        en: 'Motion P1',
+                        sku: 'MS-S02',
+                        desc: {
+                            vi: 'Cảm biến chuyển động tích hợp đo ánh sáng với thời lượng pin lên đến 5 năm, tùy chỉnh thời gian phát hiện linh hoạt theo từng khu vực.',
+                            en: 'Motion and illuminance sensor featuring up to 5-year battery life and configurable detection timeouts.'
+                        },
+                        features: [
+                            { vi: 'Tùy chỉnh thời gian phát hiện từ 1 đến 200 giây và 3 mức độ nhạy', en: 'Configurable timeout from 1 to 200 seconds with 3 sensitivity levels' },
+                            { vi: 'Tích hợp cảm biến ánh sáng: chỉ bật đèn khi trời tối tiết kiệm điện', en: 'Built-in light sensor ensures lights trigger only when dark' },
+                            { vi: 'Chân đế xoay 360° linh hoạt, góc quét rộng 170° ở khoảng cách đến 7m', en: '360° stand with 170° wide viewing angle up to 7m range' }
+                        ]
+                    },
+                    {
+                        vi: 'Đa Năng FP300',
+                        en: 'Multi FP300',
+                        sku: 'Aqara FP300',
+                        desc: {
+                            vi: 'Cảm biến hiện diện đa năng thế hệ mới tích hợp đồng thời radar mmWave, PIR chuyển động, ánh sáng, nhiệt độ và độ ẩm.',
+                            en: 'Next-gen multi-sensor combining mmWave presence radar, PIR motion, light, temperature, and humidity.'
+                        },
+                        features: [
+                            { vi: 'Kết hợp radar mmWave và PIR nhận diện siêu chính xác người đang ngồi yên', en: 'Dual mmWave + PIR sensing accurately detects stationary occupants' },
+                            { vi: 'Tích hợp cảm biến môi trường (ánh sáng, nhiệt độ, độ ẩm) giảm số lượng thiết bị gắn trần', en: 'All-in-one environmental sensing reduces ceiling clutter' },
+                            { vi: 'Hỗ trợ kết nối hiện đại, tối ưu tự động hóa ánh sáng và điều hòa', en: 'Modern connectivity optimizing lighting and HVAC automation' }
+                        ]
+                    },
+                    {
+                        vi: 'Hiện Diện FP1E',
+                        en: 'Presence FP1E',
+                        sku: 'PS-S03D',
+                        desc: {
+                            vi: 'Cảm biến hiện diện radar mmWave ứng dụng trí tuệ nhân tạo AI tự học lọc nhiễu, cài đặt siêu nhanh cho phòng làm việc và phòng tắm.',
+                            en: 'AI-powered mmWave presence sensor with spatial learning to eliminate false triggers in offices and bathrooms.'
+                        },
+                        features: [
+                            { vi: 'Phát hiện chính xác người đứng yên, ngồi đọc sách không bị tắt đèn đột ngột', en: 'Accurately detects stationary presence so lights never turn off unexpectedly' },
+                            { vi: 'Thuật toán AI tự nhận diện và loại bỏ nguồn nhiễu như quạt, rèm bay, thú cưng', en: 'AI spatial learning filters out fans, curtains, and small pets' },
+                            { vi: 'Phạm vi phủ sóng 50m², chân đế từ tính xoay 360° dễ lắp đặt', en: '50m² coverage with magnetic 360° rotatable bracket' }
+                        ]
+                    },
+                    {
+                        vi: 'Hiện Diện FP2',
+                        en: 'Presence FP2',
+                        sku: 'PS-S02D',
+                        desc: {
+                            vi: 'Cảm biến hiện diện cao cấp nhất sử dụng radar 60GHz cho phép phân chia lên đến 30 vùng độc lập trong một không gian lớn.',
+                            en: 'Flagship 60GHz mmWave presence sensor supporting up to 30 independent detection zones in one room.'
+                        },
+                        features: [
+                            { vi: 'Chia tối đa 30 vùng (sofa, bàn ăn, giường ngủ...) kích hoạt đèn riêng từng khu vực', en: 'Up to 30 custom zones (sofa, dining, bed) triggering targeted lights' },
+                            { vi: 'Phát hiện cùng lúc đến 5 người, hỗ trợ cảnh báo té ngã và theo dõi giấc ngủ', en: 'Tracks up to 5 people simultaneously with fall detection & sleep monitoring' },
+                            { vi: 'Tích hợp cảm biến ánh sáng, chuẩn chống ẩm IPX5 dùng được trong phòng tắm', en: 'Built-in light sensor and IPX5 rating suitable for humid areas' }
+                        ]
+                    },
+                    {
+                        vi: 'Cửa T1',
+                        en: 'Door & Window T1',
+                        sku: 'DW-S03D',
+                        desc: {
+                            vi: 'Cảm biến đóng mở cửa Zigbee 3.0 siêu nhỏ gọn, phản hồi tức thì khi cửa ra vào, cửa sổ hoặc tủ đồ được mở.',
+                            en: 'Ultra-compact Zigbee 3.0 contact sensor detecting door, window, or cabinet openings instantaneously.'
+                        },
+                        features: [
+                            { vi: 'Tự động bật đèn ngay khi mở cửa về nhà hoặc tắt điều hòa khi cửa sổ mở', en: 'Auto-triggers welcome lights or pauses AC when windows open' },
+                            { vi: 'Gửi thông báo khẩn cấp và hú còi trung tâm khi phát hiện đột nhập', en: 'Sends instant intrusion alerts and triggers hub alarm sirens' },
+                            { vi: 'Tiêu thụ năng lượng cực thấp, thời lượng pin lên đến 2 năm', en: 'Ultra-low power consumption with up to 2 years of battery life' }
+                        ]
+                    },
+                    {
+                        vi: 'Cửa P2',
+                        en: 'Door and Window P2',
+                        sku: 'DW-S02D',
+                        desc: {
+                            vi: 'Cảm biến cửa thế hệ mới hỗ trợ trực tiếp chuẩn Matter over Thread, kết nối thẳng với Apple HomePod/Apple TV không cần Hub trung gian.',
+                            en: 'Native Matter-over-Thread contact sensor connecting directly to Thread Border Routers.'
+                        },
+                        features: [
+                            { vi: 'Hỗ trợ chuẩn Matter over Thread phản hồi cực nhanh và độ trễ thấp', en: 'Native Matter over Thread for ultra-low latency response' },
+                            { vi: 'Tương thích trực tiếp Apple Home, Google Home, Alexa và SmartThings', en: 'Direct cross-platform support for Apple, Google, Alexa & SmartThings' },
+                            { vi: 'Tích hợp nút cấu hình và cảnh báo chống tháo gỡ an ninh', en: 'Includes tamper alert and programmable action button' }
+                        ]
+                    },
+                    {
+                        vi: 'Đa Năng P100',
+                        en: 'Multi P100',
+                        sku: 'Aqara P100',
+                        desc: {
+                            vi: 'Cảm biến đa năng thiết kế tối giản hỗ trợ giám sát trạng thái và kích hoạt kịch bản tự động hóa thông minh linh hoạt.',
+                            en: 'Minimalist multi-purpose sensor built for flexible state monitoring and smart automation triggers.'
+                        },
+                        features: [
+                            { vi: 'Thiết kế nhỏ gọn tinh tế, dễ dàng bố trí tại nhiều vị trí trong ngôi nhà', en: 'Sleek compact profile for versatile placement around the home' },
+                            { vi: 'Phản hồi nhanh chóng, tích hợp liền mạch vào các ngữ cảnh Aqara Home', en: 'Fast responsiveness seamlessly integrated into Aqara Home scenes' },
+                            { vi: 'Hoạt động bền bỉ, tiết kiệm năng lượng tối ưu', en: 'Durable operation with optimized battery efficiency' }
+                        ]
+                    },
+                    {
+                        vi: 'Môi Trường W100',
+                        en: 'Climate W100',
+                        sku: 'Aqara Climate W100',
+                        desc: {
+                            vi: 'Cảm biến khí hậu có màn hình hiển thị nhiệt độ, độ ẩm sắc nét kèm 3 nút nhấn vật lý điều khiển trực tiếp điều hòa và ngữ cảnh.',
+                            en: 'Climate sensor with crisp temperature/humidity screen and 3 physical buttons for direct HVAC and scene control.'
+                        },
+                        features: [
+                            { vi: 'Đo nhiệt độ, độ ẩm độ chính xác cao, hiển thị trực quan trên màn hình lớn', en: 'High-precision temperature and humidity readout on clear display' },
+                            { vi: '3 nút nhấn không dây tích hợp điều khiển nhiệt độ điều hòa hoặc chạy ngữ cảnh', en: '3 programmable buttons for direct climate or scene control' },
+                            { vi: 'Hỗ trợ giao thức kép Thread (Matter) và Zigbee 3.0 linh hoạt', en: 'Supports both Thread (Matter) and Zigbee 3.0 protocols' }
+                        ]
+                    },
+                    {
+                        vi: 'Nhiệt Ẩm T1',
+                        en: 'Temperature & Humidity T1',
+                        sku: 'TH-S02D',
+                        desc: {
+                            vi: 'Cảm biến đo nhiệt độ, độ ẩm và áp suất khí quyển độ chính xác công nghiệp, làm đầu vào thông minh cho hệ thống điều hòa và lọc khí.',
+                            en: 'Industrial-grade temperature, humidity, and atmospheric pressure sensor driving automated climate control.'
+                        },
+                        features: [
+                            { vi: 'Sử dụng cảm biến Sensirion Thụy Sĩ sai số cực thấp (±0.3°C, ±3% RH)', en: 'Swiss Sensirion sensor with high accuracy (±0.3°C, ±3% RH)' },
+                            { vi: 'Tự động bật máy hút ẩm, tạo ẩm hoặc điều chỉnh máy lạnh theo ngưỡng cài đặt', en: 'Automatically controls dehumidifiers, humidifiers, and ACs' },
+                            { vi: 'Lưu trữ biểu đồ lịch sử môi trường và thời lượng pin đến 2 năm', en: 'Logs historical climate data with up to 2-year battery life' }
+                        ]
+                    },
+                    {
+                        vi: 'Rò Rỉ Nước T1',
+                        en: 'Water Leak T1',
+                        sku: 'WL-S02D',
+                        desc: {
+                            vi: 'Cảm biến phát hiện tràn nước chuẩn chống nước IP67, bảo vệ sàn gỗ, tủ bếp và phòng máy khỏi nguy cơ rò rỉ nước.',
+                            en: 'IP67 waterproof flood sensor protecting hardwood floors, kitchens, and utility rooms from water damage.'
+                        },
+                        features: [
+                            { vi: 'Phát hiện mực nước cực nhạy từ 0.5mm, báo động ngay lập tức về điện thoại', en: 'Detects water levels as low as 0.5mm with instant mobile alerts' },
+                            { vi: 'Liên kết trực tiếp với Van khóa nước T1 tự động khóa nguồn nước tổng', en: 'Links with Valve Controller T1 to automatically shut off main water' },
+                            { vi: 'Chuẩn kháng nước kháng bụi IP67, hoạt động bền bỉ dưới bồn rửa và máy giặt', en: 'IP67 dust and waterproof build for sinks and laundry areas' }
+                        ]
+                    },
+                    {
+                        vi: 'Báo Khói',
+                        en: 'Smoke Detector',
+                        sku: 'JY-GZ-01AQ',
+                        desc: {
+                            vi: 'Cảm biến báo khói quang học độ nhạy cao, còi hú 85dB kết hợp liên kết báo động đồng bộ toàn bộ các thiết bị trong ngôi nhà.',
+                            en: 'High-sensitivity photoelectric smoke detector with 85dB siren and whole-home multi-device alarm linking.'
+                        },
+                        features: [
+                            { vi: 'Còi báo động công suất lớn 85dB kèm đèn LED nhấp nháy cảnh báo trực quan', en: 'Loud 85dB built-in siren with visual flashing LED warning' },
+                            { vi: 'Cảnh báo liên kết: phát hiện khói ở 1 phòng sẽ hú đồng loạt mọi Hub & cảm biến khác', en: 'Multi-device grouping triggers all hubs and detectors simultaneously' },
+                            { vi: 'Thời lượng pin bền bỉ lên đến 10 năm, kết nối Zigbee 3.0 siêu ổn định', en: 'Up to 10-year battery life with reliable Zigbee 3.0 connectivity' }
+                        ]
+                    },
+                    {
+                        vi: 'Báo Khí Gas',
+                        en: 'Natural Gas Detector',
+                        sku: 'JT-BZ-01AQ',
+                        desc: {
+                            vi: 'Cảm biến phát hiện rò rỉ khí gas (CH4) chuẩn an toàn cho khu vực bếp, tự động kích hoạt quạt hút mùi và khóa van gas khẩn cấp.',
+                            en: 'Methane (CH4) natural gas leak detector for kitchens, automatically triggering exhaust fans and valve shutoff.'
+                        },
+                        features: [
+                            { vi: 'Cảm biến bán dẫn nhạy bén, báo động còi lớn và gửi thông báo khẩn từ xa', en: 'Sensitive gas sensing with loud siren and remote emergency alerts' },
+                            { vi: 'Liên kết tự động khóa van tổng và bật hệ thống thông gió khi có sự cố', en: 'Automates gas valve shutoff and exhaust ventilation upon leak detection' },
+                            { vi: 'Cắm nguồn trực tiếp 24/7, tương thích Apple Home và Aqara Home', en: '24/7 continuous mains power with Apple Home & Aqara Home support' }
+                        ]
+                    },
+                    {
+                        vi: 'Rung T1',
+                        en: 'Vibration T1',
+                        sku: 'VB-S01D',
+                        desc: {
+                            vi: 'Cảm biến phát hiện rung lắc, nghiêng và rơi vỡ chuyên dùng bảo vệ cửa kính, két sắt, tủ trưng bày hoặc nhận biết máy giặt chạy xong.',
+                            en: 'Vibration, tilt, and drop sensor ideal for glass windows, safes, display cabinets, and appliance alerts.'
+                        },
+                        features: [
+                            { vi: 'Cảm biến gia tốc 3 trục độ chính xác cao, tùy chỉnh 3 mức độ nhạy', en: 'High-precision 3-axis accelerometer with 3 sensitivity levels' },
+                            { vi: 'Cảnh báo tức thì khi có lực tác động bất thường lên cửa kính hoặc két sắt', en: 'Instant alerts upon impact on glass panes or safes' },
+                            { vi: 'Thiết kế siêu mỏng dễ dàng dán kín đáo, pin dùng đến 2 năm', en: 'Slim discreet form factor with up to 2 years of battery life' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'lock',
+                name: { vi: 'Khóa Cửa', en: 'Smart Door Lock' },
+                products: [
+                    {
+                        vi: 'Khóa A100',
+                        en: 'Lock A100',
+                        sku: 'ZNMS02ES',
+                        desc: {
+                            vi: 'Khóa cửa thông minh tay gạt bán chạy nhất của Aqara, hỗ trợ Apple Home Key chạm iPhone/Apple Watch mở cửa cực kỳ tiện lợi.',
+                            en: 'Aqara best-selling lever smart lock supporting Apple Home Key tap-to-unlock with iPhone and Apple Watch.'
+                        },
+                        features: [
+                            { vi: '9 phương thức mở khóa: Apple Home Key, vân tay bán dẫn 3D, mật khẩu, NFC, chìa cơ...', en: '9 unlock methods: Apple Home Key, 3D fingerprint, PIN, NFC, mechanical key' },
+                            { vi: 'Kết nối Zigbee 3.0 & Bluetooth, tự động bật đèn chào đón theo từng thành viên mở cửa', en: 'Zigbee 3.0 & Bluetooth triggering personalized welcome scenes per user' },
+                            { vi: 'Thân khóa hợp kim nhôm nguyên khối, lõi khóa chuẩn C bảo mật cao nhất', en: 'Unibody aluminum alloy chassis with top-grade C-level cylinder' }
+                        ]
+                    },
+                    {
+                        vi: 'Khóa D100',
+                        en: 'Lock D100',
+                        sku: 'ZNMS20LM',
+                        desc: {
+                            vi: 'Khóa thông minh Push-Pull tự động hoàn toàn với thiết kế mặt kính tràn viền sang trọng, mở cửa mượt mà không cần thao tác gạt tay.',
+                            en: 'Fully automatic Push-Pull smart lock with sleek glass facade for effortless keyless entry.'
+                        },
+                        features: [
+                            { vi: 'Thân khóa tự động đóng mở chốt trong 1 giây, hỗ trợ Apple Home Key & Google Home', en: '1-second fully automatic mortise with Apple Home Key & Google Home' },
+                            { vi: 'Pin sạc Lithium dung lượng lớn dùng đến 12 tháng, cổng sạc khẩn cấp USB-C', en: 'Rechargeable Lithium battery lasting up to 12 months with USB-C backup' },
+                            { vi: 'Tích hợp chuông cửa, cảm biến trạng thái chốt và báo động cạy phá cửa', en: 'Integrated doorbell, lock status sensors, and anti-tamper alarm' }
+                        ]
+                    },
+                    {
+                        vi: 'Khóa D200i',
+                        en: 'Lock D200i',
+                        sku: 'ZNMS23LM',
+                        desc: {
+                            vi: 'Khóa Push-Pull cao cấp tích hợp nhận diện khuôn mặt 3D cấu trúc ánh sáng (Face ID), mở cửa hoàn toàn không chạm ngay khi bước đến.',
+                            en: 'Flagship Push-Pull smart lock with 3D structured-light facial recognition for touchless entry.'
+                        },
+                        features: [
+                            { vi: 'Nhận diện khuôn mặt 3D chống giả mạo bằng ảnh/video, hoạt động cả trong bóng tối', en: '3D Face ID anti-spoofing technology working reliably even in the dark' },
+                            { vi: 'Hỗ trợ Apple Home Key, NFC, mật khẩu một lần từ xa và chìa cơ khẩn cấp', en: 'Supports Apple Home Key, NFC, remote one-time PINs, and emergency key' },
+                            { vi: 'Thân khóa tự động siêu êm, đồng bộ ngữ cảnh an ninh toàn nhà', en: 'Whisper-quiet automatic mortise synced with whole-home security scenes' }
+                        ]
+                    },
+                    {
+                        vi: 'Khóa B50',
+                        en: 'Lock B50',
+                        sku: 'Aqara B50',
+                        desc: {
+                            vi: 'Khóa chốt chết thông minh thiết kế gọn gàng, tối ưu cho cửa chính căn hộ và cửa phòng ngủ với thao tác mở khóa nhanh nhạy.',
+                            en: 'Compact smart deadbolt tailored for apartment entryways and interior rooms with swift access.'
+                        },
+                        features: [
+                            { vi: 'Mở khóa bằng mật khẩu, ứng dụng điện thoại, giọng nói và chìa khóa cơ dự phòng', en: 'Unlock via PIN code, mobile app, voice assistants, and backup key' },
+                            { vi: 'Tự động khóa cửa sau thời gian cài đặt, an tâm tuyệt đối khi ra ngoài', en: 'Configurable auto-lock feature for complete peace of mind' },
+                            { vi: 'Cấp mật khẩu tạm thời theo khung giờ cho khách hoặc nhân viên vệ sinh', en: 'Generate time-limited temporary PINs for guests or housekeeping' }
+                        ]
+                    },
+                    {
+                        vi: 'Khóa U100',
+                        en: 'Lock U100',
+                        sku: 'DL-D01D',
+                        desc: {
+                            vi: 'Khóa chốt chết (Deadbolt) hàng đầu hỗ trợ Apple Home Key, cảm biến vân tay siêu nhạy và kháng nước chuẩn IP65.',
+                            en: 'Leading smart deadbolt combining Apple Home Key, rapid fingerprint reader, and IP65 weather resistance.'
+                        },
+                        features: [
+                            { vi: 'Hỗ trợ Apple Home Key, vân tay lưu đến 50 dấu, mật khẩu ảo chống nhìn trộm', en: 'Apple Home Key, 50 fingerprints, and anti-peep virtual passcodes' },
+                            { vi: 'Tích hợp con quay hồi chuyển tự động khóa cửa ngay khi cửa đóng khít', en: 'Built-in gyroscope enables automatic locking upon door closure' },
+                            { vi: 'Chuẩn kháng nước IP65 mặt ngoài, hỗ trợ Zigbee 3.0 và Matter qua Hub', en: 'IP65 exterior rating with Zigbee 3.0 and Matter support via Hub' }
+                        ]
+                    },
+                    {
+                        vi: 'Khóa U200',
+                        en: 'Lock U200',
+                        sku: 'EL-D02D',
+                        desc: {
+                            vi: 'Khóa thông minh dạng Retrofit lắp trực tiếp lên ổ khóa cơ có sẵn không cần khoan đục cửa, hỗ trợ chuẩn Matter over Thread.',
+                            en: 'Retrofit smart lock mounting over existing cylinders without drilling, featuring Matter over Thread.'
+                        },
+                        features: [
+                            { vi: 'Giữ nguyên ổ khóa cơ và mặt ngoài cửa chung cư, lắp đặt nhanh chóng', en: 'Preserves existing door cylinder and exterior aesthetic with fast setup' },
+                            { vi: 'Đi kèm bàn phím vân tay không dây chống nước IPX5 hỗ trợ Apple Home Key & NFC', en: 'Includes IPX5 wireless keypad with fingerprint, Apple Home Key & NFC' },
+                            { vi: 'Hỗ trợ Matter over Thread, chế độ mở khóa yên tĩnh vào ban đêm', en: 'Native Matter over Thread with Quiet Unlock mode for nighttime' }
+                        ]
+                    },
+                    {
+                        vi: 'Khóa U50',
+                        en: 'Lock U50',
+                        sku: 'DL-D05D',
+                        desc: {
+                            vi: 'Khóa chốt chết thông minh nhỏ gọn trang bị Apple Home Key, kết nối Zigbee 3.0 và độ bền chuẩn ANSI/BHMA cấp 3.',
+                            en: 'Streamlined smart deadbolt offering Apple Home Key, Zigbee 3.0, and ANSI/BHMA Grade 3 durability.'
+                        },
+                        features: [
+                            { vi: 'Chạm iPhone/Apple Watch mở cửa qua Apple Home Key, hỗ trợ mật khẩu & NFC', en: 'Tap iPhone/Apple Watch via Apple Home Key plus PIN & NFC access' },
+                            { vi: 'Tự động khóa cửa thông minh, chống nước IPX5 phù hợp cửa sảnh ngoài trời có mái che', en: 'Smart auto-lock and IPX5 weather resistance' },
+                            { vi: 'Cổng USB-C cấp nguồn khẩn cấp và đồng bộ tự động hóa cùng hệ sinh thái Aqara', en: 'Emergency USB-C port and seamless Aqara ecosystem automations' }
+                        ]
+                    },
+                    {
+                        vi: 'Khóa U300',
+                        en: 'Lock U300',
+                        sku: 'DL-D02D',
+                        desc: {
+                            vi: 'Khóa tay gạt thông minh thế hệ mới chuẩn Matter over Thread, thiết kế tinh gọn tối ưu cho cửa phòng ngủ, phòng làm việc và cửa phụ.',
+                            en: 'Next-gen Matter-over-Thread smart lever lock crafted for bedrooms, home offices, and side doors.'
+                        },
+                        features: [
+                            { vi: 'Vân tay tích hợp ngay trên tay cầm: chạm và gạt mở cửa trong 1 động tác mượt mà', en: 'Ergonomic fingerprint sensor on handle for one-motion unlock' },
+                            { vi: 'Hỗ trợ Apple Home Key, Matter over Thread và chế độ thông hành (Passage Mode)', en: 'Apple Home Key, Matter over Thread, and Passage Mode' },
+                            { vi: 'Chuẩn kháng nước IPX4, thời lượng pin lên đến 10 tháng', en: 'IPX4 weather resistance with up to 10 months of battery life' }
+                        ]
+                    },
+                    {
+                        vi: 'Khóa U400',
+                        en: 'Lock U400',
+                        sku: 'Aqara U400',
+                        desc: {
+                            vi: 'Dòng khóa thông minh thế hệ mới tích hợp công nghệ mở khóa bảo mật đa lớp, đồng bộ chuẩn Matter và Apple Home Key.',
+                            en: 'Next-generation smart lock delivering multi-layer security, native Matter, and Apple Home Key support.'
+                        },
+                        features: [
+                            { vi: 'Thiết kế hiện đại cao cấp, nâng tầm thẩm mỹ cửa chính căn hộ và biệt thự', en: 'Modern premium design elevating apartment and villa entryways' },
+                            { vi: 'Mở khóa nhanh nhạy với sinh trắc học, Apple Home Key và quản lý quyền truy cập từ xa', en: 'Fast biometric access, Apple Home Key, and remote access management' },
+                            { vi: 'Tích hợp cảm biến an ninh cảnh báo trạng thái cửa theo thời gian thực', en: 'Real-time door status monitoring and security alerts' }
+                        ]
+                    },
+                    {
+                        vi: 'Khóa U500',
+                        en: 'Lock U500',
+                        sku: 'Aqara U500',
+                        desc: {
+                            vi: 'Dòng khóa cửa thông minh phân khúc cao cấp dành cho biệt thự và dự án hạng sang, hội tụ thiết kế đẳng cấp cùng công nghệ bảo mật tối tân.',
+                            en: 'Flagship luxury smart lock engineered for villas and premium projects with cutting-edge security.'
+                        },
+                        features: [
+                            { vi: 'Hoàn thiện vật liệu cao cấp, vận hành êm ái và chắc chắn chuẩn dự án hạng sang', en: 'Luxury-grade materials with quiet, solid high-security operation' },
+                            { vi: 'Đa dạng phương thức mở khóa không chạm hiện đại, tương thích Apple Home & Matter', en: 'Modern touchless unlock methods with Apple Home & Matter compatibility' },
+                            { vi: 'Liên kết toàn diện với hệ thống camera, chiếu sáng và an ninh trung tâm', en: 'Full integration with cameras, lighting, and central security systems' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'camera',
+                name: { vi: 'Camera An Ninh', en: 'Security Camera' },
+                products: [
+                    {
+                        vi: 'Camera E1',
+                        en: 'Camera E1',
+                        sku: 'CH-C01E',
+                        desc: {
+                            vi: 'Camera an ninh trong nhà xoay 360° độ phân giải 2K, trang bị Wi-Fi 6 siêu mượt và hỗ trợ Apple HomeKit Secure Video.',
+                            en: 'Indoor 360° 2K pan-tilt security camera featuring fast Wi-Fi 6 and Apple HomeKit Secure Video.'
+                        },
+                        features: [
+                            { vi: 'Độ phân giải 2K 1296p rõ nét, xoay ngang 360° tự động bám theo người', en: '2K 1296p clarity with 360° pan-tilt and automatic person tracking' },
+                            { vi: 'Kết nối Wi-Fi 6 & Bluetooth 5.2 giúp xem trực tiếp mượt mà không độ trễ', en: 'Wi-Fi 6 & Bluetooth 5.2 for smooth, low-latency live streaming' },
+                            { vi: 'Chế độ riêng tư xoay giấu ống kính và hỗ trợ lưu trữ iCloud / thẻ nhớ / NAS', en: 'Privacy shutter mode with iCloud, microSD, and NAS storage' }
+                        ]
+                    },
+                    {
+                        vi: 'Camera G100',
+                        en: 'Camera G100',
+                        sku: 'Aqara G100',
+                        desc: {
+                            vi: 'Camera an ninh nhỏ gọn linh hoạt cho không gian trong nhà và khu vực có mái che, ghi hình sắc nét và tích hợp cảnh báo thông minh.',
+                            en: 'Compact, versatile security camera delivering sharp surveillance and smart alerts for indoor & covered areas.'
+                        },
+                        features: [
+                            { vi: 'Chất lượng hình ảnh độ phân giải cao, quan sát rõ ràng cả ngày lẫn đêm', en: 'High-definition imaging for clear day and night monitoring' },
+                            { vi: 'Nhận diện chuyển động thông minh, giảm thiểu báo động giả', en: 'Intelligent motion detection minimizing false alarms' },
+                            { vi: 'Tương thích Apple HomeKit Secure Video và hệ sinh thái Aqara Home', en: 'Compatible with Apple HomeKit Secure Video and Aqara Home' }
+                        ]
+                    },
+                    {
+                        vi: 'Camera G2H Pro',
+                        en: 'Camera G2H Pro',
+                        sku: 'CH-C01',
+                        desc: {
+                            vi: 'Camera an ninh trong nhà góc siêu rộng 146° tích hợp sẵn Hub Zigbee 3.0 mạnh mẽ, giải pháp 2 trong 1 tối ưu chi phí cho căn hộ.',
+                            en: 'Ultra-wide 146° indoor camera with built-in Zigbee 3.0 Hub—an ideal 2-in-1 apartment solution.'
+                        },
+                        features: [
+                            { vi: 'Góc nhìn rộng 146° bao quát toàn bộ căn phòng, đàm thoại hai chiều rõ nét', en: '146° ultra-wide field of view with crisp 2-way audio' },
+                            { vi: 'Tích hợp Hub Zigbee 3.0 kết nối lên đến 128 thiết bị cảm biến & công tắc', en: 'Built-in Zigbee 3.0 Hub supporting up to 128 child devices' },
+                            { vi: 'Hỗ trợ Apple HomeKit Secure Video, khoanh vùng riêng tư và lưu trữ NAS', en: 'HomeKit Secure Video, privacy masking zones, and NAS storage' }
+                        ]
+                    },
+                    {
+                        vi: 'Camera G3',
+                        en: 'Camera G3',
+                        sku: 'CH-H03',
+                        desc: {
+                            vi: 'Camera Hub xoay 360° 2K tích hợp AI nhận diện khuôn mặt, cử chỉ tay và điều khiển hồng ngoại IR cho TV, điều hòa.',
+                            en: '360° 2K Camera Hub featuring AI facial & gesture recognition plus built-in IR appliance control.'
+                        },
+                        features: [
+                            { vi: 'Độ phân giải 2K 1296p, tự động xoay 360° bám bắt người và thú cưng', en: '2K 1296p clarity with 360° automatic human and pet tracking' },
+                            { vi: 'Nhận diện 5 cử chỉ tay kích hoạt kịch bản thông minh không cần chạm điện thoại', en: '5 AI hand gestures trigger smart home scenes effortlessly' },
+                            { vi: 'Tích hợp Hub Zigbee 3.0, bộ phát hồng ngoại IR và chế độ riêng tư vật lý', en: 'Built-in Zigbee 3.0 Hub, IR blaster, and physical privacy shutter' }
+                        ]
+                    },
+                    {
+                        vi: 'Camera G350',
+                        en: 'Camera G350',
+                        sku: 'CH-C14D',
+                        desc: {
+                            vi: 'Camera Hub xoay 360° thế hệ mới bản Global, hội tụ giám sát thông minh sắc nét cùng trung tâm Zigbee / Thread / Matter.',
+                            en: 'Next-gen Global 360° Camera Hub uniting ultra-clear surveillance with a Zigbee / Thread / Matter hub.'
+                        },
+                        features: [
+                            { vi: 'Góc quay toàn cảnh 360°, bám bắt chuyển động thông minh mượt mà', en: '360° panoramic rotation with smooth intelligent tracking' },
+                            { vi: 'Tích hợp đa giao thức Zigbee 3.0, Thread Border Router và Matter', en: 'Integrated Zigbee 3.0, Thread Border Router, and Matter support' },
+                            { vi: 'Hỗ trợ Apple HomeKit Secure Video và đàm thoại hai chiều chất lượng cao', en: 'Apple HomeKit Secure Video and clear 2-way intercom' }
+                        ]
+                    },
+                    {
+                        vi: 'Camera G5 Pro Wifi',
+                        en: 'Camera G5 Pro Wifi',
+                        sku: 'CH-C07D',
+                        desc: {
+                            vi: 'Camera Hub ngoài trời cao cấp phiên bản Wi-Fi băng tần kép, nổi bật với cảm biến ghi hình màu ban đêm True Color và AI cục bộ.',
+                            en: 'Flagship outdoor Wi-Fi Camera Hub featuring True Color night vision and on-device AI recognition.'
+                        },
+                        features: [
+                            { vi: 'Ghi hình 2.6K có màu ban đêm siêu nét, vỏ bền bỉ chống chịu thời tiết khắc nghiệt', en: '2.6K True Color night vision in a weather-resistant outdoor chassis' },
+                            { vi: 'AI nhận diện khuôn mặt, xe cộ, thú cưng, kiện hàng ngay trên thiết bị', en: 'On-device AI for faces, vehicles, pets, and package detection' },
+                            { vi: 'Tích hợp Hub Zigbee/Thread/Matter, hỗ trợ HomeKit Secure Video và RTSP', en: 'Built-in Zigbee/Thread/Matter Hub with HKSV and RTSP streaming' }
+                        ]
+                    },
+                    {
+                        vi: 'Camera G5 Pro POE',
+                        en: 'Camera G5 Pro POE',
+                        sku: 'CH-C03D',
+                        desc: {
+                            vi: 'Phiên bản chuyên dụng dự án cấp nguồn và truyền dẫn tín hiệu qua cáp mạng PoE duy nhất, đảm bảo an ninh ổn định tuyệt đối 24/7.',
+                            en: 'Project-grade PoE outdoor Camera Hub delivering 24/7 enterprise stability over a single Ethernet cable.'
+                        },
+                        features: [
+                            { vi: 'Cấp nguồn và mạng chuẩn PoE (RJ45) chống nhiễu, tối ưu cho biệt thự & sân vườn', en: 'Single-cable PoE (RJ45) power and data ideal for villas and yards' },
+                            { vi: 'Độ phân giải 2.6K True Color ban đêm, tích hợp đèn trợ sáng và còi cảnh báo', en: '2.6K True Color night vision with integrated spotlight and siren' },
+                            { vi: 'Tích hợp Hub Zigbee/Thread/Matter, hỗ trợ mã hóa đầu cuối Apple HomeKit', en: 'Built-in Zigbee/Thread/Matter Hub with end-to-end HomeKit encryption' }
+                        ]
+                    },
+                    {
+                        vi: 'Camera G400',
+                        en: 'Camera G400',
+                        sku: 'Aqara G400',
+                        desc: {
+                            vi: 'Camera an ninh chuyên dụng giám sát khu vực lối vào và ngoại thất với độ phân giải sắc nét và cảnh báo chuyển động thông minh.',
+                            en: 'Dedicated entry and exterior security camera featuring sharp imaging and intelligent motion alerts.'
+                        },
+                        features: [
+                            { vi: 'Thiết kế bền bỉ phù hợp giám sát cổng, hiên nhà và hành lang', en: 'Durable build ideal for gates, porches, and corridors' },
+                            { vi: 'Cảnh báo tức thì khi phát hiện chuyển động bất thường, đàm thoại hai chiều', en: 'Instant anomaly alerts with 2-way voice communication' },
+                            { vi: 'Đồng bộ mượt mà với màn hình trung tâm S1 Plus và Apple Home', en: 'Seamless streaming to S1 Plus panel and Apple Home' }
+                        ]
+                    },
+                    {
+                        vi: 'Camera G410',
+                        en: 'Camera G410',
+                        sku: 'CH-C09D',
+                        desc: {
+                            vi: 'Chuông cửa hình thông minh trung tâm G410 độ phân giải 2K góc siêu rộng 175°, tích hợp cảm biến radar mmWave và Hub Zigbee/Thread.',
+                            en: '2K 175° ultra-wide smart video doorbell hub featuring mmWave presence radar and Zigbee/Thread.'
+                        },
+                        features: [
+                            { vi: 'Độ phân giải 2K tỷ lệ 4:3 góc 175° quan sát trọn vẹn từ đầu đến chân khách đến nhà', en: '2K 4:3 175° head-to-toe view of visitors and delivered packages' },
+                            { vi: 'Tích hợp cảm biến radar mmWave nhận diện chính xác người đứng trước cửa', en: 'Built-in mmWave radar eliminates false passing-by triggers' },
+                            { vi: 'Chime trong nhà tích hợp Hub Zigbee/Thread/Matter, dùng pin hoặc nguồn trực tiếp', en: 'Indoor chime acts as Zigbee/Thread/Matter Hub; battery or wired power' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'curtain',
+                name: { vi: 'Động Cơ Rèm', en: 'Curtain Control' },
+                products: [
+                    {
+                        vi: 'Động Cơ Rèm Cuốn',
+                        en: 'Roller Shade',
+                        sku: 'SRSC-M01',
+                        desc: {
+                            vi: 'Động cơ ống âm trần chuyên dụng cho rèm cuốn, rèm cầu vồng và rèm Roman, vận hành êm ái và ẩn gọn hoàn toàn trong ống rèm.',
+                            en: 'Tubular motor hidden inside roller, zebra, and Roman shades for quiet, sleek automation.'
+                        },
+                        features: [
+                            { vi: 'Thiết kế lắp âm trong ống rèm hoàn toàn thẩm mỹ, không lộ dây hay thân máy', en: 'Concealed inside the shade tube for clean architectural aesthetics' },
+                            { vi: 'Hẹn giờ tự động mở đón nắng sáng, điều chỉnh chính xác từng phần trăm độ mở', en: 'Scheduled sunrise opening with precise percentage positioning' },
+                            { vi: 'Kết nối Zigbee 3.0 tương thích Apple HomeKit, Google Home và điều khiển giọng nói', en: 'Zigbee 3.0 compatible with Apple HomeKit, Google Home & voice control' }
+                        ]
+                    },
+                    {
+                        vi: 'Động Cơ Rèm CD-M01D',
+                        en: 'Curtain Motor CD-M01D',
+                        sku: 'CD-M01D',
+                        desc: {
+                            vi: 'Động cơ rèm vải tiêu chuẩn quốc tế Zigbee 3.0, hỗ trợ kéo mồi nhẹ bằng tay tự chạy và vẫn kéo tay nhẹ nhàng khi mất điện.',
+                            en: 'International-standard Zigbee 3.0 drapery motor with touch-to-go activation and manual pull on power loss.'
+                        },
+                        features: [
+                            { vi: 'Tính năng kéo mồi thông minh: chỉ cần kéo nhẹ vải rèm, động cơ sẽ tự đóng/mở hết hành trình', en: 'Gentle tug triggers automatic full opening or closing' },
+                            { vi: 'Tự động dừng khi gặp vật cản bảo vệ trẻ nhỏ và giữ bền cho hệ ray rèm', en: 'Automatic obstacle detection stops the motor safely' },
+                            { vi: 'Vận hành êm ái, hỗ trợ rèm mở 1 bên, mở 2 bên và ray uốn cong theo thiết kế', en: 'Quiet operation supporting single, double, and curved tracks' }
+                        ]
+                    },
+                    {
+                        vi: 'Kéo Rèm E1',
+                        en: 'Driver E1',
+                        sku: 'CM-M01',
+                        desc: {
+                            vi: 'Thiết bị kéo rèm vải dùng pin sạc lắp trực tiếp lên thanh rèm có sẵn (ray U, ray I, thanh tròn) không cần đi dây điện hay thay ray.',
+                            en: 'Battery-powered retrofit curtain driver clipping directly onto existing U/I tracks or rods with zero wiring.'
+                        },
+                        features: [
+                            { vi: 'Lắp đặt nhanh chóng trong vài phút cho nhà đã hoàn thiện nội thất không có nguồn chờ', en: 'Installs in minutes on finished homes without pre-wired power' },
+                            { vi: 'Tích hợp cảm biến ánh sáng tự đóng rèm khi trời nắng gắt bảo vệ nội thất', en: 'Built-in light sensor auto-closes curtains during harsh sunlight' },
+                            { vi: 'Pin sạc dung lượng lớn dùng đến 1 năm, chịu tải tối đa 12kg', en: 'Up to 1-year rechargeable battery life supporting up to 12kg load' }
+                        ]
+                    },
+                    {
+                        vi: 'Động Cơ Rèm C3',
+                        en: 'Curtain Motor C3',
+                        sku: 'ZNCLBL01LM / C3',
+                        desc: {
+                            vi: 'Động cơ rèm vải cao cấp nhất dành cho biệt thự, penthouse và hệ rèm thông tầng với tải trọng lên đến 80kg và độ ồn siêu thấp.',
+                            en: 'Flagship heavy-duty drapery motor for villas and double-height curtains up to 80kg with ultra-quiet acoustics.'
+                        },
+                        features: [
+                            { vi: 'Sức kéo mạnh mẽ lên đến 80kg, vận hành cực êm với độ ồn chỉ dưới 26dB', en: 'Powerful 80kg load capacity with whisper-quiet <26dB acoustics' },
+                            { vi: 'Tùy chỉnh 3 tốc độ đóng mở mượt mà, tự khởi động nhẹ và giảm tốc cuối hành trình', en: '3 customizable speeds with soft-start and soft-stop motion' },
+                            { vi: 'Hỗ trợ kéo mồi bằng tay, kéo nhẹ khi mất điện và đồng bộ Apple HomeKit', en: 'Touch-to-go start, manual override on power outage, and HomeKit support' }
+                        ]
+                    },
+                    {
+                        vi: 'Kéo Rèm Cuốn E1',
+                        en: 'Roller Shade Driver E1',
+                        sku: 'RSD-M01',
+                        desc: {
+                            vi: 'Bộ kéo tự động gắn trực tiếp lên dây kéo chuỗi bi của các bộ rèm cuốn, rèm cầu vồng có sẵn giúp nâng cấp thông minh cực nhanh.',
+                            en: 'Retrofit motor attaching to existing beaded chains of roller and zebra blinds for instant automation.'
+                        },
+                        features: [
+                            { vi: 'Tương thích hầu hết dây kéo bi nhựa và kim loại có sẵn mà không cần thay rèm mới', en: 'Fits most existing plastic and metal beaded chains without replacing blinds' },
+                            { vi: 'Dùng pin sạc USB-C linh hoạt hoặc cắm nguồn trực tiếp, thiết lập giới hạn trên/dưới chuẩn xác', en: 'USB-C rechargeable or wired power with accurate open/close limits' },
+                            { vi: 'Đi kèm nút bấm trực tiếp trên thân máy và điều khiển qua app/giọng nói', en: 'On-body control buttons plus app and voice assistant integration' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'remote',
+                name: { vi: 'Điều Khiển', en: 'Remote Control' },
+                products: [
+                    {
+                        vi: 'Khối Lập Phương T1',
+                        en: 'Cube T1 Pro',
+                        sku: 'CTP-R01',
+                        desc: {
+                            vi: 'Bộ điều khiển ngữ cảnh hình khối lập phương độc đáo, cho phép điều khiển đèn, rèm và nhạc bằng các cử chỉ xoay, lật, lắc và gõ thú vị.',
+                            en: 'Playful 6-sided smart cube controller triggering lights, curtains, and scenes via flip, rotate, shake, and tap.'
+                        },
+                        features: [
+                            { vi: 'Chế độ Scene Mode 6 mặt rõ ràng: mỗi mặt tương ứng 1 ngữ cảnh sống khác nhau', en: '6-sided Scene Mode assigning each face to a dedicated home scene' },
+                            { vi: 'Xoay khối lập phương để tăng giảm độ sáng đèn hoặc phần trăm mở rèm mượt mà', en: 'Rotate the cube to smoothly adjust light brightness or curtain position' },
+                            { vi: 'Tương thích Apple HomeKit, thiết kế nhỏ gọn đặt bàn trà, tab đầu giường', en: 'Apple HomeKit compatible; compact design for coffee tables or nightstands' }
+                        ]
+                    },
+                    {
+                        vi: 'Giọng Nói H1',
+                        en: 'Voice Mate H1',
+                        sku: 'Aqara Voice Mate H1',
+                        desc: {
+                            vi: 'Thiết bị điều khiển giọng nói và kích hoạt ngữ cảnh thông minh nhỏ gọn, mở rộng khả năng tương tác tự nhiên cho hệ sinh thái Aqara.',
+                            en: 'Compact voice control companion expanding natural hands-free interaction across the Aqara ecosystem.'
+                        },
+                        features: [
+                            { vi: 'Kích hoạt nhanh các kịch bản chiếu sáng, điều hòa và rèm cửa bằng giọng nói', en: 'Triggers lighting, climate, and curtain scenes via voice commands' },
+                            { vi: 'Thiết kế tối giản tinh tế, dễ dàng đặt tại phòng khách hoặc phòng ngủ', en: 'Minimalist form factor ideal for living rooms or bedrooms' },
+                            { vi: 'Tích hợp liền mạch vào hệ thống tự động hóa trung tâm của ngôi nhà', en: 'Seamlessly integrated into whole-home central automations' }
+                        ]
+                    },
+                    {
+                        vi: 'Nút Bấm Mini T1',
+                        en: 'Mini Switch T1',
+                        sku: 'WB-R02D',
+                        desc: {
+                            vi: 'Nút nhấn không dây Zigbee 3.0 nhỏ gọn dán mọi vị trí (đầu giường, bàn làm việc, cửa ra vào), hỗ trợ 3 thao tác kích hoạt 3 ngữ cảnh riêng.',
+                            en: 'Compact wireless Zigbee 3.0 button sticking anywhere with 3 actions for 3 independent smart scenes.'
+                        },
+                        features: [
+                            { vi: 'Hỗ trợ 3 thao tác: Nhấn 1 lần, Nhấn 2 lần và Nhấn giữ để chạy kịch bản riêng', en: 'Supports Single Press, Double Press, and Long Press triggers' },
+                            { vi: 'Làm nút tắt hết đèn khi đi ngủ, nút chuông cửa hoặc nút gọi khẩn cấp cho người lớn tuổi', en: 'Ideal as a bedside all-off switch, doorbell, or SOS emergency button' },
+                            { vi: 'Độ bền 50.000 lần nhấn, thời lượng pin lên đến 2 năm', en: '50,000-press durability with up to 2 years of battery life' }
+                        ]
+                    },
+                    {
+                        vi: 'Công Tắc Không Dây',
+                        en: 'Wireless remote switch',
+                        sku: 'WXKG07LM / H1 Wireless',
+                        desc: {
+                            vi: 'Công tắc gắn tường không cần đi dây điện, giải pháp hoàn hảo để tạo công tắc đảo chiều cầu thang, đầu giường hoặc bảng chọn ngữ cảnh.',
+                            en: 'Wire-free wall switch providing effortless 2-way staircase switching, bedside controls, or scene keypads.'
+                        },
+                        features: [
+                            { vi: 'Thiết kế đồng bộ 100% với mặt công tắc Aqara gắn tường, không cần đục tường kéo dây', en: 'Matches wired Aqara switches 100% without wall chasing or wiring' },
+                            { vi: 'Mỗi nút hỗ trợ 3 kiểu nhấn (1 lần, 2 lần, giữ) và nhấn đồng thời 2 nút', en: 'Each key supports single, double, long press, and dual-key press' },
+                            { vi: 'Chế độ phản hồi siêu tốc 50ms, pin bền bỉ lên đến 5 năm', en: 'Ultra-fast 50ms response mode with up to 5-year battery life' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'hvac',
+                name: { vi: 'Hệ Thống Lạnh', en: 'HVAC' },
+                products: [
+                    {
+                        vi: 'Điều Khiển W400',
+                        en: 'Thermostat W400',
+                        sku: 'Aqara W400 Series',
+                        hasMultiVariants: true,
+                        desc: {
+                            vi: 'Màn hình điều khiển điều hòa trung tâm chuyên dụng dự án với 2 phiên bản VRF và FCU, đồng bộ thẩm mỹ cùng công tắc thông minh Aqara.',
+                            en: 'Project-grade central AC smart thermostat available in VRF and FCU versions matching Aqara wall aesthetics.'
+                        },
+                        variantGroups: [
+                            { id: 'type', label: { vi: 'Hệ thống', en: 'System' }, options: [{ id: 'vrf', name: 'VRF' }, { id: 'fcu', name: 'FCU' }] }
+                        ],
+                        features: [
+                            { vi: 'Tùy chọn chuẩn giao tiếp chuyên biệt cho hệ thống điều hòa trung tâm VRF và FCU', en: 'Dedicated versions engineered for VRF and FCU central HVAC systems' },
+                            { vi: 'Màn hình hiển thị sắc nét, điều khiển chế độ, tốc độ gió và nhiệt độ trực quan', en: 'Crisp display for intuitive mode, fan speed, and temperature control' },
+                            { vi: 'Tự động tối ưu nhiệt độ theo cảm biến hiện diện, đồng bộ Apple HomeKit', en: 'Automates climate via presence sensors with Apple HomeKit sync' }
+                        ]
+                    },
+                    {
+                        vi: 'Bộ Điều Khiển T1',
+                        en: 'VRF Controller T1',
+                        sku: 'Aqara VRF T1',
+                        desc: {
+                            vi: 'Bộ chuyển đổi giao tiếp chuyên sâu kết nối trực tiếp hệ thống điều hòa trung tâm VRV/VRF của các hãng lớn vào hệ sinh thái Aqara & Apple Home.',
+                            en: 'Professional gateway integrating major VRV/VRF central air conditioning systems into Aqara & Apple Home.'
+                        },
+                        features: [
+                            { vi: 'Tương thích rộng rãi với các hãng lớn: Daikin, Mitsubishi, Panasonic, LG, Toshiba, Midea...', en: 'Broad compatibility with Daikin, Mitsubishi, Panasonic, LG, Toshiba & more' },
+                            { vi: 'Điều khiển và đồng bộ trạng thái hai chiều chính xác cho nhiều dàn lạnh cùng lúc', en: 'Accurate 2-way control and feedback across multiple indoor units' },
+                            { vi: 'Tích hợp hoàn hảo vào kịch bản ra khỏi nhà tự tắt toàn bộ máy lạnh tiết kiệm điện', en: 'Integrates into Away scenes to automatically shut off all AC zones' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'appliance',
+                name: { vi: 'Gia Dụng', en: 'Domestic Appliances' },
+                products: [
+                    {
+                        vi: 'Quạt Sưởi T1',
+                        en: 'Bathroom Heater T1',
+                        sku: 'Aqara Heater T1',
+                        desc: {
+                            vi: 'Hệ thống sưởi ấm, thông gió, hút ẩm và chiếu sáng âm trần đa năng cho phòng tắm, mang lại không gian khô ráo ấm áp quanh năm.',
+                            en: 'All-in-one recessed smart bathroom heater, exhaust fan, dehumidifier, and ceiling light.'
+                        },
+                        features: [
+                            { vi: 'Làm ấm nhanh tức thì bằng gốm PTC an toàn, kết hợp chế độ hút mùi & sấy khô phòng tắm', en: 'Rapid PTC ceramic heating with ventilation and bathroom drying modes' },
+                            { vi: 'Tự động bật thông gió hút ẩm sau khi tắm dựa trên cảm biến độ ẩm & hiện diện', en: 'Auto-triggers exhaust fan via humidity and presence sensors' },
+                            { vi: 'Tích hợp đèn chiếu sáng âm trần điều chỉnh độ sáng mượt mà qua ứng dụng', en: 'Built-in dimmable ceiling panel controllable via app and wireless switch' }
+                        ]
+                    },
+                    {
+                        vi: 'Giàn Phơi H1',
+                        en: 'Clothes Drying Rack H1',
+                        sku: 'Aqara Drying Rack H1',
+                        desc: {
+                            vi: 'Giàn phơi thông minh nâng hạ tự động thiết kế siêu mỏng gọn gàng, tích hợp đèn LED chiếu sáng ban công và dừng an toàn khi gặp vật cản.',
+                            en: 'Slim automated smart drying rack featuring built-in balcony LED lighting and obstacle safety stop.'
+                        },
+                        features: [
+                            { vi: 'Nâng hạ êm ái tải trọng đến 35kg, tự dừng khi chạm vật cản và đẩy nhẹ lên tự thu gọn', en: 'Smooth 35kg lift capacity with obstacle stop and light-push ascent' },
+                            { vi: 'Tích hợp đèn LED chiếu sáng ban công thay thế đèn trần truyền thống', en: 'Integrated bright LED panel replacing standard balcony lights' },
+                            { vi: 'Liên kết tự động hạ giàn phơi khi máy giặt hoàn thành chu trình giặt', en: 'Can automatically lower when the washing machine finishes its cycle' }
+                        ]
+                    },
+                    {
+                        vi: 'Giàn Phơi C100',
+                        en: 'Drying Rack C100',
+                        sku: 'Aqara Drying Rack C100',
+                        desc: {
+                            vi: 'Giàn phơi thông minh cao cấp tích hợp sấy gió nóng và khử khuẩn UV, giữ quần áo luôn thơm tho sạch khuẩn kể cả trong mùa mưa nồm.',
+                            en: 'Premium smart drying rack with warm air drying and UV sterilization for fresh laundry in any weather.'
+                        },
+                        features: [
+                            { vi: 'Tích hợp tính năng sấy gió tuần hoàn và khử khuẩn UV an toàn cho quần áo trẻ nhỏ', en: 'Circulating warm air drying and UV sterilization ideal for family laundry' },
+                            { vi: 'Khung hợp kim nhôm hàng không chắc chắn, chịu tải lớn và vận hành siêu êm', en: 'Aerospace-grade aluminum frame with high load capacity and quiet lift' },
+                            { vi: 'Điều khiển từ xa qua ứng dụng, giọng nói và kịch bản thời tiết thông minh', en: 'Remote app, voice, and weather-triggered smart automation control' }
+                        ]
+                    },
+                    {
+                        vi: 'Máy Cho Ăn C1',
+                        en: 'Smart Pet Feeder C1',
+                        sku: 'PETC1-M01',
+                        desc: {
+                            vi: 'Máy cho thú cưng ăn tự động kết nối Zigbee 3.0, giúp đặt lịch và định lượng khẩu phần chính xác ngay cả khi anh chị đi công tác hay du lịch.',
+                            en: 'Zigbee 3.0 smart pet feeder with precise portion scheduling so pets are cared for even while away.'
+                        },
+                        features: [
+                            { vi: 'Hộp chứa dung tích 4 lít kèm gói hút ẩm giữ hạt luôn giòn thơm, bát inox 304 an toàn', en: '4L desiccant-sealed hopper with hygienic 304 stainless steel bowl' },
+                            { vi: 'Lập lịch cho ăn tự động, hỗ trợ pin dự phòng chạy độc lập khi mất điện/mất mạng', en: 'Automated feeding schedules with battery backup during outages' },
+                            { vi: 'Tích hợp micro ghi âm giọng nói gọi thú cưng đến ăn và liên kết camera quan sát', en: 'Built-in voice message recorder and camera automation linking' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'other',
+                name: { vi: 'Khác', en: 'Other' },
+                products: [
+                    {
+                        vi: 'Điều Khiển Van T1',
+                        en: 'Valve Controller T1',
+                        sku: 'VC-X01D',
+                        desc: {
+                            vi: 'Bộ đóng mở van nước/van gas tự động lắp đặt trực tiếp lên tay van có sẵn mà không cần cắt ống, tạo lá chắn an toàn tuyệt đối cho ngôi nhà.',
+                            en: 'Automated water/gas shutoff valve actuator mounting directly onto existing pipes without plumbing cuts.'
+                        },
+                        features: [
+                            { vi: 'Lắp đặt dễ dàng trên ống chuẩn DN15, DN20, DN25 không cần đục phá đường ống', en: 'Easy retrofit onto DN15, DN20, DN25 pipes with no plumbing modifications' },
+                            { vi: 'Tự động đóng van ngay lập tức trong 5–20 giây khi cảm biến rò rỉ nước/gas báo động', en: 'Automatically closes within 5–20 seconds when leak detectors trigger' },
+                            { vi: 'Dùng 4 pin AA bền bỉ đến 2 năm, hỗ trợ đóng mở tay khẩn cấp và tương thích Matter', en: 'Up to 2-year AA battery life, manual override handle, and Matter support' }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // DỮ LIỆU 4 SIÊU PHẨM SIGNATURE (ĐẦY ĐỦ SONG NGỮ)
+        // ==========================================
+        const sigProducts = [
+            {
+                type: 'Camera Hub',
+                name: 'Aqara G3',
+                image: 'images/aqara-g3.png',
+                desc1: {
+                    vi: 'Không chỉ là một chiếc camera giám sát an ninh cao cấp độ phân giải 2K, Aqara G3 còn là "bộ não" trung tâm điều khiển toàn bộ ngôi nhà thông minh của bạn.',
+                    en: 'More than just a high-end 2K security camera, Aqara G3 is the central "brain" that controls your entire smart home.'
+                },
+                desc2: {
+                    vi: 'Tích hợp công nghệ nhận diện khuôn mặt và cử chỉ bằng AI đột phá, cho phép bạn kích hoạt các kịch bản sống chỉ bằng một cái vẫy tay.',
+                    en: 'Integrated with groundbreaking AI facial and gesture recognition, allowing you to trigger living scenarios with just a wave of your hand.'
+                },
+                features: [
+                    { title: { vi: 'AI Nhận Diện Cử Chỉ', en: 'AI Gesture Recognition' }, desc: { vi: 'Nhận biết các cử chỉ tay để tự động chạy các kịch bản thông minh mà không cần chạm vào điện thoại.', en: 'Recognizes hand gestures to automatically run smart scenarios without touching your phone.' } },
+                    { title: { vi: 'Hub Zigbee 3.0', en: 'Built-in Zigbee 3.0 Hub' }, desc: { vi: 'Kết nối và điều khiển trực tiếp lên đến 128 thiết bị con của hệ sinh thái Aqara siêu ổn định.', en: 'Connects and controls up to 128 child devices of the ultra-stable Aqara ecosystem.' } },
+                    { title: { vi: 'Độ Phân Giải 2K', en: '2K 1296p Resolution' }, desc: { vi: 'Cảm biến độ phân giải cao mang lại chất lượng hình ảnh sắc nét ngay cả trong điều kiện thiếu sáng.', en: 'High-resolution sensor delivers sharp image quality even in low light conditions.' } },
+                    { title: { vi: 'Điều Khiển Hồng Ngoại', en: 'IR Control' }, desc: { vi: 'Liên kết trực tiếp với các hãng TV, máy lạnh lớn trên thế giới hoặc dễ dàng học lệnh điều khiển.', en: 'Directly links with major TV and AC brands globally, or easily learns control commands.' } }
+                ]
+            },
+            {
+                type: 'Smart Panel',
+                name: 'Aqara S1 Plus',
+                image: 'images/aqara-s1plus.png',
+                desc1: {
+                    vi: 'Màn hình điều khiển trung tâm kích thước 6.9 inch, mang đến trải nghiệm tương tác trực quan và cực kỳ sang trọng cho không gian sống.',
+                    en: 'A 6.9-inch central control panel bringing an intuitive and extremely luxurious interactive experience to your living space.'
+                },
+                desc2: {
+                    vi: 'Thay thế hàng loạt công tắc cơ truyền thống. Kiểm soát ánh sáng, rèm cửa, nhiệt độ và theo dõi trạng thái nhà ngay trên một giao diện duy nhất.',
+                    en: 'Replaces traditional mechanical switches. Control lighting, curtains, temperature, and monitor home status all on a single interface.'
+                },
+                features: [
+                    { title: { vi: 'Màn Hình 6.9 Inch', en: '6.9-Inch Display' }, desc: { vi: 'Kích thước siêu lớn hiển thị thông tin rõ ràng, giao diện được tối ưu cho thao tác chạm mượt mà.', en: 'Super-large size clearly displays information, UI optimized for smooth touch interactions.' } },
+                    { title: { vi: 'Cá Nhân Hóa Giao Diện', en: 'UI Customization' }, desc: { vi: 'Hỗ trợ thay đổi theme, upload ảnh nền cá nhân và tùy biến layout các nút điều khiển theo thói quen.', en: 'Supports theme changes, custom background uploads, and button layout customization.' } },
+                    { title: { vi: 'Tích Hợp 3 Lộ Đèn', en: '3 Built-in Relays' }, desc: { vi: 'Chứa sẵn 3 relay vật lý bên trong để điều khiển trực tiếp 3 lộ đèn mà không cần mua thêm module.', en: 'Contains 3 physical relays inside to directly control 3 lighting circuits without extra modules.' } },
+                    { title: { vi: 'Màn Hình Đa Chức Năng', en: 'Multi-functional' }, desc: { vi: 'Xem được camera, đàm thoại trực tiếp, cho phép mở khóa, mở cổng trực tiếp trên màn hình.', en: 'View cameras, direct intercom, unlock doors, and open gates directly from the screen.' } }
+                ]
+            },
+            {
+                type: 'Smart Switch',
+                name: 'Aqara Z1 Pro',
+                image: 'images/aqara-z1pro.png',
+                desc1: {
+                    vi: 'Định nghĩa lại tiêu chuẩn của công tắc thông minh với dải cảm ứng trượt (slider) độc quyền và ngôn ngữ thiết kế hoàn mỹ.',
+                    en: 'Redefines smart switch standards with an exclusive sliding touch strip and flawless design language.'
+                },
+                desc2: {
+                    vi: 'Trải nghiệm dimming đèn hoặc mở rèm cửa cực kỳ mượt mà chỉ bằng thao tác vuốt dọc theo thân công tắc, kết hợp phản hồi rung Haptic chân thực.',
+                    en: 'Experience ultra-smooth light dimming or curtain opening with a vertical swipe, combined with realistic Haptic vibration feedback.'
+                },
+                features: [
+                    { title: { vi: 'Slider Cảm Ứng', en: 'Touch Slider' }, desc: { vi: 'Dải trượt cảm ứng dùng để điều chỉnh độ sáng đèn, rèm cửa hoặc nhiệt độ màu siêu mượt.', en: 'Touch slider used to adjust light brightness, curtains, or color temperature super smoothly.' } },
+                    { title: { vi: 'Phản Hồi Chạm Cơ Học', en: 'Haptic Feedback' }, desc: { vi: 'Chạm mở đèn tinh tế nhẹ nhàng, chính xác, không phát ra tiếng ồn. Cảm giác như phím đàn.', en: 'Delicate, gentle, and precise touch without noise. Feels like pressing piano keys.' } },
+                    { title: { vi: 'Bố Trí Linh Hoạt', en: 'Flexible Layout' }, desc: { vi: 'Kích thước vuông 86×86 phù hợp với hầu hết công trình, lên đến 3 nút đèn và 1 nút ngữ cảnh.', en: 'Square 86×86 size fits most modern constructions, up to 3 light buttons and 1 scene button.' } },
+                    { title: { vi: 'Chuẩn Zigbee 3.0', en: 'Zigbee 3.0' }, desc: { vi: 'Đảm bảo kết nối mạng lưới siêu nhanh, ổn định và tương thích chéo hoàn hảo với Apple Home.', en: 'Ensures ultra-fast, stable mesh networking and perfect cross-compatibility with Apple Home.' } }
+                ]
+            },
+            {
+                type: 'Smart Downlight',
+                name: 'Aqara T2 Pro',
+                image: 'images/aqara-t2pro.png',
+                desc1: {
+                    vi: 'Giải pháp chiếu sáng kiến trúc đỉnh cao, mang lại ánh sáng chất lượng rực rỡ và thiết kế chống chói sâu tinh tế bảo vệ mắt.',
+                    en: 'The pinnacle architectural lighting solution, delivering brilliant quality light and a sophisticated deep anti-glare design to protect eyes.'
+                },
+                desc2: {
+                    vi: 'Mô phỏng hoàn hảo nhịp sinh học tự nhiên. Tự động thay đổi độ sáng và nhiệt độ màu theo chu kỳ mặt trời.',
+                    en: 'Perfectly simulates the natural circadian rhythm. Automatically changes brightness and color temperature according to the solar cycle.'
+                },
+                features: [
+                    { title: { vi: 'Dimming 1/10000', en: '1/10000 Dimming' }, desc: { vi: 'Công nghệ làm mờ siêu mịn, không nhấp nháy, chuyển đổi trạng thái ánh sáng êm ái như tự nhiên.', en: 'Ultra-smooth dimming technology, no flickering, smooth light transitions like natural light.' } },
+                    { title: { vi: 'Chỉ Số Hoàn Màu RA>96', en: 'CRI RA>96' }, desc: { vi: 'Phản ánh trung thực và rực rỡ màu sắc của đồ nội thất, tranh ảnh nghệ thuật trong không gian sống.', en: 'Faithfully and brilliantly reflects the colors of furniture and artwork in your living space.' } },
+                    { title: { vi: 'Ánh Sáng Sinh Học', en: 'Circadian Lighting' }, desc: { vi: 'Đồng bộ dải nhiệt độ màu theo thời gian thực, hỗ trợ giấc ngủ và sự tập trung.', en: 'Synchronizes the color temperature range in real-time, supporting sleep and focus.' } },
+                    { title: { vi: 'Tản Nhiệt Cao Cấp', en: 'Premium Heat Sink' }, desc: { vi: 'Thiết kế thân nhôm đúc nguyên khối tản nhiệt tuyệt vời giúp tăng tuổi thọ và độ ổn định của chip LED.', en: 'Excellent monolithic die-cast aluminum heat sink design increases LED chip lifespan and stability.' } }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // DỮ LIỆU CÔNG TRÌNH THỰC TẾ
+        // ==========================================
+        const projects = [
+            {
+                title: { vi: 'Biệt thự The Mainson', en: 'The Mainson Villa' },
+                ownerLabel: { vi: 'Chủ đầu tư', en: 'Owner' },
+                owner: 'Mr Hong',
+                locationLabel: { vi: 'Địa chỉ', en: 'Location' },
+                location: { vi: 'Elite Town, PhnomPenh, Campuchia', en: 'Elite Town, PhnomPenh, Cambodia' },
+                images: ['images/du-an-1-a.jpg', 'images/du-an-1-b.jpg', 'images/du-an-1-c.jpg']
+            },
+            {
+                title: { vi: 'Villa Quận 7', en: 'District 7 Villa' },
+                ownerLabel: { vi: 'Chủ đầu tư', en: 'Owner' },
+                owner: 'Anh Triệu & Chị Vy',
+                locationLabel: { vi: 'Địa chỉ', en: 'Location' },
+                location: { vi: 'Hoàng Quốc Việt, Quận 7', en: 'Hoang Quoc Viet, District 7' },
+                images: ['images/du-an-2-a.jpg', 'images/du-an-2-b.jpg', 'images/du-an-2-c.jpg']
+            },
+            {
+                title: { vi: 'Nhà ở gia đình', en: 'Family Home' },
+                ownerLabel: { vi: 'Chủ đầu tư', en: 'Owner' },
+                owner: 'Anh Duy',
+                locationLabel: { vi: 'Địa chỉ', en: 'Location' },
+                location: { vi: 'Biên Hòa, Đồng Nai', en: 'Bien Hoa, Dong Nai' },
+                images: ['images/du-an-3-a.jpg', 'images/du-an-3-b.jpg', 'images/du-an-3-c.jpg']
+            },
+            {
+                title: { vi: 'Nhà ở gia đình', en: 'Family Home' },
+                ownerLabel: { vi: 'Chủ đầu tư', en: 'Owner' },
+                owner: 'Chị Thi',
+                locationLabel: { vi: 'Địa chỉ', en: 'Location' },
+                location: { vi: 'Lagi, Lâm Đồng', en: 'Lagi, Lam Dong' },
+                images: ['images/du-an-4-a.jpg', 'images/du-an-4-b.jpg', 'images/du-an-4-c.jpg']
+            },
+            {
+                title: { vi: 'Chuỗi biệt thự Tiền Giang', en: 'Tien Giang Villas Chain' },
+                ownerLabel: { vi: 'Chủ đầu tư', en: 'Owner' },
+                owner: 'Chú Hiếu',
+                locationLabel: { vi: 'Địa chỉ', en: 'Location' },
+                location: { vi: 'Gò Công, Tiền Giang', en: 'Go Cong, Tien Giang' },
+                images: ['images/du-an-5-a.jpg', 'images/du-an-5-b.jpg', 'images/du-an-5-c.jpg']
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            let currentLang = 'vi';
+            let currentCategoryId = 'hub';
+            let sigIndex = 0;
+            let projIndex = 0;
+            let currentSelections = {};
+            let currentProductObj = null;
+
+            const btnVi = document.getElementById('btn-lang-vi');
+            const btnEn = document.getElementById('btn-lang-en');
+            const btnViMb = document.getElementById('btn-lang-vi-mb');
+            const btnEnMb = document.getElementById('btn-lang-en-mb');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            window.mobileNavigate = function(sectionId) {
+                if (mobileMenu) mobileMenu.classList.add('hidden');
+                window.showLandingPage(true, sectionId);
+            };
+
+            // ==========================================
+            // 1. LOGIC ĐA NGÔN NGỮ (I18N)
+            // ==========================================
+            function setLanguage(lang) {
+                currentLang = lang;
+
+                const activeClasses = 'px-3 py-1 rounded-full bg-white/80 shadow-sm text-cyan-600 font-bold text-xs transition-all border border-white';
+                const inactiveClasses = 'px-3 py-1 rounded-full text-gray-600 hover:text-gray-900 font-bold text-xs transition-all';
+                const activeMbClasses = 'px-2 py-1 rounded-full bg-white/80 shadow-sm text-cyan-600 font-bold text-[10px] transition-all border border-white';
+                const inactiveMbClasses = 'px-2 py-1 rounded-full text-gray-600 font-bold text-[10px] transition-all';
+
+                if (lang === 'vi') {
+                    if (btnVi) btnVi.className = activeClasses;
+                    if (btnEn) btnEn.className = inactiveClasses;
+                    if (btnViMb) btnViMb.className = activeMbClasses;
+                    if (btnEnMb) btnEnMb.className = inactiveMbClasses;
+                } else {
+                    if (btnEn) btnEn.className = activeClasses;
+                    if (btnVi) btnVi.className = inactiveClasses;
+                    if (btnEnMb) btnEnMb.className = activeMbClasses;
+                    if (btnViMb) btnViMb.className = inactiveMbClasses;
+                }
+
+                document.querySelectorAll('.lang-text').forEach(el => {
+                    if (el.hasAttribute(`data-${lang}`)) {
+                        el.innerHTML = el.getAttribute(`data-${lang}`);
+                    }
+                });
+
+                document.querySelectorAll('.lang-placeholder').forEach(el => {
+                    if (el.hasAttribute(`data-placeholder-${lang}`)) {
+                        el.placeholder = el.getAttribute(`data-placeholder-${lang}`);
+                    }
+                });
+
+                renderSig();
+                renderCategoryList();
+                renderProductsGrid(currentCategoryId);
+                renderProject();
+                updateAppDemoUI();
+
+                if (productDetailPage && productDetailPage.classList.contains('page-active') && window.currentActiveProduct) {
+                    renderProductDetailContent(currentProductObj, window.currentActiveCategory, true);
+                }
+            }
+
+            [btnVi, btnViMb].forEach(btn => btn?.addEventListener('click', () => setLanguage('vi')));
+            [btnEn, btnEnMb].forEach(btn => btn?.addEventListener('click', () => setLanguage('en')));
+
+            // ==========================================
+            // 2. LOGIC UI ĐIỀU KHIỂN (APP DASHBOARD)
+            // ==========================================
+            const setSliderBackground = (slider, color, bg = 'rgba(229, 231, 235, 0.5)') => {
+                if (!slider) return;
+                const val = slider.value;
+                slider.style.background = `linear-gradient(to right, ${color} ${val}%, ${bg} ${val}%)`;
+            };
+
+            const lightPower = document.getElementById('light-power');
+            const lightStatus = document.getElementById('light-status');
+            const lightBrightWrap = document.getElementById('light-bright-wrap');
+            const lightTempWrap = document.getElementById('light-temp-wrap');
+            const lightBright = document.getElementById('light-bright');
+            const lightTemp = document.getElementById('light-temp');
+
+            const curtainSlider = document.getElementById('curtain-slider');
+            const curtainStatus = document.getElementById('curtain-status');
+
+            const acPower = document.getElementById('ac-power');
+            const acStatus = document.getElementById('ac-status');
+            const acControlsWrap = document.getElementById('ac-controls-wrap');
+            const acTempDisplay = document.getElementById('ac-temp-display');
+            const panelTempStatus = document.getElementById('panel-temp-status');
+            const acUp = document.getElementById('ac-up');
+            const acDown = document.getElementById('ac-down');
+
+            let isLightOn = false;
+            let isAcOn = false;
+            let currentTemp = 24;
+
+            setSliderBackground(lightBright, '#4361EE');
+            setSliderBackground(lightTemp, '#F4D03F');
+            setSliderBackground(curtainSlider, '#4361EE');
+
+            function updateAppDemoUI() {
+                if (lightStatus) {
+                    lightStatus.textContent = isLightOn
+                        ? `${lightBright.value}% | Living Room`
+                        : (currentLang === 'vi' ? 'Đang tắt | Living Room' : 'Off | Living Room');
+                }
+                if (acStatus) {
+                    const statusStr = currentLang === 'vi' ? 'Làm lạnh' : 'Cooling';
+                    acStatus.textContent = isAcOn
+                        ? `${statusStr}, ${currentTemp}°C | Living Room`
+                        : (currentLang === 'vi' ? 'Đang tắt | Living Room' : 'Off | Living Room');
+                }
+            }
+
+            if (lightPower) {
+                lightPower.addEventListener('click', () => {
+                    isLightOn = !isLightOn;
+                    lightPower.classList.toggle('active', isLightOn);
+                    lightPower.classList.toggle('inactive', !isLightOn);
+                    lightBrightWrap.classList.toggle('opacity-50', !isLightOn);
+                    lightBrightWrap.classList.toggle('pointer-events-none', !isLightOn);
+                    lightTempWrap.classList.toggle('opacity-50', !isLightOn);
+                    lightTempWrap.classList.toggle('pointer-events-none', !isLightOn);
+                    updateAppDemoUI();
+                });
+            }
+
+            if (lightBright) {
+                lightBright.addEventListener('input', (e) => {
+                    setSliderBackground(e.target, '#4361EE');
+                    if (isLightOn) lightStatus.textContent = `${e.target.value}% | Living Room`;
+                });
+            }
+            if (lightTemp) lightTemp.addEventListener('input', (e) => setSliderBackground(e.target, '#F4D03F'));
+
+            if (curtainSlider) {
+                curtainSlider.addEventListener('input', (e) => {
+                    setSliderBackground(e.target, '#4361EE');
+                    curtainStatus.textContent = `${e.target.value}% | Living Room`;
+                });
+            }
+
+            ['curtain-open', 'curtain-stop', 'curtain-close'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) {
+                    btn.addEventListener('click', () => {
+                        if (id === 'curtain-open') curtainSlider.value = 100;
+                        if (id === 'curtain-close') curtainSlider.value = 0;
+                        curtainSlider.dispatchEvent(new Event('input'));
+                    });
+                }
+            });
+
+            if (acPower) {
+                acPower.addEventListener('click', () => {
+                    isAcOn = !isAcOn;
+                    acPower.classList.toggle('active', isAcOn);
+                    acPower.classList.toggle('inactive', !isAcOn);
+                    acControlsWrap.classList.toggle('opacity-50', !isAcOn);
+                    acControlsWrap.classList.toggle('pointer-events-none', !isAcOn);
+                    updateAppDemoUI();
+                });
+            }
+
+            const updateTemp = (newTemp) => {
+                if (newTemp >= 16 && newTemp <= 30) {
+                    currentTemp = newTemp;
+                    acTempDisplay.textContent = `${currentTemp}°`;
+                    panelTempStatus.textContent = `${currentTemp}°C`;
+                    updateAppDemoUI();
+                }
+            };
+
+            if (acUp) acUp.addEventListener('click', () => updateTemp(currentTemp + 1));
+            if (acDown) acDown.addEventListener('click', () => updateTemp(currentTemp - 1));
+
+            // ==========================================
+            // 3. ĐIỀU HƯỚNG SPA & DANH MỤC SẢN PHẨM
+            // ==========================================
+            const categoryList = document.getElementById('aqara-category-list');
+            const productGrid = document.getElementById('aqara-product-grid');
+            const mainLandingPage = document.getElementById('main-landing-page');
+            const productDetailPage = document.getElementById('product-detail-page');
+
+            window.showLandingPage = function(scroll = false, sectionId = '') {
+                const isAlreadyOnLandingPage = mainLandingPage.classList.contains('page-active');
+
+                const performScroll = () => {
+                    if (scroll && sectionId) {
+                        const el = document.getElementById(sectionId);
+                        if (el) {
+                            const offset = 80;
+                            const bodyRect = document.body.getBoundingClientRect().top;
+                            const elementRect = el.getBoundingClientRect().top;
+                            const offsetPosition = elementRect - bodyRect - offset;
+                            window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                        }
+                    } else if (!scroll) {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                };
+
+                if (isAlreadyOnLandingPage) {
+                    performScroll();
+                } else {
+                    productDetailPage.classList.replace('page-active', 'page-hidden');
+                    setTimeout(() => {
+                        mainLandingPage.classList.replace('page-hidden', 'page-active');
+                        performScroll();
+                    }, 350);
+                }
+            };
+
+            window.changeMainImg = function(src, imgEl) {
+                document.getElementById('pd-main-img').src = src;
+                document.querySelectorAll('.pd-thumb-wrap').forEach(el => {
+                    el.classList.remove('border-cyan-500', 'shadow-[0_0_15px_rgba(90,146,230,0.3)]');
+                    el.classList.add('border-transparent');
+                });
+                if (imgEl && imgEl.parentElement) {
+                    imgEl.parentElement.classList.remove('border-transparent');
+                    imgEl.parentElement.classList.add('border-cyan-500', 'shadow-[0_0_15px_rgba(90,146,230,0.3)]');
+                }
+            };
+
+            function renderProductDetailContent(prodObj, categoryId, preserveSelections = false) {
+                const catObj = aqaraData.find(c => c.id === categoryId);
+                if (!prodObj || !catObj) return;
+
+                if (!preserveSelections) {
+                    currentSelections = {};
+                }
+
+                const baseNameFile = prodObj.en.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-');
+
+                document.getElementById('pd-category').textContent = catObj.name[currentLang];
+                document.getElementById('pd-name').textContent = prodObj[currentLang];
+                document.getElementById('pd-sku').textContent = prodObj.sku
+                    ? `Model / SKU: ${prodObj.sku}`
+                    : (currentLang === 'vi' ? 'Thiết bị Aqara Chính Hãng (Global)' : 'Genuine Aqara Device (Global)');
+
+                // Khu vực tùy chọn cấu hình (Variants - không hiển thị giá)
+                const variantsContainer = document.getElementById('pd-variants-container');
+                variantsContainer.innerHTML = '';
+
+                if (prodObj.hasMultiVariants && prodObj.variantGroups) {
+                    variantsContainer.classList.remove('hidden');
+
+                    prodObj.variantGroups.forEach(group => {
+                        if (!currentSelections[group.id]) {
+                            currentSelections[group.id] = group.options[0].id;
+                        }
+
+                        const optionsHtml = group.options.map(opt => `
+                            <button type="button" onclick="selectVariant('${group.id}', '${opt.id}')" id="btn-var-${group.id}-${opt.id}" class="glass-btn px-5 py-2.5 rounded-xl font-bold text-[15px] variant-btn-${group.id} ${currentSelections[group.id] === opt.id ? 'active' : 'text-gray-700'}">
+                                ${opt.name}
+                            </button>
+                        `).join('');
+
+                        variantsContainer.innerHTML += `
+                            <div class="mb-5 last:mb-0">
+                                <p class="text-sm font-black text-gray-900 mb-3 uppercase tracking-wide drop-shadow-sm">${group.label[currentLang] || group.label.vi}:</p>
+                                <div class="flex flex-wrap gap-3">
+                                    ${optionsHtml}
+                                </div>
+                            </div>
+                        `;
+                    });
+                } else {
+                    variantsContainer.classList.add('hidden');
+                }
+
+                // Ưu đãi đặc quyền
+                const promoText = prodObj.promo
+                    ? (prodObj.promo[currentLang] || prodObj.promo.vi)
+                    : (currentLang === 'vi'
+                        ? 'Tư vấn, thiết kế hệ thống chiếu sáng và hệ thống thông minh miễn phí.'
+                        : 'Free consultation and design for smart lighting and home automation systems.');
+                document.getElementById('pd-promo-text').textContent = promoText;
+
+                // Mô tả & Đặc điểm nổi bật
+                document.getElementById('pd-desc').textContent = prodObj.desc
+                    ? (prodObj.desc[currentLang] || prodObj.desc.vi)
+                    : (currentLang === 'vi'
+                        ? 'Thiết bị chính hãng thuộc hệ sinh thái Aqara thông minh, tối ưu vận hành ổn định cho các công trình dân dụng và biệt thự.'
+                        : 'Genuine device within the Aqara smart ecosystem, engineered for reliable residential and villa automation.');
+
+                const featuresUl = document.getElementById('pd-features');
+                if (prodObj.features && prodObj.features.length > 0) {
+                    featuresUl.innerHTML = prodObj.features.map(f => `
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 bg-cyan-100 rounded-full p-1 border border-cyan-200 shrink-0">
+                                <i class="fa-solid fa-check text-cyan-600 text-xs"></i>
+                            </div>
+                            <span class="text-gray-800">${f[currentLang] || f.vi}</span>
+                        </li>
+                    `).join('');
+                    featuresUl.classList.remove('hidden');
+                } else {
+                    featuresUl.innerHTML = '';
+                    featuresUl.classList.add('hidden');
+                }
+
+                // Hình ảnh (3 ảnh tự động theo chuẩn tên tiếng Anh hoặc mảng images tùy chỉnh)
+                if (!preserveSelections) {
+                    const imgArr = prodObj.images ? prodObj.images : [`${baseNameFile}.png`, `${baseNameFile}-2.png`, `${baseNameFile}-3.png`];
+                    const mainImg = document.getElementById('pd-main-img');
+                    mainImg.src = `images/${imgArr[0]}`;
+                    mainImg.onerror = function() {
+                        this.src = 'https://via.placeholder.com/600x600/f8fafc/9ca3af?text=Otiz+Smarthome';
+                    };
+
+                    document.getElementById('pd-thumbnails').innerHTML = imgArr.map((img, idx) => `
+                        <div class="pd-thumb-wrap glass-panel rounded-3xl p-3 aspect-square flex items-center justify-center border-2 ${idx === 0 ? 'border-cyan-500 shadow-[0_0_15px_rgba(90,146,230,0.3)]' : 'border-transparent hover:border-white'} cursor-pointer transition-all overflow-hidden bg-white/40">
+                            <img src="images/${img}" alt="${prodObj[currentLang]} ${idx + 1}" class="max-h-full max-w-full object-contain drop-shadow-md" onclick="changeMainImg(this.src, this)" onerror="this.src='https://via.placeholder.com/200x200/f8fafc/9ca3af?text=Anh+${idx + 1}'" />
+                        </div>
+                    `).join('');
+                }
+            }
+
+            window.openProductDetail = function(productStr, categoryId) {
+                const prodObj = JSON.parse(decodeURIComponent(productStr));
+                window.currentActiveProduct = productStr;
+                window.currentActiveCategory = categoryId;
+                currentProductObj = prodObj;
+
+                renderProductDetailContent(prodObj, categoryId, false);
+
+                mainLandingPage.classList.replace('page-active', 'page-hidden');
+                setTimeout(() => {
+                    productDetailPage.classList.replace('page-hidden', 'page-active');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 350);
+            };
+
+            window.selectVariant = function(groupId, optionId) {
+                currentSelections[groupId] = optionId;
+                document.querySelectorAll(`.variant-btn-${groupId}`).forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.classList.add('text-gray-700');
+                });
+                const activeBtn = document.getElementById(`btn-var-${groupId}-${optionId}`);
+                if (activeBtn) {
+                    activeBtn.classList.add('active');
+                    activeBtn.classList.remove('text-gray-700');
+                }
+            };
+
+            function renderCategoryList() {
+                categoryList.innerHTML = aqaraData.map(cat => {
+                    const isActive = cat.id === currentCategoryId;
+                    return `
+                        <li class="category-item cursor-pointer px-6 py-4 rounded-[24px] transition-all whitespace-nowrap min-w-max lg:min-w-0 ${isActive ? 'text-cyan-700 font-extrabold glass-panel shadow-[0_10px_20px_rgba(90,146,230,0.1)]' : 'text-gray-600 font-bold hover:text-cyan-600 hover:bg-white/40 border border-transparent'}" data-id="${cat.id}">
+                            ${cat.name[currentLang]}
+                        </li>
+                    `;
+                }).join('');
+
+                document.querySelectorAll('.category-item').forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        currentCategoryId = e.currentTarget.getAttribute('data-id');
+                        renderCategoryList();
+                        renderProductsGrid(currentCategoryId);
+                    });
+                });
+            }
+
+            function renderProductsGrid(categoryId) {
+                const categoryData = aqaraData.find(c => c.id === categoryId);
+                if (!categoryData) return;
+
+                productGrid.style.opacity = 0;
+
+                setTimeout(() => {
+                    productGrid.innerHTML = categoryData.products.map(prodObj => {
+                        const prodName = prodObj[currentLang];
+                        const baseNameForFile = prodObj.en.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-');
+                        const fileNameSafe = baseNameForFile + '.png';
+                        const prodString = encodeURIComponent(JSON.stringify(prodObj));
+
+                        return `
+                            <div class="glass-panel rounded-[32px] p-6 flex flex-col items-center justify-center text-center transition-all duration-500 group aspect-square cursor-pointer hover:-translate-y-3 hover:shadow-[0_20px_50px_rgba(90,146,230,0.15)]" onclick="window.openProductDetail('${prodString}', '${categoryId}')">
+                                <div class="w-full h-24 mb-5 flex items-center justify-center bg-white/40 rounded-2xl group-hover:bg-cyan-50/60 transition-all p-2 relative overflow-hidden pointer-events-none border border-white/60 shadow-inner">
+                                    <img src="images/${fileNameSafe}" alt="${prodName}" class="w-full h-full object-contain drop-shadow-[0_10px_10px_rgba(0,0,0,0.15)] transition-transform duration-500 group-hover:scale-110" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="hidden absolute inset-0 items-center justify-center text-[10px] text-gray-500 font-mono tracking-tighter px-2">images/<br>${fileNameSafe}</div>
+                                </div>
+                                <h4 class="text-gray-900 font-extrabold text-[15px] leading-snug px-1 pointer-events-none drop-shadow-sm">${prodName}</h4>
+                            </div>
+                        `;
+                    }).join('');
+                    productGrid.style.opacity = 1;
+                }, 150);
+            }
+
+            // ==========================================
+            // 4. LOGIC SIGNATURE CAROUSEL (4 SIÊU PHẨM)
+            // ==========================================
+            const sigFeaturesDOM = document.getElementById('sig-features');
+            const sigWrapper = document.getElementById('sig-wrapper');
+            const sigImage = document.getElementById('sig-image');
+
+            function renderSig() {
+                const prod = sigProducts[sigIndex];
+                if (!prod) return;
+
+                document.getElementById('sig-type').textContent = prod.type;
+                document.getElementById('sig-name').textContent = prod.name;
+                document.getElementById('sig-desc1').textContent = prod.desc1[currentLang];
+                document.getElementById('sig-desc2').textContent = prod.desc2[currentLang];
+                sigImage.src = prod.image;
+
+                if (sigFeaturesDOM && prod.features) {
+                    sigFeaturesDOM.innerHTML = prod.features.map(f => `
+                        <div class="glass-panel border-l-4 border-l-cyan-500 rounded-[28px] p-6 hover:-translate-y-1 transition-all duration-300 shadow-[0_10px_30px_rgba(0,0,0,0.05)]">
+                            <h4 class="text-cyan-800 font-black text-[16px] tracking-wide mb-2 drop-shadow-sm">${f.title[currentLang] || f.title.vi}</h4>
+                            <p class="text-gray-700 font-medium text-[15px] leading-relaxed">${f.desc[currentLang] || f.desc.vi}</p>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            function changeSig(dir) {
+                if (!sigWrapper) return;
+                sigWrapper.classList.replace('opacity-100', 'opacity-0');
+                setTimeout(() => {
+                    sigIndex = dir === 'next'
+                        ? (sigIndex + 1) % sigProducts.length
+                        : (sigIndex - 1 + sigProducts.length) % sigProducts.length;
+                    renderSig();
+                    sigWrapper.classList.replace('opacity-0', 'opacity-100');
+                }, 250);
+            }
+
+            document.getElementById('btn-next-sig')?.addEventListener('click', () => changeSig('next'));
+            document.getElementById('btn-prev-sig')?.addEventListener('click', () => changeSig('prev'));
+
+            // ==========================================
+            // 5. LOGIC SLIDER CÔNG TRÌNH THỰC TẾ (KHÓA CỨNG GRID)
+            // ==========================================
+            const projWrapper = document.getElementById('project-wrapper');
+
+            function renderProject() {
+                if (!projWrapper) return;
+                const p = projects[projIndex];
+                const isEven = projIndex % 2 === 0;
+
+                const imgBlock = (src, extraClasses) => `
+                    <div class="${extraClasses} rounded-[32px] overflow-hidden shadow-xl relative cursor-pointer group/img border border-white/50" onclick="window.openLightbox('${src}')">
+                        <img src="${src}" alt="${p.title[currentLang]}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover/img:scale-105">
+                        <div class="absolute inset-0 bg-black/0 group-hover/img:bg-black/30 transition-all duration-300 flex items-center justify-center backdrop-blur-[2px] opacity-0 group-hover/img:opacity-100">
+                            <i class="fa-solid fa-expand text-white text-5xl transform scale-50 group-hover/img:scale-100 transition-all duration-300 drop-shadow-[0_0_20px_rgba(255,255,255,0.8)]"></i>
+                        </div>
+                    </div>
+                `;
+
+                const gridHtml = isEven
+                    ? `
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 h-auto md:h-[450px]">
+                            ${imgBlock(p.images[0], 'md:col-span-2 h-[300px] md:h-full')}
+                            <div class="flex flex-col gap-5 h-[400px] md:h-full">
+                                ${imgBlock(p.images[1], 'flex-1 min-h-0')}
+                                ${imgBlock(p.images[2], 'flex-1 min-h-0')}
+                            </div>
+                        </div>
+                    `
+                    : `
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 h-auto md:h-[450px]">
+                            <div class="flex flex-col gap-5 h-[400px] md:h-full order-2 md:order-1">
+                                ${imgBlock(p.images[1], 'flex-1 min-h-0')}
+                                ${imgBlock(p.images[2], 'flex-1 min-h-0')}
+                            </div>
+                            ${imgBlock(p.images[0], 'md:col-span-2 h-[300px] md:h-full order-1 md:order-2')}
+                        </div>
+                    `;
+
+                projWrapper.innerHTML = `
+                    <div class="project-item group">
+                        <div class="mb-8 text-center md:text-left">
+                            <h3 class="text-3xl lg:text-4xl font-black text-gray-900 mb-4 group-hover:text-cyan-600 transition-colors drop-shadow-sm">${p.title[currentLang]}</h3>
+                            <div class="flex flex-col md:flex-row gap-3 md:gap-8 text-gray-700 font-bold justify-center md:justify-start">
+                                <span class="flex items-center justify-center md:justify-start gap-3"><div class="w-10 h-10 rounded-full glass-input flex items-center justify-center"><i class="fa-regular fa-user text-cyan-600 text-lg"></i></div> ${p.ownerLabel[currentLang]}: ${p.owner}</span>
+                                <span class="hidden md:flex items-center text-gray-300">|</span>
+                                <span class="flex items-center justify-center md:justify-start gap-3"><div class="w-10 h-10 rounded-full glass-input flex items-center justify-center"><i class="fa-solid fa-location-dot text-cyan-600 text-lg"></i></div> ${p.locationLabel[currentLang]}: ${p.location[currentLang]}</span>
+                            </div>
+                        </div>
+                        ${gridHtml}
+                    </div>
+                `;
+            }
+
+            function changeProject(dir) {
+                if (!projWrapper) return;
+                projWrapper.classList.replace('opacity-100', 'opacity-0');
+                setTimeout(() => {
+                    projIndex = dir === 'next'
+                        ? (projIndex + 1) % projects.length
+                        : (projIndex - 1 + projects.length) % projects.length;
+                    renderProject();
+                    projWrapper.classList.replace('opacity-0', 'opacity-100');
+                }, 250);
+            }
+
+            ['btn-next-proj', 'btn-next-proj-mb'].forEach(id => document.getElementById(id)?.addEventListener('click', () => changeProject('next')));
+            ['btn-prev-proj', 'btn-prev-proj-mb'].forEach(id => document.getElementById(id)?.addEventListener('click', () => changeProject('prev')));
+
+            // ==========================================
+            // 6. LOGIC LIGHTBOX (XEM ẢNH CÔNG TRÌNH FULL)
+            // ==========================================
+            const lightbox = document.getElementById('global-lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxTitle = document.getElementById('lightbox-title');
+            const closeLightboxBtn = document.getElementById('close-lightbox');
+
+            window.openLightbox = function(src, title = '') {
+                lightboxImg.src = src;
+                if (title) {
+                    lightboxTitle.textContent = title;
+                    lightboxTitle.classList.remove('hidden');
+                } else {
+                    lightboxTitle.classList.add('hidden');
+                }
+
+                lightboxImg.className = 'max-w-[95vw] max-h-[85vh] object-contain rounded-[32px] shadow-[0_30px_60px_rgba(0,0,0,0.6)] transition-transform duration-400 transform scale-95 border-4 border-white/20';
+
+                lightbox.classList.remove('hidden');
+                lightbox.classList.add('flex');
+
+                void lightbox.offsetWidth;
+                lightbox.classList.replace('opacity-0', 'opacity-100');
+                lightboxImg.classList.replace('scale-95', 'scale-100');
+            };
+
+            const closeLightbox = () => {
+                lightbox.classList.replace('opacity-100', 'opacity-0');
+                lightboxImg.classList.replace('scale-100', 'scale-95');
+                setTimeout(() => {
+                    lightbox.classList.add('hidden');
+                    lightbox.classList.remove('flex');
+                    lightboxImg.src = '';
+                }, 350);
+            };
+
+            closeLightboxBtn?.addEventListener('click', closeLightbox);
+            lightbox?.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && lightbox && !lightbox.classList.contains('hidden')) {
+                    closeLightbox();
+                }
+            });
+
+            // ==========================================
+            // 7. LOGIC GỬI FORM VỀ TELEGRAM
+            // ==========================================
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const btn = contactForm.querySelector('button[type="submit"]');
+                    const originalText = btn.innerText;
+                    btn.innerText = currentLang === 'vi' ? 'ĐANG GỬI...' : 'SENDING...';
+                    btn.disabled = true;
+
+                    const name = contactForm.name.value;
+                    const phone = contactForm.phone.value;
+                    const message = contactForm.message.value;
+
+                    // --- ANH OTIZ ĐIỀN THÔNG TIN TELEGRAM VÀO ĐÂY ---
+                    const BOT_TOKEN = 'ĐIỀN_TOKEN_VÀO_ĐÂY';
+                    const CHAT_ID = 'ĐIỀN_CHAT_ID_VÀO_ĐÂY';
+                    // ------------------------------------------------
+
+                    if (BOT_TOKEN === 'ĐIỀN_TOKEN_VÀO_ĐÂY') {
+                        alert(currentLang === 'vi' ? 'Chưa cấu hình Telegram Bot Token trong code!' : 'Telegram Bot Token is not configured!');
+                        btn.innerText = originalText;
+                        btn.disabled = false;
+                        return;
+                    }
+
+                    const text = `🔥 CÓ KHÁCH HÀNG DỰ ÁN MỚI!\n\n👤 Tên: ${name}\n📞 SĐT: ${phone}\n💬 Nhu cầu: ${message}`;
+
+                    fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ chat_id: CHAT_ID, text })
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.ok) {
+                            alert(currentLang === 'vi' ? 'Cảm ơn anh/chị. Yêu cầu tư vấn giải pháp đã được gửi thành công!' : 'Thank you. Your consultation request has been sent successfully!');
+                            contactForm.reset();
+                        } else {
+                            alert(currentLang === 'vi' ? 'Có lỗi xảy ra, vui lòng thử lại sau.' : 'An error occurred, please try again later.');
+                        }
+                    })
+                    .catch(() => {
+                        alert(currentLang === 'vi' ? 'Lỗi kết nối mạng, vui lòng kiểm tra lại.' : 'Network error, please check your connection.');
+                    })
+                    .finally(() => {
+                        btn.innerText = originalText;
+                        btn.disabled = false;
+                    });
+                });
+            }
+
+            // Khởi chạy ngôn ngữ mặc định
+            setLanguage('vi');
+        });
+    </script>
+</body>
+</html>
