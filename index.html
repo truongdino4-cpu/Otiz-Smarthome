@@ -154,6 +154,14 @@
         .app-ctrl-btn:active { transform: scale(0.95); background: rgba(224, 235, 251, 0.8); }
 
         .page-transition { transition: opacity 0.35s ease, transform 0.35s ease; }
+        /* v4: trang chi tiết ẩn không được chiếm chiều cao trang.
+           Nguyên nhân gốc: div #product-detail-page mang class Tailwind `relative`
+           nên thắng `position:absolute` của .page-hidden -> trang ẩn vẫn cao
+           min-h-screen, tạo vùng trống lớn sau footer. */
+        #product-detail-page.page-hidden { position: absolute !important; }
+        .v4-demo-label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #374151; margin-bottom: 6px; padding: 0 4px; }
+        details.v4-faq summary { cursor: pointer; list-style: none; }
+        details.v4-faq summary::-webkit-details-marker { display: none; }
         .page-hidden { opacity: 0; pointer-events: none; position: absolute; top: 0; left: 0; width: 100%; transform: translateY(16px); visibility: hidden; }
         .page-active { opacity: 1; pointer-events: auto; position: relative; transform: translateY(0); visibility: visible; }
     </style>
@@ -173,7 +181,7 @@
         </a>
         <a href="tel:0363035960" class="w-14 h-14 bg-green-500/90 backdrop-blur-lg rounded-full flex items-center justify-center text-white text-2xl shadow-lg hover:scale-110 transition-transform animate-pulse hover:animate-none hover:shadow-green-500/50 relative group border border-green-300">
             <i class="fa-solid fa-phone"></i>
-            <span class="lang-text absolute right-16 top-1/2 -translate-y-1/2 glass-panel-dark text-white text-sm px-4 py-2 rounded-xl opacity-0 group-hover:opacity-100 whitespace-nowrap transition-opacity pointer-events-none" data-vi="Gọi 0363035960" data-en="Call 0363035960">Gọi 0363035960</span>
+            <span class="lang-text absolute right-16 top-1/2 -translate-y-1/2 glass-panel-dark text-white text-sm px-4 py-2 rounded-xl opacity-0 group-hover:opacity-100 whitespace-nowrap transition-opacity pointer-events-none" data-vi="Gọi ngay" data-en="Call now">Gọi ngay</span>
         </a>
     </div>
 
@@ -197,6 +205,7 @@
                     <button id="btn-lang-vi" class="px-3 py-1 rounded-full bg-white/80 shadow-sm text-cyan-600 font-bold text-xs transition-all border border-white">VI</button>
                     <button id="btn-lang-en" class="px-3 py-1 rounded-full text-gray-600 hover:text-gray-900 font-bold text-xs transition-all">EN</button>
                 </div>
+                <a href="tel:0363035960" class="lang-text glass-btn px-5 py-2.5 rounded-full font-bold text-cyan-700 text-sm whitespace-nowrap" data-vi="Gọi 0363035960" data-en="Call 0363035960">Gọi 0363035960</a>
             </div>
 
             <div class="md:hidden flex items-center gap-4">
@@ -229,7 +238,7 @@
         <!-- Hero Section (Đắm chìm hòa vào video, không khung nền) -->
         <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-gray-900">
             <div class="absolute inset-0 z-0">
-                <video autoplay loop muted playsinline class="w-full h-full object-cover">
+                <video autoplay loop muted playsinline poster="images/demo-can-ho.jpg" class="w-full h-full object-cover">
                     <source src="video-aqara.mp4" type="video/mp4">
                 </video>
                 <div class="absolute inset-0 bg-black/30"></div>
@@ -299,7 +308,7 @@
                         <h3 id="sig-name" class="text-5xl font-black text-cyan-600 mb-6 tracking-tight drop-shadow-sm">Aqara G3</h3>
                         <p id="sig-desc1" class="text-gray-700 font-semibold text-[16px] leading-relaxed mb-4"></p>
                         <p id="sig-desc2" class="text-gray-700 font-semibold text-[16px] leading-relaxed mb-8"></p>
-                        <a href="javascript:void(0)" onclick="showLandingPage(true, 'contact')" class="lang-text glass-btn inline-flex items-center gap-2 px-8 py-3 rounded-full font-bold tracking-wide uppercase text-cyan-700 hover:text-cyan-800" data-vi="Tìm hiểu thêm <i class='fa-solid fa-arrow-right-long'></i>" data-en="Learn More <i class='fa-solid fa-arrow-right-long'></i>">Tìm hiểu thêm <i class="fa-solid fa-arrow-right-long"></i></a>
+                        <a href="javascript:void(0)" onclick="openG3Detail()" class="lang-text glass-btn inline-flex items-center gap-2 px-8 py-3 rounded-full font-bold tracking-wide uppercase text-cyan-700 hover:text-cyan-800" data-vi="Tìm hiểu thêm <i class='fa-solid fa-arrow-right-long'></i>" data-en="Learn More <i class='fa-solid fa-arrow-right-long'></i>">Tìm hiểu thêm <i class="fa-solid fa-arrow-right-long"></i></a>
                     </div>
                     <div class="w-full lg:w-1/3 flex flex-col items-center justify-center relative min-h-[400px] md:min-h-[500px]">
                         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] h-[140%] bg-white/60 rounded-full blur-[60px] pointer-events-none z-0"></div>
@@ -341,7 +350,7 @@
                 </div>
 
                 <div class="relative w-full rounded-[48px] overflow-hidden shadow-[0_30px_60px_-15px_rgba(0,0,0,0.3)] min-h-[600px] md:min-h-[750px] flex items-center p-6 md:p-12 group border-[8px] border-white/40 bg-white/20 backdrop-blur-sm">
-                    <img src="images/demo-can-ho.jpg" alt="Căn hộ Otiz" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" onerror="this.src='https://via.placeholder.com/1920x1080/e2e8f0/9ca3af?text=images/demo-can-ho.jpg'" />
+                    <img src="images/demo-can-ho.jpg" alt="Căn hộ Otiz" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" onerror="this.src='https://via.placeholder.com/1920x1080/e2e8f0/9ca3af?text=images/demo-can-ho.jpg'" />
                     <div class="absolute inset-0 bg-black/10"></div>
 
                     <div class="w-full max-w-[450px] glass-panel p-6 md:p-8 rounded-[40px] relative z-20 mx-auto lg:mx-0 lg:ml-auto transition-transform duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.2)]">
@@ -350,7 +359,7 @@
                                 <h3 class="text-3xl font-extrabold text-gray-900 tracking-tight drop-shadow-md">Otiz Smarthome</h3>
                                 <p class="lang-text text-sm font-bold text-gray-800 mt-1" data-vi="Phòng Khách" data-en="Living Room">Phòng Khách</p>
                             </div>
-                            <div class="text-right"><p class="text-2xl font-black text-white drop-shadow-md" id="panel-temp-status">24°C</p></div>
+                            <div class="text-right"><p class="text-2xl font-black text-white drop-shadow-md" id="panel-temp-status">--</p></div>
                         </div>
 
                         <!-- ĐÈN -->
@@ -365,7 +374,9 @@
                                 </div>
                                 <button id="light-power" class="app-power-btn inactive"><i class="fa-solid fa-power-off"></i></button>
                             </div>
+                            <div class="v4-demo-label"><span class="lang-text" data-vi="Độ sáng" data-en="Brightness">Độ sáng</span><span id="light-bright-val">83%</span></div>
                             <div class="mb-4 transition-opacity duration-300 opacity-50 pointer-events-none" id="light-bright-wrap"><input type="range" min="0" max="100" value="83" class="apple-slider" id="light-bright"></div>
+                            <div class="v4-demo-label"><span class="lang-text" data-vi="Nhiệt độ màu" data-en="Colour temperature">Nhiệt độ màu</span><span id="light-temp-val">50%</span></div>
                             <div class="transition-opacity duration-300 opacity-50 pointer-events-none" id="light-temp-wrap"><input type="range" min="0" max="100" value="50" class="apple-slider" id="light-temp"></div>
                         </div>
 
@@ -436,6 +447,68 @@
             </div>
         </section>
 
+
+        <!-- v4: Quy trình / Gói giải pháp / Bảo hành / FAQ — cùng style glass của gốc -->
+        <section id="process" class="py-24 relative z-10">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16 relative z-10">
+                    <h2 class="lang-text text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 drop-shadow-sm" data-vi="Quy Trình <span class='text-cyan-600'>Làm Việc</span>" data-en="Our <span class='text-cyan-600'>Process</span>">Quy Trình <span class="text-cyan-600">Làm Việc</span></h2>
+                    <p class="lang-text text-gray-700 max-w-2xl mx-auto text-lg font-medium" data-vi="Từng bước rõ ràng, anh chị luôn biết nhà mình đang ở giai đoạn nào." data-en="Every step is clear, so you always know where your project stands.">Từng bước rõ ràng, anh chị luôn biết nhà mình đang ở giai đoạn nào.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
+                    <div class="glass-panel p-8 rounded-[32px]"><div class="w-12 h-12 rounded-full bg-cyan-500 text-white flex items-center justify-center font-black text-xl mb-4">1</div><h3 class="lang-text text-xl font-bold text-gray-900 mb-2" data-vi="Khảo sát mặt bằng" data-en="Site Survey">Khảo sát mặt bằng</h3><p class="lang-text text-gray-700 font-medium leading-relaxed" data-vi="Otiz đến xem mặt bằng thật, lắng nghe thói quen sinh hoạt của gia đình và ghi lại vị trí đèn, rèm, điều hòa, an ninh." data-en="Otiz visits your home, learns how your family lives, and maps out lights, curtains, climate and security.">Otiz đến xem mặt bằng thật, lắng nghe thói quen sinh hoạt của gia đình và ghi lại vị trí đèn, rèm, điều hòa, an ninh.</p></div>
+                    <div class="glass-panel p-8 rounded-[32px]"><div class="w-12 h-12 rounded-full bg-cyan-500 text-white flex items-center justify-center font-black text-xl mb-4">2</div><h3 class="lang-text text-xl font-bold text-gray-900 mb-2" data-vi="Thiết kế giải pháp" data-en="Solution Design">Thiết kế giải pháp</h3><p class="lang-text text-gray-700 font-medium leading-relaxed" data-vi="Lên sơ đồ thiết bị theo từng phòng, chia phòng, đặt tên tiếng Việt và dựng kịch bản tự động hóa theo thói quen nhà anh chị." data-en="A device plan for every room, with Vietnamese names and automations built around your daily routines.">Lên sơ đồ thiết bị theo từng phòng, chia phòng, đặt tên tiếng Việt và dựng kịch bản tự động hóa theo thói quen nhà anh chị.</p></div>
+                    <div class="glass-panel p-8 rounded-[32px]"><div class="w-12 h-12 rounded-full bg-cyan-500 text-white flex items-center justify-center font-black text-xl mb-4">3</div><h3 class="lang-text text-xl font-bold text-gray-900 mb-2" data-vi="Báo giá chi tiết" data-en="Detailed Quotation">Báo giá chi tiết</h3><p class="lang-text text-gray-700 font-medium leading-relaxed" data-vi="Báo giá theo từng hạng mục, rõ thiết bị, số lượng và chi phí lắp đặt. Anh chị duyệt rồi Otiz mới thi công." data-en="An itemised quote covering every device, quantity and installation cost. Work starts only after your approval.">Báo giá theo từng hạng mục, rõ thiết bị, số lượng và chi phí lắp đặt. Anh chị duyệt rồi Otiz mới thi công.</p></div>
+                    <div class="glass-panel p-8 rounded-[32px]"><div class="w-12 h-12 rounded-full bg-cyan-500 text-white flex items-center justify-center font-black text-xl mb-4">4</div><h3 class="lang-text text-xl font-bold text-gray-900 mb-2" data-vi="Thi công lắp đặt" data-en="Installation">Thi công lắp đặt</h3><p class="lang-text text-gray-700 font-medium leading-relaxed" data-vi="Lắp đặt và kết nối toàn bộ thiết bị trong báo giá, gọn gàng, hạn chế tối đa ảnh hưởng đến sinh hoạt gia đình." data-en="Every quoted device is installed and connected neatly, with minimal disruption to your family life.">Lắp đặt và kết nối toàn bộ thiết bị trong báo giá, gọn gàng, hạn chế tối đa ảnh hưởng đến sinh hoạt gia đình.</p></div>
+                    <div class="glass-panel p-8 rounded-[32px]"><div class="w-12 h-12 rounded-full bg-cyan-500 text-white flex items-center justify-center font-black text-xl mb-4">5</div><h3 class="lang-text text-xl font-bold text-gray-900 mb-2" data-vi="Bàn giao &amp; hướng dẫn" data-en="Handover &amp; Guidance">Bàn giao &amp; hướng dẫn</h3><p class="lang-text text-gray-700 font-medium leading-relaxed" data-vi="Kiểm tra và vận hành thử toàn bộ hệ thống, sau đó hướng dẫn anh chị dùng app, giọng nói và kịch bản cho đến khi thành thạo." data-en="The whole system is tested end to end, then Otiz shows you the app, voice control and scenes until you are confident.">Kiểm tra và vận hành thử toàn bộ hệ thống, sau đó hướng dẫn anh chị dùng app, giọng nói và kịch bản cho đến khi thành thạo.</p></div>
+                    <div class="glass-panel p-8 rounded-[32px]"><div class="w-12 h-12 rounded-full bg-cyan-500 text-white flex items-center justify-center font-black text-xl mb-4">6</div><h3 class="lang-text text-xl font-bold text-gray-900 mb-2" data-vi="Bảo hành &amp; bảo trì" data-en="Warranty &amp; Support">Bảo hành &amp; bảo trì</h3><p class="lang-text text-gray-700 font-medium leading-relaxed" data-vi="Hỗ trợ sau bàn giao theo chính sách bảo hành bên dưới. Có vấn đề cứ nhắn Zalo hoặc gọi Otiz." data-en="After-sales support follows the warranty below. Just message Otiz on Zalo or call whenever you need help.">Hỗ trợ sau bàn giao theo chính sách bảo hành bên dưới. Có vấn đề cứ nhắn Zalo hoặc gọi Otiz.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="packages" class="py-24 relative z-10">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16 relative z-10">
+                    <h2 class="lang-text text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 drop-shadow-sm" data-vi="Gói Giải Pháp <span class='text-cyan-600'>Theo Loại Nhà</span>" data-en="Packages <span class='text-cyan-600'>By Home Type</span>">Gói Giải Pháp <span class="text-cyan-600">Theo Loại Nhà</span></h2>
+                    <p class="lang-text text-gray-700 max-w-2xl mx-auto text-lg font-medium" data-vi="Mỗi nhà một mặt bằng khác nhau, nên giá cuối cùng phụ thuộc diện tích, số phòng và thiết bị anh chị chọn. Otiz báo giá chi tiết sau khi khảo sát." data-en="Every home is different, so the final price depends on size, rooms and the devices you choose. Otiz quotes in detail after the survey.">Mỗi nhà một mặt bằng khác nhau, nên giá cuối cùng phụ thuộc diện tích, số phòng và thiết bị anh chị chọn. Otiz báo giá chi tiết sau khi khảo sát.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+                    <div class="glass-panel p-8 rounded-[32px]"><h3 class="lang-text text-2xl font-bold text-gray-900 mb-3" data-vi="Căn hộ" data-en="Apartment">Căn hộ</h3><p class="lang-text text-gray-700 font-medium leading-relaxed mb-4" data-vi="Chiếu sáng, công tắc, cảm biến, khóa cửa và camera cho căn hộ 1–3 phòng ngủ, điều khiển bằng app và giọng nói." data-en="Lighting, switches, sensors, locks and cameras for 1–3 bedroom apartments, controlled by app and voice.">Chiếu sáng, công tắc, cảm biến, khóa cửa và camera cho căn hộ 1–3 phòng ngủ, điều khiển bằng app và giọng nói.</p><p class="font-black text-cyan-700 lang-text" data-vi="Liên hệ khảo sát để báo giá chi tiết" data-en="Contact us for a detailed quote after survey">Liên hệ khảo sát để báo giá chi tiết</p></div>
+                    <div class="glass-panel p-8 rounded-[32px]"><h3 class="lang-text text-2xl font-bold text-gray-900 mb-3" data-vi="Nhà phố" data-en="Townhouse">Nhà phố</h3><p class="lang-text text-gray-700 font-medium leading-relaxed mb-4" data-vi="Đầy đủ cho nhà nhiều tầng: chiếu sáng, rèm, điều hòa, an ninh đa vùng và kịch bản Về nhà, Đi ngủ, Ra khỏi nhà." data-en="Complete for multi-storey homes: lighting, curtains, climate, multi-zone security and Home, Sleep and Away scenes.">Đầy đủ cho nhà nhiều tầng: chiếu sáng, rèm, điều hòa, an ninh đa vùng và kịch bản Về nhà, Đi ngủ, Ra khỏi nhà.</p><p class="font-black text-cyan-700 lang-text" data-vi="Liên hệ khảo sát để báo giá chi tiết" data-en="Contact us for a detailed quote after survey">Liên hệ khảo sát để báo giá chi tiết</p></div>
+                    <div class="glass-panel p-8 rounded-[32px]"><h3 class="lang-text text-2xl font-bold text-gray-900 mb-3" data-vi="Biệt thự" data-en="Villa">Biệt thự</h3><p class="lang-text text-gray-700 font-medium leading-relaxed mb-4" data-vi="Giải pháp toàn diện cho biệt thự: điều hòa trung tâm VRV/VRF, âm thanh đa vùng, cổng tự động và an ninh tổng thể." data-en="A complete villa solution: central VRV/VRF climate, multi-zone audio, automatic gates and total security.">Giải pháp toàn diện cho biệt thự: điều hòa trung tâm VRV/VRF, âm thanh đa vùng, cổng tự động và an ninh tổng thể.</p><p class="font-black text-cyan-700 lang-text" data-vi="Liên hệ khảo sát để báo giá chi tiết" data-en="Contact us for a detailed quote after survey">Liên hệ khảo sát để báo giá chi tiết</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="warranty" class="py-24 relative z-10">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16 relative z-10">
+                    <h2 class="lang-text text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 drop-shadow-sm" data-vi="Phạm Vi &amp; <span class='text-cyan-600'>Bảo Hành</span>" data-en="Scope &amp; <span class='text-cyan-600'>Warranty</span>">Phạm Vi &amp; <span class="text-cyan-600">Bảo Hành</span></h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+                    <div class="glass-panel p-8 rounded-[32px]"><h3 class="lang-text text-xl font-bold text-gray-900 mb-3" data-vi="Phạm vi thực hiện" data-en="Scope of Work">Phạm vi thực hiện</h3><p class="lang-text text-gray-700 font-medium leading-relaxed" data-vi="Lắp đặt và kết nối toàn bộ thiết bị trong báo giá, thiết kế hệ thống, chia phòng, đặt tên, cấu hình tự động hóa, kiểm tra và vận hành thử, bàn giao và hướng dẫn sử dụng." data-en="Installation and connection of all quoted devices, system design, room setup, naming, automation configuration, testing and handover with guidance.">Lắp đặt và kết nối toàn bộ thiết bị trong báo giá, thiết kế hệ thống, chia phòng, đặt tên, cấu hình tự động hóa, kiểm tra và vận hành thử, bàn giao và hướng dẫn sử dụng.</p></div>
+                    <div class="glass-panel p-8 rounded-[32px]"><h3 class="lang-text text-xl font-bold text-gray-900 mb-3" data-vi="Bảo hành" data-en="Warranty">Bảo hành</h3><p class="lang-text text-gray-700 font-medium leading-relaxed" data-vi="30 ngày đầu: hỗ trợ tận nơi tại công trình. Sau 30 ngày: hỗ trợ từ xa — anh chị gửi thiết bị về, Otiz bảo hành rồi gửi lại." data-en="First 30 days: on-site support at your home. After that: remote support — send the device back and Otiz returns it after warranty service.">30 ngày đầu: hỗ trợ tận nơi tại công trình. Sau 30 ngày: hỗ trợ từ xa — anh chị gửi thiết bị về, Otiz bảo hành rồi gửi lại.</p></div>
+                    <div class="glass-panel p-8 rounded-[32px]"><h3 class="lang-text text-xl font-bold text-gray-900 mb-3" data-vi="Chưa bao gồm" data-en="Not Included">Chưa bao gồm</h3><p class="lang-text text-gray-700 font-medium leading-relaxed" data-vi="Chi phí kéo dây điện, đục tường, thi công phần thô, thiết bị điều hòa trung tâm, nguồn điện, mạng internet / wifi nếu chưa có sẵn." data-en="Electrical rewiring, wall chasing and rough construction, central air-conditioning equipment, power supply, and internet / wifi if not already available.">Chi phí kéo dây điện, đục tường, thi công phần thô, thiết bị điều hòa trung tâm, nguồn điện, mạng internet / wifi nếu chưa có sẵn.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="py-24 relative z-10">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="text-center mb-12 relative z-10">
+                    <h2 class="lang-text text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 drop-shadow-sm" data-vi="Câu Hỏi <span class='text-cyan-600'>Thường Gặp</span>" data-en="Frequently Asked <span class='text-cyan-600'>Questions</span>">Câu Hỏi <span class="text-cyan-600">Thường Gặp</span></h2>
+                </div>
+                <div class="space-y-4 relative z-10">
+                    <details class="v4-faq glass-panel rounded-[24px] p-6"><summary class="lang-text font-bold text-gray-900 text-lg" data-vi="Lắp nhà thông minh có cần đục tường, đi dây lại không?" data-en="Does a smart home need wall chasing or rewiring?">Lắp nhà thông minh có cần đục tường, đi dây lại không?</summary><p class="lang-text text-gray-700 font-medium leading-relaxed mt-3" data-vi="Phần lớn trường hợp không cần — thay công tắc, mặt ổ thông minh là đủ. Chỉ hạng mục nào cần kéo dây mới hoặc đục tường mới phát sinh chi phí phần thô, Otiz báo trước trong báo giá." data-en="Usually not — replacing switches and sockets is enough. Only work that needs new wiring or wall chasing adds rough-construction cost, and Otiz states it in the quote first.">Phần lớn trường hợp không cần — thay công tắc, mặt ổ thông minh là đủ. Chỉ hạng mục nào cần kéo dây mới hoặc đục tường mới phát sinh chi phí phần thô, Otiz báo trước trong báo giá.</p></details>
+                    <details class="v4-faq glass-panel rounded-[24px] p-6"><summary class="lang-text font-bold text-gray-900 text-lg" data-vi="Thi công một căn nhà mất bao lâu?" data-en="How long does installation take?">Thi công một căn nhà mất bao lâu?</summary><p class="lang-text text-gray-700 font-medium leading-relaxed mt-3" data-vi="Tùy diện tích và số thiết bị. Căn hộ thường xong trong ngày; nhà phố và biệt thự cần khảo sát mặt bằng rồi mới chốt thời gian cụ thể trong báo giá." data-en="It depends on size and device count. Apartments are usually done within a day; townhouses and villas need a survey before Otiz confirms the schedule in the quote.">Tùy diện tích và số thiết bị. Căn hộ thường xong trong ngày; nhà phố và biệt thự cần khảo sát mặt bằng rồi mới chốt thời gian cụ thể trong báo giá.</p></details>
+                    <details class="v4-faq glass-panel rounded-[24px] p-6"><summary class="lang-text font-bold text-gray-900 text-lg" data-vi="Dùng app nào để điều khiển nhà?" data-en="Which app controls the home?">Dùng app nào để điều khiển nhà?</summary><p class="lang-text text-gray-700 font-medium leading-relaxed mt-3" data-vi="Dùng app Aqara Home, đồng thời dùng được Apple Home, Google Home và điều khiển bằng giọng nói. Otiz cấu hình sẵn, chia phòng và đặt tên tiếng Việt cho anh chị." data-en="Aqara Home, plus Apple Home, Google Home and voice control. Otiz sets it all up, with rooms and Vietnamese names ready to use.">Dùng app Aqara Home, đồng thời dùng được Apple Home, Google Home và điều khiển bằng giọng nói. Otiz cấu hình sẵn, chia phòng và đặt tên tiếng Việt cho anh chị.</p></details>
+                    <details class="v4-faq glass-panel rounded-[24px] p-6"><summary class="lang-text font-bold text-gray-900 text-lg" data-vi="Mất mạng internet thì nhà thông minh có dùng được không?" data-en="Does the smart home work without internet?">Mất mạng internet thì nhà thông minh có dùng được không?</summary><p class="lang-text text-gray-700 font-medium leading-relaxed mt-3" data-vi="Các thiết bị Aqara dùng Zigbee vẫn chạy kịch bản nội bộ qua Hub trong nhà, công tắc bấm tay vẫn hoạt động bình thường. Chỉ điều khiển từ xa qua internet mới cần mạng." data-en="Aqara Zigbee devices keep running local scenes through the Hub, and physical switches still work. Only remote control needs internet.">Các thiết bị Aqara dùng Zigbee vẫn chạy kịch bản nội bộ qua Hub trong nhà, công tắc bấm tay vẫn hoạt động bình thường. Chỉ điều khiển từ xa qua internet mới cần mạng.</p></details>
+                    <details class="v4-faq glass-panel rounded-[24px] p-6"><summary class="lang-text font-bold text-gray-900 text-lg" data-vi="Mua thiết bị lẻ khác hãng về sau có dùng chung được không?" data-en="Can I add other brands later?">Mua thiết bị lẻ khác hãng về sau có dùng chung được không?</summary><p class="lang-text text-gray-700 font-medium leading-relaxed mt-3" data-vi="Nên dùng cùng hệ sinh thái Aqara để về sau chỉ cần một app. Mua lẻ khác hãng thì mỗi món một app, rất cực khi dùng và khi làm kịch bản chung." data-en="It is best to stay in the Aqara ecosystem so everything lives in one app. Mixing brands means one app per device, which gets painful fast.">Nên dùng cùng hệ sinh thái Aqara để về sau chỉ cần một app. Mua lẻ khác hãng thì mỗi món một app, rất cực khi dùng và khi làm kịch bản chung.</p></details>
+                    <details class="v4-faq glass-panel rounded-[24px] p-6"><summary class="lang-text font-bold text-gray-900 text-lg" data-vi="Bảo hành như thế nào?" data-en="How does the warranty work?">Bảo hành như thế nào?</summary><p class="lang-text text-gray-700 font-medium leading-relaxed mt-3" data-vi="30 ngày đầu Otiz hỗ trợ tận nơi tại công trình. Sau 30 ngày hỗ trợ từ xa: anh chị gửi thiết bị về, Otiz bảo hành rồi gửi lại." data-en="First 30 days: on-site support. After that: remote support — send the device back and Otiz returns it after warranty service.">30 ngày đầu Otiz hỗ trợ tận nơi tại công trình. Sau 30 ngày hỗ trợ từ xa: anh chị gửi thiết bị về, Otiz bảo hành rồi gửi lại.</p></details>
+                </div>
+            </div>
+        </section>
+
         <!-- Contact Form Section -->
         <section id="contact" class="py-24 relative z-10">
             <div class="max-w-7xl mx-auto px-6 relative z-10">
@@ -444,6 +517,12 @@
                         <div>
                             <h2 class="lang-text text-4xl md:text-5xl font-extrabold text-gray-900 mb-6 drop-shadow-sm" data-vi="Bắt Đầu <span class='text-cyan-600'>Dự Án Của Bạn</span>" data-en="Start <span class='text-cyan-600'>Your Project</span>">Bắt Đầu <span class="text-cyan-600">Dự Án Của Bạn</span></h2>
                             <p class="lang-text text-gray-700 font-medium text-lg leading-relaxed" data-vi="Để lại thông tin, Otiz sẽ liên hệ tư vấn cấu hình phần cứng và thiết kế giải pháp chuyên sâu theo mặt bằng nhà anh chị." data-en="Leave your information, Otiz will contact you to advise on hardware configuration and in-depth solution design tailored to your floor plan.">Để lại thông tin, Otiz sẽ liên hệ tư vấn cấu hình phần cứng và thiết kế giải pháp chuyên sâu theo mặt bằng nhà anh chị.</p>
+                            <div class="mt-8 space-y-3 text-gray-800 font-bold">
+                                <p class="lang-text" data-vi="Phản hồi trong 24h làm việc." data-en="We reply within 24 working hours.">Phản hồi trong 24h làm việc.</p>
+                                <p class="flex items-center gap-3"><i class="fa-solid fa-location-dot text-cyan-600 w-5"></i><span class="lang-text" data-vi="Showroom: Tòa nhà Daikin, Hồ Con Rùa, TP.HCM" data-en="Showroom: Daikin Building, Ho Con Rua, Ho Chi Minh City">Showroom: Tòa nhà Daikin, Hồ Con Rùa, TP.HCM</span></p>
+                                <p class="flex items-center gap-3"><i class="fa-solid fa-phone text-cyan-600 w-5"></i><span>Zalo / Gọi: <a href="tel:0363035960" class="text-cyan-700 hover:underline">0363035960</a></span></p>
+                                <p class="flex items-center gap-3"><i class="fa-solid fa-envelope text-cyan-600 w-5"></i><span>Email: <a href="mailto:truongdino4@gmail.com" class="text-cyan-700 hover:underline">truongdino4@gmail.com</a></span></p>
+                            </div>
                         </div>
 
                         <form id="contact-form" class="space-y-6">
@@ -457,11 +536,43 @@
                                     <input type="tel" name="phone" required class="w-full glass-input rounded-2xl px-5 py-4 text-gray-900 font-medium">
                                 </div>
                             </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="lang-text block text-sm font-extrabold text-gray-800 mb-2 uppercase tracking-wide" data-vi="Loại nhà" data-en="Home Type">Loại nhà</label>
+                                    <select name="houseType" class="w-full glass-input rounded-2xl px-5 py-4 text-gray-900 font-medium">
+                                        <option value="">Chọn loại nhà</option>
+                                        <option value="can-ho">Căn hộ</option>
+                                        <option value="nha-pho">Nhà phố</option>
+                                        <option value="biet-thu">Biệt thự</option>
+                                        <option value="khac">Khác</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="lang-text block text-sm font-extrabold text-gray-800 mb-2 uppercase tracking-wide" data-vi="Ngân sách dự kiến" data-en="Estimated Budget">Ngân sách dự kiến</label>
+                                    <select name="budget" class="w-full glass-input rounded-2xl px-5 py-4 text-gray-900 font-medium">
+                                        <option value="">Chưa xác định</option>
+                                        <option value="duoi-50tr">Dưới 50 triệu</option>
+                                        <option value="50-150tr">50 – 150 triệu</option>
+                                        <option value="tren-150tr">Trên 150 triệu</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="lang-text block text-sm font-extrabold text-gray-800 mb-2 uppercase tracking-wide" data-vi="Thời gian mong muốn" data-en="Preferred Timeline">Thời gian mong muốn</label>
+                                <select name="timeline" class="w-full glass-input rounded-2xl px-5 py-4 text-gray-900 font-medium">
+                                    <option value="">Chưa xác định</option>
+                                    <option value="trong-thang">Trong tháng này</option>
+                                    <option value="1-3-thang">1 – 3 tháng tới</option>
+                                    <option value="dang-xay">Nhà đang xây / sửa</option>
+                                </select>
+                            </div>
                             <div>
                                 <label class="lang-text block text-sm font-extrabold text-gray-800 mb-2 uppercase tracking-wide" data-vi="Nhu cầu dự kiến" data-en="Your Requirements">Nhu cầu dự kiến</label>
                                 <textarea name="message" rows="4" class="lang-placeholder w-full glass-input rounded-2xl px-5 py-4 text-gray-900 font-medium" data-placeholder-vi="Ví dụ: Căn hộ 3 phòng ngủ, muốn tư vấn giải pháp chiếu sáng và nhà thông minh..." data-placeholder-en="E.g: 3-bedroom apartment, looking for smart lighting and home automation..." placeholder="Ví dụ: Căn hộ 3 phòng ngủ, muốn tư vấn giải pháp chiếu sáng và nhà thông minh..."></textarea>
                             </div>
                             <button type="submit" class="lang-text w-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-extrabold text-lg py-5 rounded-2xl hover:scale-[1.02] transition-transform shadow-[0_15px_30px_rgba(90,146,230,0.4)]" data-vi="GỬI YÊU CẦU TƯ VẤN" data-en="SUBMIT CONSULTATION REQUEST">GỬI YÊU CẦU TƯ VẤN</button>
+                            <p id="form-status" class="text-center font-bold text-gray-700 hidden" role="status" aria-live="polite"></p>
+                            <p class="lang-text text-center text-sm text-gray-500 font-medium" data-vi="Thông tin của anh chị chỉ dùng để Otiz liên hệ tư vấn, không chia sẻ cho bên thứ ba." data-en="Your information is only used for Otiz to contact you for consultation and is never shared with third parties.">Thông tin của anh chị chỉ dùng để Otiz liên hệ tư vấn, không chia sẻ cho bên thứ ba.</p>
                         </form>
                     </div>
                 </div>
@@ -485,17 +596,20 @@
                             <i class="fa-solid fa-building text-cyan-600 w-5"></i><span>Otiz Smarthome</span>
                         </div>
                         <div class="flex items-center justify-center md:justify-start gap-3">
-                            <i class="fa-solid fa-phone text-cyan-600 w-5"></i><span>036.3035.960</span>
+                            <i class="fa-solid fa-phone text-cyan-600 w-5"></i><a href="tel:0363035960" class="hover:text-cyan-600">036.3035.960</a>
                         </div>
                         <div class="flex items-center justify-center md:justify-start gap-3">
-                            <i class="fa-solid fa-envelope text-cyan-600 w-5"></i><span>truongdino4@gmail.com</span>
+                            <i class="fa-solid fa-envelope text-cyan-600 w-5"></i><a href="mailto:truongdino4@gmail.com" class="hover:text-cyan-600">truongdino4@gmail.com</a>
+                        </div>
+                        <div class="flex items-center justify-center md:justify-start gap-3">
+                            <i class="fa-solid fa-location-dot text-cyan-600 w-5"></i><span>Showroom: Tòa nhà Daikin, Hồ Con Rùa, TP.HCM</span>
                         </div>
                     </div>
 
                     <div class="flex justify-center md:justify-end space-x-4">
-                        <a href="#" class="w-12 h-12 rounded-full glass-btn flex items-center justify-center text-cyan-700 text-xl"><i class="fa-brands fa-facebook"></i></a>
-                        <a href="#" class="w-12 h-12 rounded-full glass-btn flex items-center justify-center text-cyan-700 text-xl"><i class="fa-brands fa-github"></i></a>
-                        <a href="#" class="w-12 h-12 rounded-full glass-btn flex items-center justify-center text-cyan-700 text-xl"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://zalo.me/0363035960" target="_blank" rel="noopener" aria-label="Chat Zalo" class="w-12 h-12 rounded-full glass-btn flex items-center justify-center text-cyan-700 font-black text-sm">Zalo</a>
+                        <a href="tel:0363035960" aria-label="Gọi điện" class="w-12 h-12 rounded-full glass-btn flex items-center justify-center text-cyan-700 text-xl"><i class="fa-solid fa-phone"></i></a>
+                        <a href="mailto:truongdino4@gmail.com" aria-label="Gửi email" class="w-12 h-12 rounded-full glass-btn flex items-center justify-center text-cyan-700 text-xl"><i class="fa-solid fa-envelope"></i></a>
                     </div>
                 </div>
             </div>
@@ -507,7 +621,7 @@
     <!-- ==========================================
          TRANG 2: PRODUCT DETAIL PAGE (CHUẨN WEB DỰ ÁN)
          ========================================== -->
-    <div id="product-detail-page" class="page-transition page-hidden min-h-screen pt-28 pb-16 relative z-10">
+    <div id="product-detail-page" class="page-transition page-hidden min-h-screen pt-28 pb-16 z-10">
         <div class="max-w-7xl mx-auto px-6">
             <button onclick="showLandingPage(true, 'aqara-products')" class="group flex items-center gap-3 text-gray-800 hover:text-cyan-600 font-extrabold mb-8 transition-colors drop-shadow-sm">
                 <div class="w-12 h-12 rounded-full glass-btn flex items-center justify-center transition-all group-hover:bg-white group-hover:scale-110">
@@ -2150,11 +2264,24 @@
                         ? `${statusStr}, ${currentTemp}°C | Living Room`
                         : (currentLang === 'vi' ? 'Đang tắt | Living Room' : 'Off | Living Room');
                 }
+                // v4: nhiệt độ trên panel chỉ hiện khi máy lạnh đang bật,
+                // đang tắt thì hiện "--" (bản gốc luôn hiện 24°C dù đang tắt).
+                if (panelTempStatus) panelTempStatus.textContent = isAcOn ? `${currentTemp}°C` : '--';
+                const bv = document.getElementById('light-bright-val');
+                if (bv) bv.textContent = lightBright.value + '%';
+                const tv = document.getElementById('light-temp-val');
+                if (tv) tv.textContent = lightTemp.value + '%';
             }
 
             if (lightPower) {
                 lightPower.addEventListener('click', () => {
                     isLightOn = !isLightOn;
+                    // v4: bật đèn mà độ sáng đang 0% thì mặc định 70%
+                    // (bản gốc giữ 0% nên bật đèn mà phòng vẫn tối).
+                    if (isLightOn && parseInt(lightBright.value, 10) === 0) {
+                        lightBright.value = 70;
+                        setSliderBackground(lightBright, '#4361EE');
+                    }
                     lightPower.classList.toggle('active', isLightOn);
                     lightPower.classList.toggle('inactive', !isLightOn);
                     lightBrightWrap.classList.toggle('opacity-50', !isLightOn);
@@ -2168,10 +2295,16 @@
             if (lightBright) {
                 lightBright.addEventListener('input', (e) => {
                     setSliderBackground(e.target, '#4361EE');
+                    const bv = document.getElementById('light-bright-val');
+                    if (bv) bv.textContent = e.target.value + '%';
                     if (isLightOn) lightStatus.textContent = `${e.target.value}% | Living Room`;
                 });
             }
-            if (lightTemp) lightTemp.addEventListener('input', (e) => setSliderBackground(e.target, '#F4D03F'));
+            if (lightTemp) lightTemp.addEventListener('input', (e) => {
+                setSliderBackground(e.target, '#F4D03F');
+                const tv = document.getElementById('light-temp-val');
+                if (tv) tv.textContent = e.target.value + '%';
+            });
 
             if (curtainSlider) {
                 curtainSlider.addEventListener('input', (e) => {
@@ -2373,6 +2506,14 @@
                 }, 350);
             };
 
+            // v4: nút "Tìm hiểu thêm" ở G3 mở đúng trang chi tiết Camera G3
+            // (bản gốc dẫn xuống form liên hệ, gây hiểu lầm).
+            window.openG3Detail = function() {
+                const cam = aqaraData.find(c => c.id === 'camera');
+                const g3 = cam && cam.products.find(p => p.en === 'Camera G3');
+                if (g3) window.openProductDetail(encodeURIComponent(JSON.stringify(g3)), 'camera');
+            };
+
             window.selectVariant = function(groupId, optionId) {
                 currentSelections[groupId] = optionId;
                 document.querySelectorAll(`.variant-btn-${groupId}`).forEach(btn => {
@@ -2421,7 +2562,7 @@
                         return `
                             <div class="glass-panel rounded-[32px] p-6 flex flex-col items-center justify-center text-center transition-all duration-500 group aspect-square cursor-pointer hover:-translate-y-3 hover:shadow-[0_20px_50px_rgba(90,146,230,0.15)]" onclick="window.openProductDetail('${prodString}', '${categoryId}')">
                                 <div class="w-full h-24 mb-5 flex items-center justify-center bg-white/40 rounded-2xl group-hover:bg-cyan-50/60 transition-all p-2 relative overflow-hidden pointer-events-none border border-white/60 shadow-inner">
-                                    <img src="images/${fileNameSafe}" alt="${prodName}" class="w-full h-full object-contain drop-shadow-[0_10px_10px_rgba(0,0,0,0.15)] transition-transform duration-500 group-hover:scale-110" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <img src="images/${fileNameSafe}" alt="${prodName}" loading="lazy" class="w-full h-full object-contain drop-shadow-[0_10px_10px_rgba(0,0,0,0.15)] transition-transform duration-500 group-hover:scale-110" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <div class="hidden absolute inset-0 items-center justify-center text-[10px] text-gray-500 font-mono tracking-tighter px-2">images/<br>${fileNameSafe}</div>
                                 </div>
                                 <h4 class="text-gray-900 font-extrabold text-[15px] leading-snug px-1 pointer-events-none drop-shadow-sm">${prodName}</h4>
@@ -2486,7 +2627,7 @@
 
                 const imgBlock = (src, extraClasses) => `
                     <div class="${extraClasses} rounded-[32px] overflow-hidden shadow-xl relative cursor-pointer group/img border border-white/50" onclick="window.openLightbox('${src}')">
-                        <img src="${src}" alt="${p.title[currentLang]}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover/img:scale-105">
+                        <img src="${src}" alt="${p.title[currentLang]}" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover/img:scale-105">
                         <div class="absolute inset-0 bg-black/0 group-hover/img:bg-black/30 transition-all duration-300 flex items-center justify-center backdrop-blur-[2px] opacity-0 group-hover/img:opacity-100">
                             <i class="fa-solid fa-expand text-white text-5xl transform scale-50 group-hover/img:scale-100 transition-all duration-300 drop-shadow-[0_0_20px_rgba(255,255,255,0.8)]"></i>
                         </div>
@@ -2591,56 +2732,67 @@
             });
 
             // ==========================================
-            // 7. LOGIC GỬI FORM VỀ TELEGRAM
+            // 7. LOGIC GỬI FORM QUA PROXY (CLOUDFLARE WORKER) — v4
+            // Token Telegram KHÔNG nằm trong file này và KHÔNG BAO GIỜ được
+            // đưa vào code web. Form chỉ POST tới Worker; Worker giữ token
+            // ở phía server (Cloudflare Secrets). Xem README_DEPLOY.md.
             // ==========================================
+            const PROXY_URL = 'https://otiz-contact-proxy.workers.dev/api/contact';
+            const PROXY_CONFIGURED = false; // bật true sau khi tạo Worker thật
             const contactForm = document.getElementById('contact-form');
             if (contactForm) {
-                contactForm.addEventListener('submit', function(e) {
+                contactForm.addEventListener('submit', async function(e) {
                     e.preventDefault();
                     const btn = contactForm.querySelector('button[type="submit"]');
+                    const statusEl = document.getElementById('form-status');
                     const originalText = btn.innerText;
-                    btn.innerText = currentLang === 'vi' ? 'ĐANG GỬI...' : 'SENDING...';
-                    btn.disabled = true;
-
-                    const name = contactForm.name.value;
-                    const phone = contactForm.phone.value;
-                    const message = contactForm.message.value;
-
-                    // --- ANH OTIZ ĐIỀN THÔNG TIN TELEGRAM VÀO ĐÂY ---
-                    const BOT_TOKEN =8920731797:AAGu6eIVgnBSIcwM2G3CDomVyFN8sVWC-CI;
-                    const CHAT_ID =5898963732;
-                    // ------------------------------------------------
-
-                    if (BOT_TOKEN ===8920731797:AAGu6eIVgnBSIcwM2G3CDomVyFN8sVWC-CI) {
-                        alert(currentLang === 'vi' ? 'Chưa cấu hình Telegram Bot Token trong code!' : 'Telegram Bot Token is not configured!');
-                        btn.innerText = originalText;
-                        btn.disabled = false;
+                    const showStatus = (msg) => {
+                        if (!statusEl) return;
+                        statusEl.classList.remove('hidden');
+                        statusEl.textContent = msg;
+                    };
+                    const name = contactForm.name.value.trim();
+                    const phone = contactForm.phone.value.trim();
+                    const message = contactForm.message.value.trim();
+                    if (!name || !phone || !message) {
+                        showStatus(currentLang === 'vi' ? 'Anh chị điền đủ Họ tên, Số điện thoại và Nhu cầu giúp Otiz nhé.' : 'Please fill in your name, phone number and requirements.');
                         return;
                     }
-
-                    const text = `🔥 CÓ KHÁCH HÀNG DỰ ÁN MỚI!\n\n👤 Tên: ${name}\n📞 SĐT: ${phone}\n💬 Nhu cầu: ${message}`;
-
-                    fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ chat_id: CHAT_ID, text })
-                    })
-                    .then(res => res.json())
-                    .then(data => {
-                        if (data.ok) {
-                            alert(currentLang === 'vi' ? 'Cảm ơn anh/chị. Yêu cầu tư vấn giải pháp đã được gửi thành công!' : 'Thank you. Your consultation request has been sent successfully!');
+                    const phoneDigits = phone.replace(/[^0-9]/g, '');
+                    if (phoneDigits.length < 9 || phoneDigits.length > 11) {
+                        showStatus(currentLang === 'vi' ? 'Số điện thoại chưa đúng, anh chị kiểm tra lại giúp Otiz nhé.' : 'Please check your phone number and try again.');
+                        return;
+                    }
+                    if (!PROXY_CONFIGURED) {
+                        showStatus(currentLang === 'vi' ? 'Form chưa được cấu hình proxy, anh chị nhắn Zalo cho Otiz để được tư vấn ngay nhé.' : 'The form proxy is not configured yet — please message Otiz on Zalo.');
+                        return;
+                    }
+                    btn.innerText = currentLang === 'vi' ? 'ĐANG GỬI...' : 'SENDING...';
+                    btn.disabled = true;
+                    try {
+                        const res = await fetch(PROXY_URL, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                name, phone, message,
+                                houseType: contactForm.houseType ? contactForm.houseType.value : '',
+                                budget: contactForm.budget ? contactForm.budget.value : '',
+                                timeline: contactForm.timeline ? contactForm.timeline.value : ''
+                            })
+                        });
+                        const data = await res.json().catch(() => ({}));
+                        if (res.ok && data.ok) {
+                            showStatus(currentLang === 'vi' ? 'Cảm ơn anh/chị. Yêu cầu tư vấn đã được gửi thành công! Otiz sẽ liên hệ trong 24h làm việc.' : 'Thank you. Your consultation request has been sent successfully!');
                             contactForm.reset();
                         } else {
-                            alert(currentLang === 'vi' ? 'Có lỗi xảy ra, vui lòng thử lại sau.' : 'An error occurred, please try again later.');
+                            showStatus(currentLang === 'vi' ? 'Có lỗi xảy ra, vui lòng thử lại sau hoặc nhắn Zalo cho Otiz.' : 'An error occurred, please try again later or message Otiz on Zalo.');
                         }
-                    })
-                    .catch(() => {
-                        alert(currentLang === 'vi' ? 'Lỗi kết nối mạng, vui lòng kiểm tra lại.' : 'Network error, please check your connection.');
-                    })
-                    .finally(() => {
+                    } catch (err) {
+                        showStatus(currentLang === 'vi' ? 'Lỗi kết nối mạng, vui lòng kiểm tra lại hoặc nhắn Zalo cho Otiz.' : 'Network error, please check your connection or message Otiz on Zalo.');
+                    } finally {
                         btn.innerText = originalText;
                         btn.disabled = false;
-                    });
+                    }
                 });
             }
 
@@ -2650,3 +2802,4 @@
     </script>
 </body>
 </html>
+
