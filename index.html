@@ -2556,7 +2556,9 @@
                     productGrid.innerHTML = categoryData.products.map(prodObj => {
                         const prodName = prodObj[currentLang];
                         const baseNameForFile = prodObj.en.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-');
-                        const fileNameSafe = baseNameForFile + '.png';
+                        // Ảnh thật trong repo: bản Để Bàn dùng chung ảnh S1 Plus, không có file hub-s1-plus-desktop.png riêng.
+                        const imageAliases = { 'hub-s1-plus-desktop.png': 'hub-s1-plus.png' };
+                        const fileNameSafe = imageAliases[baseNameForFile + '.png'] || (baseNameForFile + '.png');
                         const prodString = encodeURIComponent(JSON.stringify(prodObj));
 
                         return `
