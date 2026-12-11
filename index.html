@@ -206,14 +206,14 @@
     </style>
 
     <!-- ================= XMAS 2026 (lớp trang trí mùa lễ, gỡ sạch sau lễ) =================
-         Tự hiện 01/12–26/12/2026, sau 26/12 tự ẩn và trả tone gốc.
+         Tự hiện 01/12–30/12/2026, sau 30/12 tự ẩn và trả tone gốc.
          Xem trước ngoài mùa: thêm ?xmas=preview vào URL. Tắt cưỡng bức: ?xmas=off.
          Gỡ hẳn: xóa khối XMAS 2026 ở head, body, hero, demo và cuối body. -->
     <script>
         (function () {
             var q = new URLSearchParams(location.search).get('xmas');
             var now = new Date();
-            var inSeason = now >= new Date(2026, 11, 1) && now <= new Date(2026, 11, 26, 23, 59, 59);
+            var inSeason = now >= new Date(2026, 11, 1) && now <= new Date(2026, 11, 30, 23, 59, 59);
             window.__xmasSeason = q === 'off' ? false : (q === 'preview' || inSeason);
             if (window.__xmasSeason) document.documentElement.classList.add('xmas-on');
         })();
