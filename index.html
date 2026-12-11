@@ -228,30 +228,59 @@
         html.xmas-on .xmas-only-inline { display: inline-flex !important; }
 
         #xmas-snow { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
-        #xmas-snow-toggle { position: fixed; left: 16px; bottom: 16px; z-index: 50;
+        #xmas-controls { position: fixed; left: 16px; bottom: 16px; z-index: 60;
+            align-items: center; gap: 8px; }
+        #xmas-snow-toggle, #xmas-music-toggle {
             align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 999px;
-            background: rgba(255,255,255,0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            background: rgba(255,255,255,0.9);
             border: 1px solid rgba(212,175,55,0.65); color: #14532d; font-weight: 800; font-size: 13px;
             box-shadow: 0 8px 24px rgba(20,83,45,0.22); cursor: pointer; transition: all .25s ease; }
-        #xmas-snow-toggle:hover { background: rgba(255,255,255,0.92); transform: translateY(-1px); }
-        #xmas-snow-toggle[aria-pressed="false"] { opacity: .62; color: #4b5563; }
+        #xmas-snow-toggle:hover, #xmas-music-toggle:hover { background: rgba(255,255,255,0.94); transform: translateY(-1px); }
+        #xmas-snow-toggle[aria-pressed="false"], #xmas-music-toggle[aria-pressed="false"] { opacity: .62; color: #4b5563; }
         #xmas-snow-toggle i { color: #2E7DE9; }
+        #xmas-music-toggle i { color: #b91c1c; }
+        #xmas-music-toggle.playing { background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(254,243,199,.92));
+            border-color: rgba(185,28,28,.55); }
+        #xmas-music-toggle.playing i { animation: xmas-music-bob 1s ease-in-out infinite alternate; }
+        @keyframes xmas-music-bob { from { transform: translateY(0) rotate(-5deg); } to { transform: translateY(-2px) rotate(5deg); } }
+        @media (max-width: 480px) {
+            #xmas-controls { left: 10px; bottom: 10px; gap: 6px; }
+            #xmas-snow-toggle, #xmas-music-toggle { padding: 8px 11px; font-size: 12px; } }
 
-        /* Dây đèn trên mép hero */
-        #xmas-garland { position: absolute; top: 74px; left: 0; right: 0; z-index: 20;
-            display: none; justify-content: space-between; padding: 0 10px; pointer-events: none; }
-        html.xmas-on #xmas-garland { display: flex; }
-        #xmas-garland::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 14px;
-            border-top: 2px solid rgba(22,101,52,0.55); border-radius: 50%; }
-        .xmas-bulb { position: relative; width: 11px; height: 15px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
-            margin-top: 9px; animation: xmas-glow 2.6s ease-in-out infinite alternate; }
-        .xmas-bulb::before { content: ''; position: absolute; top: -8px; left: 50%; width: 2px; height: 8px;
-            transform: translateX(-50%); background: rgba(22,101,52,0.7); }
-        .xmas-bulb:nth-child(4n+1) { background: #dc2626; box-shadow: 0 0 12px 3px rgba(220,38,38,.55); }
-        .xmas-bulb:nth-child(4n+2) { background: #f59e0b; box-shadow: 0 0 12px 3px rgba(245,158,11,.55); }
-        .xmas-bulb:nth-child(4n+3) { background: #22c55e; box-shadow: 0 0 12px 3px rgba(34,197,94,.5); }
-        .xmas-bulb:nth-child(4n)   { background: #ffffff; box-shadow: 0 0 12px 3px rgba(46,125,233,.55); }
-        @keyframes xmas-glow { from { opacity: .55; filter: brightness(.85); } to { opacity: 1; filter: brightness(1.18); } }
+        /* Dây đèn Noel đợt 2: dây điện võng cong (SVG do JS vẽ theo bề ngang),
+           đui đèn nhỏ, bóng thủy tinh có điểm sáng phản chiếu + quầng sáng mềm.
+           Mỗi bóng tự đổi màu luân phiên đỏ/vàng/xanh lá/xanh dương/hồng/tím,
+           lệch pha nhau như đèn nháy thật, sáng tối nhịp nhàng, không gắt. */
+        #xmas-garland { position: absolute; top: 72px; left: 0; right: 0; height: 62px; z-index: 20;
+            display: none; pointer-events: none; overflow: visible; }
+        html.xmas-on #xmas-garland { display: block; }
+        #xmas-garland svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+        .xmas-bulb { position: absolute; width: 14px; height: 30px; margin-left: -7px;
+            transform-origin: 50% 0; animation: xmas-bulb-sway 3.8s ease-in-out infinite alternate; }
+        .xmas-bulb::before { content: ''; position: absolute; top: 0; left: 50%; width: 2px; height: 9px;
+            transform: translateX(-50%); background: linear-gradient(#14532d, #052e16); border-radius: 2px; }
+        .xmas-bulb .xmas-socket { position: absolute; top: 8px; left: 50%; width: 9px; height: 8px;
+            transform: translateX(-50%); background: linear-gradient(180deg, #365314, #1a2e05);
+            clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%); border-radius: 2px; }
+        .xmas-bulb .xmas-glass { position: absolute; top: 14px; left: 50%; width: 13px; height: 17px;
+            transform: translateX(-50%);
+            border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%;
+            background-color: #dc2626;
+            background-image: radial-gradient(circle at 34% 26%, rgba(255,255,255,.95) 0 12%, rgba(255,255,255,.35) 26%, rgba(255,255,255,0) 52%),
+                radial-gradient(circle at 50% 78%, rgba(0,0,0,.22), rgba(0,0,0,0) 58%);
+            box-shadow: 0 0 14px 4px rgba(220,38,38,.55), inset 0 -3px 6px rgba(0,0,0,.18);
+            animation: xmas-bulb-cycle 7.2s linear infinite; }
+        .xmas-bulb .xmas-glass::after { content: ''; position: absolute; top: 3px; left: 3px;
+            width: 3.5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,.92);
+            transform: rotate(-18deg); filter: blur(.4px); }
+        @keyframes xmas-bulb-cycle {
+            0%, 100% { background-color: #dc2626; box-shadow: 0 0 15px 5px rgba(220,38,38,.58), inset 0 -3px 6px rgba(0,0,0,.18); filter: brightness(1.12); }
+            16.6% { background-color: #f59e0b; box-shadow: 0 0 15px 5px rgba(245,158,11,.58), inset 0 -3px 6px rgba(0,0,0,.18); filter: brightness(1.05); }
+            33.3% { background-color: #22c55e; box-shadow: 0 0 15px 5px rgba(34,197,94,.55), inset 0 -3px 6px rgba(0,0,0,.18); filter: brightness(.92); }
+            50% { background-color: #2E7DE9; box-shadow: 0 0 15px 5px rgba(46,125,233,.58), inset 0 -3px 6px rgba(0,0,0,.18); filter: brightness(1.1); }
+            66.6% { background-color: #ec4899; box-shadow: 0 0 15px 5px rgba(236,72,153,.55), inset 0 -3px 6px rgba(0,0,0,.18); filter: brightness(.95); }
+            83.3% { background-color: #8b5cf6; box-shadow: 0 0 15px 5px rgba(139,92,246,.58), inset 0 -3px 6px rgba(0,0,0,.18); filter: brightness(1.08); } }
+        @keyframes xmas-bulb-sway { from { transform: rotate(-2.4deg); } to { transform: rotate(2.4deg); } }
 
         /* Badge + lời chúc + vòng nguyệt quế hero */
         #xmas-hero-badge { align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px;
@@ -260,16 +289,59 @@
             box-shadow: 0 10px 28px rgba(20,83,45,.35); }
         #xmas-hero-badge i { color: #f59e0b; }
         #xmas-hero-wish { color: rgba(255,255,255,.94); font-weight: 600; text-shadow: 0 2px 10px rgba(0,0,0,.65); }
-        #xmas-wreath { position: absolute; top: 104px; right: 28px; z-index: 15; width: 118px; height: 118px;
-            pointer-events: none; filter: drop-shadow(0 10px 20px rgba(0,0,0,.35)); }
-        @media (max-width: 768px) { #xmas-wreath { width: 72px; height: 72px; top: 96px; right: 12px; opacity: .92; }
-            #xmas-garland { top: 68px; } .xmas-bulb { width: 8px; height: 11px; } }
+        #xmas-wreath { position: absolute; top: 98px; right: 30px; z-index: 15; width: 132px; height: 132px;
+            pointer-events: none; filter: drop-shadow(0 14px 22px rgba(0,0,0,.42)); }
+        .xmas-side-decor { position: absolute; z-index: 15; width: 128px; pointer-events: none;
+            filter: drop-shadow(0 12px 18px rgba(0,0,0,.38));
+            animation: xmas-decor-sway 4.6s ease-in-out infinite alternate; }
+        #xmas-decor-left { top: 122px; left: 16px; }
+        #xmas-decor-right { top: 242px; right: 20px; width: 118px; animation-delay: 1.4s; }
+        @keyframes xmas-decor-sway { from { transform: translateY(0) rotate(-1.2deg); } to { transform: translateY(-5px) rotate(1.2deg); } }
+        @media (max-width: 1024px) {
+            .xmas-side-decor { width: 96px; opacity: .94; }
+            #xmas-decor-right { width: 90px; top: 226px; } }
+        @media (max-width: 768px) { #xmas-wreath { width: 78px; height: 78px; top: 92px; right: 10px; opacity: .95; }
+            #xmas-garland { top: 66px; }
+            .xmas-side-decor { width: 72px; opacity: .92; }
+            #xmas-decor-left { top: 112px; left: 6px; }
+            #xmas-decor-right { width: 64px; top: 198px; right: 6px; } }
 
-        /* Điểm nhấn tone Noel, giữ nguyên chức năng/bố cục */
+        /* Header mùa Noel đợt 2: nền xanh thông đậm chuyển xanh đêm, viền vàng kim,
+           chữ trắng nổi rõ trên hero tối (hết mờ nhạt trên nền xám). Ngoài mùa giữ nguyên. */
+        html.xmas-on #navbar {
+            background: linear-gradient(92deg, rgba(6,46,31,.97) 0%, rgba(10,74,45,.95) 42%, rgba(13,58,84,.96) 100%) !important;
+            backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+            border-bottom: 1px solid rgba(212,175,55,.55) !important;
+            box-shadow: 0 14px 36px rgba(3,32,22,.45), inset 0 1px 0 rgba(255,255,255,.16) !important;
+            padding-top: 1.15rem; overflow: visible; }
+        html.xmas-on #navbar:hover {
+            background: linear-gradient(92deg, rgba(6,46,31,.97) 0%, rgba(10,74,45,.95) 42%, rgba(13,58,84,.96) 100%) !important; }
         html.xmas-on #navbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
-            background: linear-gradient(90deg, #b91c1c, #d4af37, #166534, #2E7DE9, #b91c1c); }
-        html.xmas-on #navbar a.lang-text { color: #111827; text-shadow: 0 1px 6px rgba(255,255,255,.65); }
-        html.xmas-on #navbar a.lang-text:hover { color: #166534; }
+            background: linear-gradient(90deg, #b91c1c, #d4af37, #22c55e, #2E7DE9, #b91c1c); }
+        html.xmas-on .xmas-logo-main { color: #ffffff !important; position: relative; display: inline-block;
+            text-shadow: 0 2px 12px rgba(0,0,0,.45); }
+        html.xmas-on .xmas-logo-sub { color: #fcd34d !important; text-shadow: 0 2px 10px rgba(0,0,0,.4); }
+        /* Mũ Giáng Sinh đội lệch trên chữ OTIZ */
+        #xmas-santa-hat { position: absolute; z-index: 2; width: 1.28em; height: auto;
+            left: .52em; top: -.52em; transform: rotate(-14deg); pointer-events: none;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+        html.xmas-on #navbar a.lang-text { color: #ffffff !important; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+        html.xmas-on #navbar a.lang-text:hover { color: #fde68a !important; }
+        html.xmas-on #navbar .glass-input { background: rgba(255,255,255,.14) !important;
+            border-color: rgba(255,255,255,.38) !important; }
+        html.xmas-on #navbar #btn-lang-vi, html.xmas-on #navbar #btn-lang-en,
+        html.xmas-on #navbar #btn-lang-vi-mb, html.xmas-on #navbar #btn-lang-en-mb { color: #e0f2fe !important; }
+        html.xmas-on #navbar #btn-lang-vi.bg-white\/80, html.xmas-on #navbar #btn-lang-en.bg-white\/80,
+        html.xmas-on #navbar #btn-lang-vi-mb.bg-white\/80, html.xmas-on #navbar #btn-lang-en-mb.bg-white\/80 {
+            background: linear-gradient(135deg, #ffffff, #fef3c7) !important; color: #14532d !important;
+            border-color: rgba(212,175,55,.8) !important; }
+        html.xmas-on #navbar a[href^="tel:"] {
+            background: linear-gradient(135deg, #b91c1c, #dc2626 55%, #d97706) !important;
+            color: #ffffff !important; border: 1px solid rgba(252,211,77,.85) !important;
+            box-shadow: 0 8px 22px rgba(185,28,28,.45); text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+        html.xmas-on #navbar a[href^="tel:"]:hover { filter: brightness(1.1); }
+        html.xmas-on #mobile-menu-btn { color: #fcd34d !important; }
+        html.xmas-on #mobile-menu { border-top-color: rgba(212,175,55,.4) !important; }
         html.xmas-on section h2 .text-cyan-600 { color: #166534; }
         html.xmas-on #home a[onclick*="'demo'"] {
             background: linear-gradient(135deg, rgba(20,83,45,.92), rgba(22,101,52,.88) 48%, rgba(46,125,233,.9)) !important;
@@ -401,9 +473,10 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .xmas-bulb, html.xmas-on section h2::before, html.xmas-on section h2::after,
+            .xmas-bulb, .xmas-bulb .xmas-glass, .xmas-side-decor,
+            html.xmas-on section h2::before, html.xmas-on section h2::after,
             html.xmas-on #sig-type::before,
-            #xmas-sleigh .xmas-bell { animation: none; }
+            #xmas-sleigh .xmas-bell, #xmas-music-toggle.playing i { animation: none; }
             #xmas-sleigh { display: none !important; }
         }
     </style>
@@ -412,9 +485,15 @@
 <body class="bg-[#F3F6F9] text-gray-700 font-sans antialiased overflow-x-hidden relative">
     <!-- XMAS 2026: tuyết rơi (không chặn click) + nút bật/tắt góc dưới trái, không che Zalo/gọi góc phải -->
     <canvas id="xmas-snow" class="xmas-only" aria-hidden="true"></canvas>
-    <button type="button" id="xmas-snow-toggle" class="xmas-only xmas-only-flex" aria-pressed="true">
-        <i class="fa-solid fa-snowflake"></i><span class="lang-text" data-vi="Tuyết rơi" data-en="Snowfall">Tuyết rơi</span>
-    </button>
+    <div id="xmas-controls" class="xmas-only xmas-only-flex">
+        <button type="button" id="xmas-snow-toggle" class="xmas-only-flex" aria-pressed="true">
+            <i class="fa-solid fa-snowflake"></i><span class="lang-text" data-vi="Tuyết rơi" data-en="Snowfall">Tuyết rơi</span>
+        </button>
+        <button type="button" id="xmas-music-toggle" class="xmas-only-flex" aria-pressed="true"
+            aria-label="Bật/tắt nhạc Giáng Sinh" title="Nhạc Giáng Sinh">
+            <i class="fa-solid fa-music"></i><span class="lang-text" data-vi="Nhạc Noel" data-en="Music">Nhạc Noel</span>
+        </button>
+    </div>
     <!-- /XMAS 2026 body top -->
 
     <!-- Ánh sáng nền (Glowing Blobs) tạo độ khúc xạ cho hiệu ứng Liquid Glass -->
@@ -438,8 +517,26 @@
     <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 glass-panel border-x-0 border-t-0 rounded-none">
         <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
             <a href="javascript:void(0)" onclick="showLandingPage()" class="flex items-baseline gap-0.5 group cursor-pointer">
-                <span class="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-wide drop-shadow-sm">OTIZ</span>
-                <span class="text-sm md:text-base font-bold text-cyan-600 tracking-widest">SMARTHOME</span>
+                <span class="xmas-logo-main text-3xl md:text-4xl font-extrabold text-gray-900 tracking-wide drop-shadow-sm"><svg id="xmas-santa-hat" class="xmas-only" viewBox="0 0 72 52" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="xmas-hat-red" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#ef4444"/><stop offset=".55" stop-color="#dc2626"/><stop offset="1" stop-color="#991b1b"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M10 40 C14 20 28 8 44 8 C56 8 64 14 66 22 C58 18 52 20 50 27 C47 36 40 42 30 43 C20 44 12 44 10 40Z" fill="url(#xmas-hat-red)"/>
+                        <path d="M16 36 C22 22 34 14 46 14" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="4" stroke-linecap="round"/>
+                        <g fill="#ffffff">
+                            <circle cx="65" cy="25" r="7"/><circle cx="60" cy="20" r="4.5"/><circle cx="69" cy="20" r="4"/><circle cx="63" cy="30" r="4.5"/>
+                        </g>
+                        <rect x="5" y="38" width="46" height="11" rx="5.5" fill="#ffffff" transform="rotate(-4 28 43)"/>
+                        <g fill="#f1f5f9"><circle cx="13" cy="42" r="3.4"/><circle cx="24" cy="40.5" r="3.6"/><circle cx="35" cy="40" r="3.4"/><circle cx="45" cy="40.5" r="3.2"/></g>
+                        <g transform="translate(45 33)">
+                            <path d="M0 0 Q7 -6 12 -3 Q7 3 0 0Z" fill="#166534"/>
+                            <path d="M1 1 Q6 7 11 6 Q6 11 1 1Z" fill="#15803d"/>
+                            <circle cx="1" cy="1" r="2.6" fill="#dc2626"/><circle cx="5" cy="4" r="2.2" fill="#ef4444"/>
+                        </g>
+                    </svg>OTIZ</span>
+                <span class="xmas-logo-sub text-sm md:text-base font-bold text-cyan-600 tracking-widest">SMARTHOME</span>
             </a>
 
             <div class="hidden md:flex space-x-8 items-center">
@@ -488,15 +585,102 @@
                 <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-gray-900">
             <!-- XMAS 2026: dây đèn + vòng nguyệt quế (CSS/SVG, không ảnh ngoài, không emoji) -->
             <div id="xmas-garland" aria-hidden="true"></div>
-            <svg id="xmas-wreath" class="xmas-only" viewBox="0 0 120 120" aria-hidden="true">
-                <circle cx="60" cy="58" r="42" fill="none" stroke="#14532d" stroke-width="15"/>
-                <circle cx="60" cy="58" r="42" fill="none" stroke="#166534" stroke-width="15" stroke-dasharray="7 9"/>
-                <circle cx="60" cy="58" r="49" fill="none" stroke="#22c55e" stroke-width="3" stroke-dasharray="3 7" opacity=".65"/>
-                <g fill="#dc2626"><circle cx="60" cy="16" r="5"/><circle cx="96" cy="42" r="5"/><circle cx="84" cy="92" r="5"/><circle cx="36" cy="92" r="5"/><circle cx="24" cy="42" r="5"/></g>
-                <g fill="#f59e0b"><circle cx="82" cy="24" r="4"/><circle cx="100" cy="70" r="4"/><circle cx="60" cy="100" r="4"/><circle cx="20" cy="70" r="4"/><circle cx="38" cy="24" r="4"/></g>
-                <g fill="#ffffff"><circle cx="60" cy="58" r="3" opacity=".9"/></g>
-                <path d="M60 104 L44 92 Q40 108 54 112 Z M60 104 L76 92 Q80 108 66 112 Z" fill="#b91c1c"/>
-                <circle cx="60" cy="104" r="5" fill="#dc2626" stroke="#d4af37" stroke-width="1.5"/>
+            <svg id="xmas-wreath" class="xmas-only" viewBox="-20 -20 200 200" aria-hidden="true">
+                <defs>
+                    <radialGradient id="xmas-orn-red" cx=".35" cy=".3" r=".85">
+                        <stop offset="0" stop-color="#fecaca"/><stop offset=".35" stop-color="#ef4444"/><stop offset="1" stop-color="#7f1d1d"/>
+                    </radialGradient>
+                    <radialGradient id="xmas-orn-gold" cx=".35" cy=".3" r=".85">
+                        <stop offset="0" stop-color="#fef9c3"/><stop offset=".4" stop-color="#f59e0b"/><stop offset="1" stop-color="#92400e"/>
+                    </radialGradient>
+                    <radialGradient id="xmas-orn-blue" cx=".35" cy=".3" r=".85">
+                        <stop offset="0" stop-color="#dbeafe"/><stop offset=".4" stop-color="#2E7DE9"/><stop offset="1" stop-color="#1e3a8a"/>
+                    </radialGradient>
+                    <linearGradient id="xmas-bow-red" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#991b1b"/>
+                    </linearGradient>
+                    <g id="xmas-sprig-0"><path d="M0 4 C2 -10 2 -24 0 -38" stroke="#14532d" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M0 0 Q10 -4 14 -8" stroke="#22c55e" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 0 Q-10 -4 -14 -8" stroke="#14532d" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -7 Q12 -12 16 -16" stroke="#22c55e" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -7 Q-12 -12 -16 -16" stroke="#14532d" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -14 Q11 -19 15 -24" stroke="#22c55e" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -14 Q-11 -19 -15 -24" stroke="#14532d" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -21 Q9 -26 13 -31" stroke="#22c55e" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -21 Q-9 -26 -13 -31" stroke="#14532d" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -28 Q7 -33 11 -37" stroke="#22c55e" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -28 Q-7 -33 -11 -37" stroke="#14532d" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>
+                    <g id="xmas-sprig-1"><path d="M0 4 C2 -10 2 -24 0 -38" stroke="#052e16" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M0 0 Q10 -4 14 -8" stroke="#16a34a" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 0 Q-10 -4 -14 -8" stroke="#052e16" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -7 Q12 -12 16 -16" stroke="#16a34a" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -7 Q-12 -12 -16 -16" stroke="#052e16" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -14 Q11 -19 15 -24" stroke="#16a34a" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -14 Q-11 -19 -15 -24" stroke="#052e16" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -21 Q9 -26 13 -31" stroke="#16a34a" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -21 Q-9 -26 -13 -31" stroke="#052e16" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -28 Q7 -33 11 -37" stroke="#16a34a" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -28 Q-7 -33 -11 -37" stroke="#052e16" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>
+                    <g id="xmas-sprig-2"><path d="M0 4 C2 -10 2 -24 0 -38" stroke="#166534" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M0 0 Q10 -4 14 -8" stroke="#4ade80" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 0 Q-10 -4 -14 -8" stroke="#166534" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -7 Q12 -12 16 -16" stroke="#4ade80" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -7 Q-12 -12 -16 -16" stroke="#166534" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -14 Q11 -19 15 -24" stroke="#4ade80" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -14 Q-11 -19 -15 -24" stroke="#166534" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -21 Q9 -26 13 -31" stroke="#4ade80" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -21 Q-9 -26 -13 -31" stroke="#166534" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -28 Q7 -33 11 -37" stroke="#4ade80" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 -28 Q-7 -33 -11 -37" stroke="#166534" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>
+                </defs>
+                <circle cx="80" cy="80" r="50" fill="none" stroke="#052e16" stroke-width="17" opacity=".9"/>
+                <use href="#xmas-sprig-0" transform="translate(80 80) rotate(0.0) translate(0 -50) scale(0.92)"/><use href="#xmas-sprig-1" transform="translate(80 80) rotate(12.9) translate(0 -50) scale(0.99)"/><use href="#xmas-sprig-2" transform="translate(80 80) rotate(25.7) translate(0 -50) scale(1.06)"/><use href="#xmas-sprig-0" transform="translate(80 80) rotate(38.6) translate(0 -50) scale(1.13)"/><use href="#xmas-sprig-1" transform="translate(80 80) rotate(51.4) translate(0 -50) scale(0.92)"/><use href="#xmas-sprig-2" transform="translate(80 80) rotate(64.3) translate(0 -50) scale(0.99)"/><use href="#xmas-sprig-0" transform="translate(80 80) rotate(77.1) translate(0 -50) scale(1.06)"/><use href="#xmas-sprig-1" transform="translate(80 80) rotate(90.0) translate(0 -50) scale(1.13)"/><use href="#xmas-sprig-2" transform="translate(80 80) rotate(102.9) translate(0 -50) scale(0.92)"/><use href="#xmas-sprig-0" transform="translate(80 80) rotate(115.7) translate(0 -50) scale(0.99)"/><use href="#xmas-sprig-1" transform="translate(80 80) rotate(128.6) translate(0 -50) scale(1.06)"/><use href="#xmas-sprig-2" transform="translate(80 80) rotate(141.4) translate(0 -50) scale(1.13)"/><use href="#xmas-sprig-0" transform="translate(80 80) rotate(154.3) translate(0 -50) scale(0.92)"/><use href="#xmas-sprig-1" transform="translate(80 80) rotate(167.1) translate(0 -50) scale(0.99)"/><use href="#xmas-sprig-2" transform="translate(80 80) rotate(180.0) translate(0 -50) scale(1.06)"/><use href="#xmas-sprig-0" transform="translate(80 80) rotate(192.9) translate(0 -50) scale(1.13)"/><use href="#xmas-sprig-1" transform="translate(80 80) rotate(205.7) translate(0 -50) scale(0.92)"/><use href="#xmas-sprig-2" transform="translate(80 80) rotate(218.6) translate(0 -50) scale(0.99)"/><use href="#xmas-sprig-0" transform="translate(80 80) rotate(231.4) translate(0 -50) scale(1.06)"/><use href="#xmas-sprig-1" transform="translate(80 80) rotate(244.3) translate(0 -50) scale(1.13)"/><use href="#xmas-sprig-2" transform="translate(80 80) rotate(257.1) translate(0 -50) scale(0.92)"/><use href="#xmas-sprig-0" transform="translate(80 80) rotate(270.0) translate(0 -50) scale(0.99)"/><use href="#xmas-sprig-1" transform="translate(80 80) rotate(282.9) translate(0 -50) scale(1.06)"/><use href="#xmas-sprig-2" transform="translate(80 80) rotate(295.7) translate(0 -50) scale(1.13)"/><use href="#xmas-sprig-0" transform="translate(80 80) rotate(308.6) translate(0 -50) scale(0.92)"/><use href="#xmas-sprig-1" transform="translate(80 80) rotate(321.4) translate(0 -50) scale(0.99)"/><use href="#xmas-sprig-2" transform="translate(80 80) rotate(334.3) translate(0 -50) scale(1.06)"/><use href="#xmas-sprig-0" transform="translate(80 80) rotate(347.1) translate(0 -50) scale(1.13)"/>
+                <path d="M38 48 A50 50 0 0 1 104 34" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+                <path d="M52 36 A50 50 0 0 1 92 31" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+                <circle cx="86.0" cy="37.4" r="2.7" fill="#dc2626"/><circle cx="90.5" cy="40.4" r="2.3" fill="#ef4444"/><circle cx="82.0" cy="40.8" r="2.1" fill="#b91c1c"/><circle cx="106.5" cy="46.1" r="2.7" fill="#dc2626"/><circle cx="111.0" cy="49.1" r="2.3" fill="#ef4444"/><circle cx="102.5" cy="49.5" r="2.1" fill="#b91c1c"/><circle cx="119.9" cy="63.9" r="2.7" fill="#dc2626"/><circle cx="124.4" cy="66.9" r="2.3" fill="#ef4444"/><circle cx="115.9" cy="67.3" r="2.1" fill="#b91c1c"/><circle cx="122.6" cy="86.0" r="2.7" fill="#dc2626"/><circle cx="127.1" cy="89.0" r="2.3" fill="#ef4444"/><circle cx="118.6" cy="89.4" r="2.1" fill="#b91c1c"/><circle cx="113.9" cy="106.5" r="2.7" fill="#dc2626"/><circle cx="118.4" cy="109.5" r="2.3" fill="#ef4444"/><circle cx="109.9" cy="109.9" r="2.1" fill="#b91c1c"/><circle cx="96.1" cy="119.9" r="2.7" fill="#dc2626"/><circle cx="100.6" cy="122.9" r="2.3" fill="#ef4444"/><circle cx="92.1" cy="123.3" r="2.1" fill="#b91c1c"/><circle cx="74.0" cy="122.6" r="2.7" fill="#dc2626"/><circle cx="78.5" cy="125.6" r="2.3" fill="#ef4444"/><circle cx="70.0" cy="126.0" r="2.1" fill="#b91c1c"/><circle cx="53.5" cy="113.9" r="2.7" fill="#dc2626"/><circle cx="58.0" cy="116.9" r="2.3" fill="#ef4444"/><circle cx="49.5" cy="117.3" r="2.1" fill="#b91c1c"/><circle cx="40.1" cy="96.1" r="2.7" fill="#dc2626"/><circle cx="44.6" cy="99.1" r="2.3" fill="#ef4444"/><circle cx="36.1" cy="99.5" r="2.1" fill="#b91c1c"/><circle cx="37.4" cy="74.0" r="2.7" fill="#dc2626"/><circle cx="41.9" cy="77.0" r="2.3" fill="#ef4444"/><circle cx="33.4" cy="77.4" r="2.1" fill="#b91c1c"/><circle cx="46.1" cy="53.5" r="2.7" fill="#dc2626"/><circle cx="50.6" cy="56.5" r="2.3" fill="#ef4444"/><circle cx="42.1" cy="56.9" r="2.1" fill="#b91c1c"/><circle cx="63.9" cy="40.1" r="2.7" fill="#dc2626"/><circle cx="68.4" cy="43.1" r="2.3" fill="#ef4444"/><circle cx="59.9" cy="43.5" r="2.1" fill="#b91c1c"/>
+                <circle cx="93.5" cy="29.8" r="6.2" fill="url(#xmas-orn-red)" stroke="rgba(255,255,255,.75)" stroke-width="1"/><ellipse cx="91.5" cy="27.4" rx="2" ry="1.4" fill="rgba(255,255,255,.9)" transform="rotate(-25 91.5 27.4)"/><circle cx="125.0" cy="54.0" r="6.2" fill="url(#xmas-orn-gold)" stroke="rgba(255,255,255,.75)" stroke-width="1"/><ellipse cx="123.0" cy="51.6" rx="2" ry="1.4" fill="rgba(255,255,255,.9)" transform="rotate(-25 123.0 51.6)"/><circle cx="130.2" cy="93.5" r="6.2" fill="url(#xmas-orn-blue)" stroke="rgba(255,255,255,.75)" stroke-width="1"/><ellipse cx="128.2" cy="91.1" rx="2" ry="1.4" fill="rgba(255,255,255,.9)" transform="rotate(-25 128.2 91.1)"/><circle cx="106.0" cy="125.0" r="6.2" fill="url(#xmas-orn-red)" stroke="rgba(255,255,255,.75)" stroke-width="1"/><ellipse cx="104.0" cy="122.6" rx="2" ry="1.4" fill="rgba(255,255,255,.9)" transform="rotate(-25 104.0 122.6)"/><circle cx="66.5" cy="130.2" r="6.2" fill="url(#xmas-orn-gold)" stroke="rgba(255,255,255,.75)" stroke-width="1"/><ellipse cx="64.5" cy="127.8" rx="2" ry="1.4" fill="rgba(255,255,255,.9)" transform="rotate(-25 64.5 127.8)"/><circle cx="35.0" cy="106.0" r="6.2" fill="url(#xmas-orn-blue)" stroke="rgba(255,255,255,.75)" stroke-width="1"/><ellipse cx="33.0" cy="103.6" rx="2" ry="1.4" fill="rgba(255,255,255,.9)" transform="rotate(-25 33.0 103.6)"/><circle cx="29.8" cy="66.5" r="6.2" fill="url(#xmas-orn-red)" stroke="rgba(255,255,255,.75)" stroke-width="1"/><ellipse cx="27.8" cy="64.1" rx="2" ry="1.4" fill="rgba(255,255,255,.9)" transform="rotate(-25 27.8 64.1)"/><circle cx="54.0" cy="35.0" r="6.2" fill="url(#xmas-orn-gold)" stroke="rgba(255,255,255,.75)" stroke-width="1"/><ellipse cx="52.0" cy="32.6" rx="2" ry="1.4" fill="rgba(255,255,255,.9)" transform="rotate(-25 52.0 32.6)"/>
+                <g>
+                    <path d="M80 128 C62 112 44 112 42 124 C40 137 60 140 80 132Z" fill="url(#xmas-bow-red)" stroke="#7f1d1d" stroke-width="1.4"/>
+                    <path d="M80 128 C98 112 116 112 118 124 C120 137 100 140 80 132Z" fill="url(#xmas-bow-red)" stroke="#7f1d1d" stroke-width="1.4"/>
+                    <path d="M52 121 Q66 124 76 129 M108 121 Q94 124 84 129" stroke="rgba(255,255,255,.5)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                    <path d="M74 133 L64 154 L76 149 L82 137Z" fill="#b91c1c" stroke="#7f1d1c" stroke-width="1.2"/>
+                    <path d="M86 133 L96 154 L84 149 L78 137Z" fill="#991b1b" stroke="#7f1d1d" stroke-width="1.2"/>
+                    <rect x="72" y="122" width="16" height="14" rx="5" fill="#dc2626" stroke="#d4af37" stroke-width="1.6"/>
+                    <ellipse cx="77" cy="126" rx="3" ry="1.8" fill="rgba(255,255,255,.65)"/>
+                </g>
+            </svg>
+            <svg id="xmas-decor-left" class="xmas-only xmas-side-decor" viewBox="0 0 140 140" aria-hidden="true">
+                <defs><linearGradient id="xmas-gift-shade" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="rgba(255,255,255,.28)"/><stop offset=".5" stop-color="rgba(255,255,255,0)"/><stop offset="1" stop-color="rgba(0,0,0,.2)"/>
+                </linearGradient></defs>
+                <g transform="translate(34 58) scale(1.02 1.02)">
+                    <path d="M0 46 L0 -18 C0 -38 30 -40 31 -22 C32 -9 20 -5 14 -11" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="15" stroke-linecap="round" transform="translate(2 3)"/>
+                    <path d="M0 46 L0 -18 C0 -38 30 -40 31 -22 C32 -9 20 -5 14 -11" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round"/>
+                    <path d="M0 46 L0 -18 C0 -38 30 -40 31 -22 C32 -9 20 -5 14 -11" fill="none" stroke="#dc2626" stroke-width="13" stroke-linecap="round" stroke-dasharray="9 13"/>
+                    <path d="M-3 42 L-3 -16 C-3 -32 22 -35 26 -24" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-linecap="round"/>
+                </g>
+                <g transform="translate(116 64) scale(0.7)">
+                    <path d="M0 -30 C4 -22 3 -16 0 -12 C-3 -16 -4 -22 0 -30Z" fill="#365314"/>
+                    <path d="M-9 -14 Q0 -4 9 -14 Q0 -22 -9 -14Z" fill="#92400e" stroke="#451a03" stroke-width="1.1"/><path d="M-12 -3 Q0 7 12 -3 Q0 -11 -12 -3Z" fill="#b45309" stroke="#451a03" stroke-width="1.1"/><path d="M-15 8 Q0 18 15 8 Q0 0 -15 8Z" fill="#78350f" stroke="#451a03" stroke-width="1.1"/><path d="M-18 19 Q0 29 18 19 Q0 11 -18 19Z" fill="#a16207" stroke="#451a03" stroke-width="1.1"/><path d="M-15 30 Q0 40 15 30 Q0 22 -15 30Z" fill="#92400e" stroke="#451a03" stroke-width="1.1"/><path d="M-12 41 Q0 51 12 41 Q0 33 -12 41Z" fill="#b45309" stroke="#451a03" stroke-width="1.1"/>
+                    <ellipse cx="-7" cy="4" rx="5" ry="20" fill="rgba(255,255,255,.16)"/>
+                </g>
+                <g transform="translate(72 92) scale(1.08)">
+                    <rect x="-26" y="-8" width="52" height="42" rx="5" fill="#b91c1c"/>
+                    <rect x="-26" y="-8" width="52" height="42" rx="5" fill="url(#xmas-gift-shade)"/>
+                    <rect x="-30" y="-20" width="60" height="14" rx="5" fill="#b91c1c" stroke="rgba(255,255,255,.55)" stroke-width="1.4"/>
+                    <rect x="-4.5" y="-20" width="9" height="54" fill="#f59e0b"/>
+                    <path d="M0 -20 C-16 -34 -28 -24 -20 -15 C-13 -8 -3 -13 0 -20 C3 -13 13 -8 20 -15 C28 -24 16 -34 0 -20Z" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+                    <ellipse cx="-15" cy="2" rx="8" ry="16" fill="rgba(255,255,255,.2)"/>
+                </g>
+                <g transform="translate(112 34)">
+                    <path d="M0 0 Q14 -12 24 -6 Q14 6 0 0Z" fill="#166534"/><path d="M1 2 Q12 12 22 10 Q12 18 1 2Z" fill="#15803d"/>
+                    <circle cx="1" cy="2" r="4" fill="#dc2626"/><circle cx="8" cy="7" r="3.4" fill="#ef4444"/><circle cx="-4" cy="8" r="3" fill="#b91c1c"/>
+                </g>
+                <path d="M24 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fbbf24"/>
+            </svg>
+            <svg id="xmas-decor-right" class="xmas-only xmas-side-decor" viewBox="0 0 140 140" aria-hidden="true">
+                <g transform="translate(112 54) scale(-0.9 0.9)">
+                    <path d="M0 46 L0 -18 C0 -38 30 -40 31 -22 C32 -9 20 -5 14 -11" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="15" stroke-linecap="round" transform="translate(2 3)"/>
+                    <path d="M0 46 L0 -18 C0 -38 30 -40 31 -22 C32 -9 20 -5 14 -11" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round"/>
+                    <path d="M0 46 L0 -18 C0 -38 30 -40 31 -22 C32 -9 20 -5 14 -11" fill="none" stroke="#dc2626" stroke-width="13" stroke-linecap="round" stroke-dasharray="9 13"/>
+                    <path d="M-3 42 L-3 -16 C-3 -32 22 -35 26 -24" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-linecap="round"/>
+                </g>
+                <g transform="translate(28 96) scale(0.74)">
+                    <path d="M0 -30 C4 -22 3 -16 0 -12 C-3 -16 -4 -22 0 -30Z" fill="#365314"/>
+                    <path d="M-9 -14 Q0 -4 9 -14 Q0 -22 -9 -14Z" fill="#92400e" stroke="#451a03" stroke-width="1.1"/><path d="M-12 -3 Q0 7 12 -3 Q0 -11 -12 -3Z" fill="#b45309" stroke="#451a03" stroke-width="1.1"/><path d="M-15 8 Q0 18 15 8 Q0 0 -15 8Z" fill="#78350f" stroke="#451a03" stroke-width="1.1"/><path d="M-18 19 Q0 29 18 19 Q0 11 -18 19Z" fill="#a16207" stroke="#451a03" stroke-width="1.1"/><path d="M-15 30 Q0 40 15 30 Q0 22 -15 30Z" fill="#92400e" stroke="#451a03" stroke-width="1.1"/><path d="M-12 41 Q0 51 12 41 Q0 33 -12 41Z" fill="#b45309" stroke="#451a03" stroke-width="1.1"/>
+                    <ellipse cx="-7" cy="4" rx="5" ry="20" fill="rgba(255,255,255,.16)"/>
+                </g>
+                <g transform="translate(66 66)">
+                    <path d="M-13 -18 C-34 -30 -46 -12 -34 0 L-16 8 L-20 42 C-21 52 -8 54 -4 45 L0 24 L5 45 C9 54 22 52 21 42 L16 8 L34 0 C46 -12 34 -30 13 -18Z" fill="#b45309" stroke="#78350f" stroke-width="2.4" stroke-linejoin="round"/>
+                    <circle cx="0" cy="-34" r="21" fill="#c2691d" stroke="#78350f" stroke-width="2.4"/>
+                    <path d="M-18 -42 Q0 -52 18 -42" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 7"/>
+                    <circle cx="-7" cy="-36" r="2.6" fill="#ffffff"/><circle cx="7" cy="-36" r="2.6" fill="#ffffff"/>
+                    <circle cx="-12" cy="-28" r="3.4" fill="#fda4af" opacity=".85"/><circle cx="12" cy="-28" r="3.4" fill="#fda4af" opacity=".85"/>
+                    <path d="M-7 -27 Q0 -21 7 -27" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M0 -14 L-11 -20 L-11 -7Z M0 -14 L11 -20 L11 -7Z" fill="#dc2626"/>
+                    <circle cx="0" cy="-13.5" r="3.4" fill="#991b1b"/>
+                    <circle cx="0" cy="2" r="3.6" fill="#ffffff"/><circle cx="0" cy="15" r="3.6" fill="#22c55e"/><circle cx="0" cy="28" r="3.6" fill="#ffffff"/>
+                    <path d="M-31 -8 Q-24 -4 -18 1 M31 -8 Q24 -4 18 1 M-18 38 Q-12 42 -6 40 M18 38 Q12 42 6 40" stroke="#ffffff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-dasharray="1 6"/>
+                </g>
+                <g transform="translate(104 104) scale(0.72)">
+                    <rect x="-26" y="-8" width="52" height="42" rx="5" fill="#166534"/>
+                    <rect x="-26" y="-8" width="52" height="42" rx="5" fill="url(#xmas-gift-shade)"/>
+                    <rect x="-30" y="-20" width="60" height="14" rx="5" fill="#166534" stroke="rgba(255,255,255,.55)" stroke-width="1.4"/>
+                    <rect x="-4.5" y="-20" width="9" height="54" fill="#fbbf24"/>
+                    <path d="M0 -20 C-16 -34 -28 -24 -20 -15 C-13 -8 -3 -13 0 -20 C3 -13 13 -8 20 -15 C28 -24 16 -34 0 -20Z" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+                    <ellipse cx="-15" cy="2" rx="8" ry="16" fill="rgba(255,255,255,.2)"/>
+                </g>
+                <path d="M20 24l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fbbf24"/>
             </svg>
             <!-- XMAS 2026: tuần lộc chở ông già Noel, lâu lâu chạy qua hero (SVG inline) -->
             <div id="xmas-sleigh" class="xmas-only" aria-hidden="true">
@@ -890,7 +1074,7 @@
                             <p class="lang-text text-gray-700 font-medium text-lg leading-relaxed" data-vi="Để lại thông tin, Otiz sẽ liên hệ tư vấn cấu hình phần cứng và thiết kế giải pháp chuyên sâu theo mặt bằng nhà anh chị." data-en="Leave your information, Otiz will contact you to advise on hardware configuration and in-depth solution design tailored to your floor plan.">Để lại thông tin, Otiz sẽ liên hệ tư vấn cấu hình phần cứng và thiết kế giải pháp chuyên sâu theo mặt bằng nhà anh chị.</p>
                             <div class="mt-8 space-y-3 text-gray-800 font-bold">
                                 <p class="lang-text" data-vi="Phản hồi trong 24h làm việc." data-en="We reply within 24 working hours.">Phản hồi trong 24h làm việc.</p>
-                                <p class="flex items-center gap-3"><i class="fa-solid fa-location-dot text-cyan-600 w-5"></i><span class="lang-text" data-vi="Showroom: Tòa nhà Daikin, Hồ Con Rùa, TP.HCM" data-en="Showroom: Daikin Building, Ho Con Rua, Ho Chi Minh City">Showroom: Tòa nhà Daikin, Hồ Con Rùa, TP.HCM</span></p>
+                                <p class="flex items-center gap-3"><i class="fa-solid fa-location-dot text-cyan-600 w-5"></i><span class="lang-text" data-vi="Showroom: Daikin Air Tower, Số 10 Công trường Quốc Tế, Xuân Hòa, Thành Phố Hồ Chí Minh" data-en="Showroom: Daikin Air Tower, No. 10 Cong truong Quoc Te, Xuan Hoa, Ho Chi Minh City">Showroom: Daikin Air Tower, Số 10 Công trường Quốc Tế, Xuân Hòa, Thành Phố Hồ Chí Minh</span></p>
                                 <p class="flex items-center gap-3"><i class="fa-solid fa-phone text-cyan-600 w-5"></i><span>Zalo / Gọi: <a href="tel:0363035960" class="text-cyan-700 hover:underline">0363035960</a></span></p>
                                 <p class="flex items-center gap-3"><i class="fa-solid fa-envelope text-cyan-600 w-5"></i><span>Email: <a href="mailto:truongdino4@gmail.com" class="text-cyan-700 hover:underline">truongdino4@gmail.com</a></span></p>
                             </div>
@@ -977,7 +1161,7 @@
                             <i class="fa-solid fa-envelope text-cyan-600 w-5"></i><a href="mailto:truongdino4@gmail.com" class="hover:text-cyan-600">truongdino4@gmail.com</a>
                         </div>
                         <div class="flex items-center justify-center md:justify-start gap-3">
-                            <i class="fa-solid fa-location-dot text-cyan-600 w-5"></i><span>Showroom: Tòa nhà Daikin, Hồ Con Rùa, TP.HCM</span>
+                            <i class="fa-solid fa-location-dot text-cyan-600 w-5"></i><span class="lang-text" data-vi="Showroom: Daikin Air Tower, Số 10 Công trường Quốc Tế, Xuân Hòa, Thành Phố Hồ Chí Minh" data-en="Showroom: Daikin Air Tower, No. 10 Cong truong Quoc Te, Xuan Hoa, Ho Chi Minh City">Showroom: Daikin Air Tower, Số 10 Công trường Quốc Tế, Xuân Hòa, Thành Phố Hồ Chí Minh</span>
                         </div>
                     </div>
 
@@ -3482,17 +3666,195 @@
     <script>
         (function () {
             if (!window.__xmasSeason) return;
-            // Dây đèn hero: số bóng theo bề ngang, nhấp nháy dịu lệch pha nhau.
+            // Dây đèn Noel đợt 2: dây điện võng cong từng nhịp (SVG), bóng treo dưới dây
+            // ở độ cao/kích thước hơi khác nhau cho tự nhiên, mỗi bóng đổi màu luân phiên
+            // lệch pha (CSS animation-delay/duration riêng từng bóng). Dựng lại khi đổi bề ngang.
             var garland = document.getElementById('xmas-garland');
-            if (garland) {
-                var bulbs = Math.max(14, Math.min(42, Math.floor(window.innerWidth / 44)));
-                for (var i = 0; i < bulbs; i++) {
-                    var b = document.createElement('span');
-                    b.className = 'xmas-bulb';
-                    b.style.animationDelay = (i % 8) * 0.32 + 's';
-                    garland.appendChild(b);
+            function buildGarland() {
+                if (!garland) return;
+                var W = garland.clientWidth || window.innerWidth;
+                var span = W < 640 ? 128 : 176;         // khoảng giữa hai điểm treo dây
+                var sag = W < 640 ? 15 : 19;            // độ võng của dây
+                var anchors = [];
+                for (var x = -10; x < W + span; x += span) anchors.push(x);
+                var d = 'M ' + anchors[0] + ' 2';
+                for (var a = 1; a < anchors.length; a++) {
+                    var x0 = anchors[a - 1], x1 = anchors[a];
+                    d += ' Q ' + ((x0 + x1) / 2) + ' ' + (2 + sag * 2) + ' ' + x1 + ' 2';
+                }
+                var html = '<svg viewBox="0 0 ' + W + ' 62" preserveAspectRatio="none" aria-hidden="true">'
+                    + '<path d="' + d + '" fill="none" stroke="rgba(5,46,22,.92)" stroke-width="2.4" stroke-linecap="round"/>'
+                    + '<path d="' + d + '" fill="none" stroke="rgba(74,222,128,.35)" stroke-width="1" transform="translate(0 1.6)"/></svg>';
+                garland.innerHTML = html;
+                var perSpan = W < 640 ? 3 : 4;
+                var idx = 0;
+                for (var sIdx = 1; sIdx < anchors.length; sIdx++) {
+                    for (var k = 0; k < perSpan; k++) {
+                        var t = (k + 0.5) / perSpan;
+                        var ax = anchors[sIdx - 1], bx = anchors[sIdx];
+                        var cx = (ax + bx) / 2, cy = 2 + sag * 2;
+                        var px = (1 - t) * (1 - t) * ax + 2 * (1 - t) * t * cx + t * t * bx;
+                        var py = (1 - t) * (1 - t) * 2 + 2 * (1 - t) * t * cy + t * t * 2;
+                        if (px < 8 || px > W - 8) continue;
+                        var b = document.createElement('span');
+                        b.className = 'xmas-bulb';
+                        b.style.left = px + 'px';
+                        b.style.top = (py - 2) + 'px';
+                        var sc = 0.88 + ((idx * 37) % 5) * 0.07;   // kích thước hơi khác nhau
+                        b.style.transform = 'scale(' + sc.toFixed(2) + ')';
+                        b.style.animationDelay = (-(idx % 7) * 0.53) + 's';
+                        b.innerHTML = '<span class="xmas-socket"></span><span class="xmas-glass"></span>';
+                        var glass = b.querySelector('.xmas-glass');
+                        glass.style.animationDelay = (-(idx % 12) * 0.6) + 's';
+                        glass.style.animationDuration = (6.6 + (idx % 4) * 0.45) + 's';
+                        garland.appendChild(b);
+                        idx++;
+                    }
                 }
             }
+            buildGarland();
+            var garlandTimer = null;
+            window.addEventListener('resize', function () {
+                clearTimeout(garlandTimer);
+                garlandTimer = setTimeout(buildGarland, 220);
+            });
+
+            // Nhạc Giáng Sinh WebAudio: giai điệu Jingle Bells (public domain) tổng hợp
+            // bằng chuông synth + bè trầm nhẹ, không file nhạc, không hotlink.
+            // Trình duyệt chặn tự phát có tiếng nên nhạc chỉ bắt đầu sau lần chạm/bấm
+            // đầu tiên của khách; nút Nhạc Noel kế nút Tuyết rơi để tắt/bật, nhớ trong phiên.
+            var musicBtn = document.getElementById('xmas-music-toggle');
+            var musicEnabled = true;
+            try { musicEnabled = sessionStorage.getItem('otiz-xmas-music') !== 'off'; } catch (e) {}
+            var actx = null, masterGain = null, musicTimer = null, musicPlaying = false;
+            var noteIdx = 0, nextNoteTime = 0, beatPos = 0;
+            var BEAT = 0.42;
+            var FREQ = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00 };
+            var MELODY = [
+                ['E4',1],['E4',1],['E4',2],['E4',1],['E4',1],['E4',2],
+                ['E4',1],['G4',1],['C4',1.5],['D4',.5],['E4',4],
+                ['F4',1],['F4',1],['F4',1.5],['F4',.5],['F4',1],['E4',1],['E4',2],
+                ['E4',1],['D4',1],['D4',1],['E4',1],['D4',2],['G4',2],
+                ['E4',1],['E4',1],['E4',2],['E4',1],['E4',1],['E4',2],
+                ['E4',1],['G4',1],['C4',1.5],['D4',.5],['E4',4],
+                ['F4',1],['F4',1],['F4',1.5],['F4',.5],['F4',1],['E4',1],['E4',2],
+                ['G4',1],['G4',1],['F4',1],['D4',1],['C4',4]
+            ];
+            var BASS = ['C3','C3','C3','C3','C3','C3','C3','C3','F3','F3','C3','C3','G2','G2','G2','G2',
+                        'C3','C3','C3','C3','C3','C3','C3','C3','F3','F3','C3','C3','G2','G2','C3','C3'];
+            var BASS_FREQ = { C3: 130.81, F3: 174.61, G2: 98.00 };
+            function bellTone(freq, time, dur, vol) {
+                var g = actx.createGain();
+                g.gain.setValueAtTime(0, time);
+                g.gain.linearRampToValueAtTime(vol, time + 0.012);
+                g.gain.exponentialRampToValueAtTime(0.0001, time + Math.max(dur, 0.9));
+                var filter = actx.createBiquadFilter();
+                filter.type = 'lowpass'; filter.frequency.value = 4200; filter.Q.value = 0.4;
+                var o1 = actx.createOscillator(); o1.type = 'sine'; o1.frequency.value = freq;
+                var o2 = actx.createOscillator(); o2.type = 'triangle'; o2.frequency.value = freq * 2;
+                var g2 = actx.createGain(); g2.gain.value = 0.32;
+                var o3 = actx.createOscillator(); o3.type = 'sine'; o3.frequency.value = freq * 2.76;
+                var g3 = actx.createGain(); g3.gain.value = 0.1;
+                o1.connect(g); o2.connect(g2); g2.connect(g); o3.connect(g3); g3.connect(g);
+                g.connect(filter); filter.connect(masterGain);
+                o1.start(time); o2.start(time); o3.start(time);
+                var stop = time + Math.max(dur, 0.9) + 0.1;
+                o1.stop(stop); o2.stop(stop); o3.stop(stop);
+            }
+            function bassTone(freq, time) {
+                var g = actx.createGain();
+                g.gain.setValueAtTime(0, time);
+                g.gain.linearRampToValueAtTime(0.11, time + 0.03);
+                g.gain.exponentialRampToValueAtTime(0.0001, time + BEAT * 2.1);
+                var o = actx.createOscillator(); o.type = 'triangle'; o.frequency.value = freq;
+                var o2 = actx.createOscillator(); o2.type = 'sine'; o2.frequency.value = freq * 1.5;
+                var g2 = actx.createGain(); g2.gain.value = 0.35;
+                o.connect(g); o2.connect(g2); g2.connect(g); g.connect(masterGain);
+                o.start(time); o2.start(time);
+                o.stop(time + BEAT * 2.2); o2.stop(time + BEAT * 2.2);
+            }
+            function scheduleMusic() {
+                if (!musicPlaying || !actx) return;
+                while (nextNoteTime < actx.currentTime + 0.35) {
+                    var note = MELODY[noteIdx];
+                    bellTone(FREQ[note[0]], nextNoteTime, note[1] * BEAT, 0.2);
+                    if (Math.abs(beatPos % 2) < 0.001) {
+                        var bass = BASS[Math.floor(beatPos / 2) % BASS.length];
+                        bassTone(BASS_FREQ[bass], nextNoteTime);
+                    }
+                    beatPos += note[1];
+                    nextNoteTime += note[1] * BEAT;
+                    noteIdx++;
+                    if (noteIdx >= MELODY.length) {
+                        noteIdx = 0; beatPos = 0;
+                        nextNoteTime += BEAT * 3;   // nghỉ ngắn giữa hai vòng lặp
+                    }
+                }
+            }
+            function updateMusicBtn() {
+                if (!musicBtn) return;
+                musicBtn.setAttribute('aria-pressed', musicEnabled ? 'true' : 'false');
+                musicBtn.classList.toggle('playing', musicPlaying);
+                var icon = musicBtn.querySelector('i');
+                if (icon) icon.className = 'fa-solid ' + (musicEnabled ? 'fa-music' : 'fa-volume-xmark');
+            }
+            function startMusic() {
+                if (!musicEnabled || musicPlaying) { updateMusicBtn(); return; }
+                var AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                if (!actx) {
+                    actx = new AC();
+                    var comp = actx.createDynamicsCompressor();
+                    comp.threshold.value = -24; comp.ratio.value = 6;
+                    masterGain = actx.createGain();
+                    masterGain.gain.value = 0;
+                    masterGain.connect(comp); comp.connect(actx.destination);
+                }
+                actx.resume();
+                masterGain.gain.cancelScheduledValues(actx.currentTime);
+                masterGain.gain.setValueAtTime(masterGain.gain.value, actx.currentTime);
+                masterGain.gain.linearRampToValueAtTime(0.42, actx.currentTime + 0.6);
+                musicPlaying = true;
+                noteIdx = 0; beatPos = 0;
+                nextNoteTime = actx.currentTime + 0.08;
+                scheduleMusic();
+                clearInterval(musicTimer);
+                musicTimer = setInterval(scheduleMusic, 110);
+                updateMusicBtn();
+            }
+            function stopMusic() {
+                musicPlaying = false;
+                clearInterval(musicTimer); musicTimer = null;
+                if (actx && masterGain) {
+                    masterGain.gain.cancelScheduledValues(actx.currentTime);
+                    masterGain.gain.setValueAtTime(masterGain.gain.value, actx.currentTime);
+                    masterGain.gain.linearRampToValueAtTime(0, actx.currentTime + 0.18);
+                    setTimeout(function () { if (!musicPlaying && actx) actx.suspend(); }, 260);
+                }
+                updateMusicBtn();
+            }
+            if (musicBtn) musicBtn.addEventListener('click', function () {
+                musicEnabled = !musicEnabled;
+                try { sessionStorage.setItem('otiz-xmas-music', musicEnabled ? 'on' : 'off'); } catch (e) {}
+                if (musicEnabled) startMusic(); else stopMusic();
+                updateMusicBtn();
+            });
+            // Lần tương tác đầu tiên của khách mới được phép phát nhạc (chính sách trình duyệt).
+            function firstGesture(ev) {
+                if (ev && ev.target && ev.target.closest && ev.target.closest('#xmas-music-toggle')) return;
+                document.removeEventListener('pointerdown', firstGesture, true);
+                document.removeEventListener('keydown', firstGesture, true);
+                if (musicEnabled) startMusic();
+            }
+            document.addEventListener('pointerdown', firstGesture, true);
+            document.addEventListener('keydown', firstGesture, true);
+            document.addEventListener('visibilitychange', function () {
+                if (!actx) return;
+                if (document.hidden && musicPlaying) actx.suspend();
+                else if (!document.hidden && musicPlaying) actx.resume();
+            });
+            updateMusicBtn();
+
             // Tuần lộc chở ông già Noel: chạy lần đầu sau 3,5 giây cho dễ thấy khi xem trước,
             // sau đó mỗi ~28 giây một lượt 9 giây, đổi chiều qua lại. Nút tắt tuyết tắt luôn tuần lộc.
             var sleigh = document.getElementById('xmas-sleigh');
