@@ -291,21 +291,18 @@
         #xmas-hero-wish { color: rgba(255,255,255,.94); font-weight: 600; text-shadow: 0 2px 10px rgba(0,0,0,.65); }
         #xmas-wreath { position: absolute; top: 98px; right: 30px; z-index: 15; width: 132px; height: 132px;
             pointer-events: none; filter: drop-shadow(0 14px 22px rgba(0,0,0,.42)); }
-        .xmas-side-decor { position: absolute; z-index: 15; width: 128px; pointer-events: none;
-            filter: drop-shadow(0 12px 18px rgba(0,0,0,.38));
-            animation: xmas-decor-sway 4.6s ease-in-out infinite alternate; }
-        #xmas-decor-left { top: 122px; left: 16px; }
-        #xmas-decor-right { top: 242px; right: 20px; width: 118px; animation-delay: 1.4s; }
-        @keyframes xmas-decor-sway { from { transform: translateY(0) rotate(-1.2deg); } to { transform: translateY(-5px) rotate(1.2deg); } }
-        @media (max-width: 1024px) {
-            .xmas-side-decor { width: 96px; opacity: .94; }
-            #xmas-decor-right { width: 90px; top: 226px; } }
-        @media (max-width: 768px) { #xmas-wreath { width: 78px; height: 78px; top: 92px; right: 10px; opacity: .95; }
+        /* Trang trí hai bên hero: icon 3D rải đều dọc hai mép, lệch pha đung đưa nhẹ */
+        .xmas-decor-item { position: absolute; z-index: 12; width: var(--w, 72px); height: auto;
+            pointer-events: none; filter: drop-shadow(0 14px 16px rgba(0,0,0,.42));
+            animation: xmas-decor-sway 5.2s ease-in-out infinite alternate; }
+        @keyframes xmas-decor-sway { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-7px) rotate(2deg); } }
+        @media (max-width: 1024px) { .xmas-decor-item { width: calc(var(--w, 72px) * .78); opacity: .95; } }
+        @media (max-width: 768px) {
+            #xmas-wreath { width: 78px; height: 78px; top: 92px; right: 10px; opacity: .95; }
             #xmas-garland { top: 66px; }
-            .xmas-side-decor { width: 72px; opacity: .92; }
-            #xmas-decor-left { top: 112px; left: 6px; }
-            #xmas-decor-right { width: 64px; top: 198px; right: 6px; } }
-
+            .xmas-decor-item { width: calc(var(--w, 72px) * .56); opacity: .92; }
+            html.xmas-on .xmas-decor-extra { display: none !important; }
+            .xmas-decor-l { left: 6px !important; } .xmas-decor-r { right: 6px !important; } }
         /* Header mùa Noel đợt 2: nền xanh thông đậm chuyển xanh đêm, viền vàng kim,
            chữ trắng nổi rõ trên hero tối (hết mờ nhạt trên nền xám). Ngoài mùa giữ nguyên. */
         html.xmas-on #navbar {
@@ -313,7 +310,7 @@
             backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
             border-bottom: 1px solid rgba(212,175,55,.55) !important;
             box-shadow: 0 14px 36px rgba(3,32,22,.45), inset 0 1px 0 rgba(255,255,255,.16) !important;
-            padding-top: 1.15rem; overflow: visible; }
+            padding-top: 1.7rem; overflow: visible; }
         html.xmas-on #navbar:hover {
             background: linear-gradient(92deg, rgba(6,46,31,.97) 0%, rgba(10,74,45,.95) 42%, rgba(13,58,84,.96) 100%) !important; }
         html.xmas-on #navbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
@@ -321,9 +318,9 @@
         html.xmas-on .xmas-logo-main { color: #ffffff !important; position: relative; display: inline-block;
             text-shadow: 0 2px 12px rgba(0,0,0,.45); }
         html.xmas-on .xmas-logo-sub { color: #fcd34d !important; text-shadow: 0 2px 10px rgba(0,0,0,.4); }
-        /* Mũ Giáng Sinh đội lệch trên chữ OTIZ */
-        #xmas-santa-hat { position: absolute; z-index: 2; width: 1.28em; height: auto;
-            left: .52em; top: -.52em; transform: rotate(-14deg); pointer-events: none;
+        /* Mũ Giáng Sinh đội lệch trên chữ O của OTIZ, chóp mũ quay sang trái */
+        #xmas-santa-hat { position: absolute; z-index: 2; width: 1.22em; height: auto;
+            left: -.13em; top: -.6em; transform: rotate(13deg) scaleX(-1); pointer-events: none;
             filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
         html.xmas-on #navbar a.lang-text { color: #ffffff !important; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
         html.xmas-on #navbar a.lang-text:hover { color: #fde68a !important; }
@@ -473,7 +470,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .xmas-bulb, .xmas-bulb .xmas-glass, .xmas-side-decor,
+            .xmas-bulb, .xmas-bulb .xmas-glass, .xmas-decor-item,
             html.xmas-on section h2::before, html.xmas-on section h2::after,
             html.xmas-on #sig-type::before,
             #xmas-sleigh .xmas-bell, #xmas-music-toggle.playing i { animation: none; }
@@ -619,69 +616,151 @@
                     <ellipse cx="77" cy="126" rx="3" ry="1.8" fill="rgba(255,255,255,.65)"/>
                 </g>
             </svg>
-            <svg id="xmas-decor-left" class="xmas-only xmas-side-decor" viewBox="0 0 140 140" aria-hidden="true">
-                <defs><linearGradient id="xmas-gift-shade" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="rgba(255,255,255,.28)"/><stop offset=".5" stop-color="rgba(255,255,255,0)"/><stop offset="1" stop-color="rgba(0,0,0,.2)"/>
-                </linearGradient></defs>
-                <g transform="translate(34 58) scale(1.02 1.02)">
-                    <path d="M0 46 L0 -18 C0 -38 30 -40 31 -22 C32 -9 20 -5 14 -11" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="15" stroke-linecap="round" transform="translate(2 3)"/>
-                    <path d="M0 46 L0 -18 C0 -38 30 -40 31 -22 C32 -9 20 -5 14 -11" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round"/>
-                    <path d="M0 46 L0 -18 C0 -38 30 -40 31 -22 C32 -9 20 -5 14 -11" fill="none" stroke="#dc2626" stroke-width="13" stroke-linecap="round" stroke-dasharray="9 13"/>
-                    <path d="M-3 42 L-3 -16 C-3 -32 22 -35 26 -24" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- XMAS 2026: icon trang trí 3D dùng chung (gradient + highlight + bóng đổ) -->
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+                <linearGradient id="xd-gift-front" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="var(--g1,#ef4444)"/><stop offset=".55" stop-color="var(--g2,#dc2626)"/><stop offset="1" stop-color="var(--g3,#991b1b)"/></linearGradient>
+                <linearGradient id="xd-gift-side" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="var(--g2,#dc2626)"/><stop offset="1" stop-color="var(--g4,#7f1d1d)"/></linearGradient>
+                <linearGradient id="xd-gold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fef3c7"/><stop offset=".45" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+                <radialGradient id="xd-bauble" cx=".34" cy=".28" r=".9">
+                    <stop offset="0" stop-color="var(--b1,#fecaca)"/><stop offset=".38" stop-color="var(--b2,#ef4444)"/><stop offset="1" stop-color="var(--b3,#7f1d1d)"/></radialGradient>
+                <radialGradient id="xd-berry" cx=".35" cy=".3" r=".9">
+                    <stop offset="0" stop-color="#fecaca"/><stop offset=".4" stop-color="#ef4444"/><stop offset="1" stop-color="#991b1b"/></radialGradient>
+                <linearGradient id="xd-leaf" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#4ade80"/><stop offset=".55" stop-color="#16a34a"/><stop offset="1" stop-color="#14532d"/></linearGradient>
+                <linearGradient id="xd-ginger" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#e09a4e"/><stop offset=".55" stop-color="#c2742c"/><stop offset="1" stop-color="#8f521c"/></linearGradient>
+
+                <linearGradient id="xd-gift-green-front" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#4ade80"/><stop offset=".55" stop-color="#16a34a"/><stop offset="1" stop-color="#14532d"/></linearGradient>
+                <linearGradient id="xd-gift-green-side" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#16a34a"/><stop offset="1" stop-color="#052e16"/></linearGradient>
+                <radialGradient id="xd-bauble-blue" cx=".34" cy=".28" r=".9">
+                    <stop offset="0" stop-color="#dbeafe"/><stop offset=".38" stop-color="#2E7DE9"/><stop offset="1" stop-color="#1e3a8a"/></radialGradient>
+                <radialGradient id="xd-bauble-gold" cx=".34" cy=".28" r=".9">
+                    <stop offset="0" stop-color="#fef9c3"/><stop offset=".38" stop-color="#f59e0b"/><stop offset="1" stop-color="#92400e"/></radialGradient>
+                <g id="xd-icon-gift">
+                    <ellipse cx="50" cy="90" rx="32" ry="6" fill="rgba(0,0,0,.3)"/>
+                    <path d="M68 42 L84 31 L84 74 L68 85Z" fill="url(#xd-gift-side)"/>
+                    <rect x="20" y="42" width="48" height="43" rx="3" fill="url(#xd-gift-front)"/>
+                    <path d="M16 31 L32 20 L88 20 L72 31Z" fill="var(--g1,#ef4444)"/>
+                    <path d="M72 31 L88 20 L88 33 L72 44Z" fill="url(#xd-gift-side)"/>
+                    <rect x="16" y="31" width="56" height="13" rx="3" fill="url(#xd-gift-front)" stroke="rgba(255,255,255,.45)" stroke-width="1"/>
+                    <path d="M40 31 L54 20 L64 20 L50 31Z" fill="url(#xd-gold)"/>
+                    <rect x="40" y="31" width="10" height="54" fill="url(#xd-gold)"/>
+                    <path d="M68 52 L84 41 L84 51 L68 62Z" fill="url(#xd-gold)" opacity=".85"/>
+                    <path d="M45 20 C32 4 16 10 20 19 C23 27 38 26 45 20 C52 26 67 27 70 19 C74 10 58 4 45 20Z" fill="url(#xd-gold)" stroke="#92400e" stroke-width="1.6"/>
+                    <circle cx="45" cy="20" r="4.6" fill="url(#xd-gold)" stroke="#92400e" stroke-width="1.4"/>
+                    <ellipse cx="30" cy="58" rx="6" ry="17" fill="rgba(255,255,255,.22)"/>
+                    <circle cx="28" cy="26" r="2" fill="rgba(255,255,255,.9)"/><circle cx="62" cy="24" r="1.6" fill="rgba(255,255,255,.8)"/>
                 </g>
-                <g transform="translate(116 64) scale(0.7)">
-                    <path d="M0 -30 C4 -22 3 -16 0 -12 C-3 -16 -4 -22 0 -30Z" fill="#365314"/>
-                    <path d="M-9 -14 Q0 -4 9 -14 Q0 -22 -9 -14Z" fill="#92400e" stroke="#451a03" stroke-width="1.1"/><path d="M-12 -3 Q0 7 12 -3 Q0 -11 -12 -3Z" fill="#b45309" stroke="#451a03" stroke-width="1.1"/><path d="M-15 8 Q0 18 15 8 Q0 0 -15 8Z" fill="#78350f" stroke="#451a03" stroke-width="1.1"/><path d="M-18 19 Q0 29 18 19 Q0 11 -18 19Z" fill="#a16207" stroke="#451a03" stroke-width="1.1"/><path d="M-15 30 Q0 40 15 30 Q0 22 -15 30Z" fill="#92400e" stroke="#451a03" stroke-width="1.1"/><path d="M-12 41 Q0 51 12 41 Q0 33 -12 41Z" fill="#b45309" stroke="#451a03" stroke-width="1.1"/>
-                    <ellipse cx="-7" cy="4" rx="5" ry="20" fill="rgba(255,255,255,.16)"/>
+                <g id="xd-icon-gift-green">
+                    <ellipse cx="50" cy="90" rx="32" ry="6" fill="rgba(0,0,0,.3)"/>
+                    <path d="M68 42 L84 31 L84 74 L68 85Z" fill="url(#xd-gift-green-side)"/>
+                    <rect x="20" y="42" width="48" height="43" rx="3" fill="url(#xd-gift-green-front)"/>
+                    <path d="M16 31 L32 20 L88 20 L72 31Z" fill="#4ade80"/>
+                    <path d="M72 31 L88 20 L88 33 L72 44Z" fill="url(#xd-gift-green-side)"/>
+                    <rect x="16" y="31" width="56" height="13" rx="3" fill="url(#xd-gift-green-front)" stroke="rgba(255,255,255,.45)" stroke-width="1"/>
+                    <path d="M40 31 L54 20 L64 20 L50 31Z" fill="url(#xd-gold)"/>
+                    <rect x="40" y="31" width="10" height="54" fill="url(#xd-gold)"/>
+                    <path d="M68 52 L84 41 L84 51 L68 62Z" fill="url(#xd-gold)" opacity=".85"/>
+                    <path d="M45 20 C32 4 16 10 20 19 C23 27 38 26 45 20 C52 26 67 27 70 19 C74 10 58 4 45 20Z" fill="url(#xd-gold)" stroke="#92400e" stroke-width="1.6"/>
+                    <circle cx="45" cy="20" r="4.6" fill="url(#xd-gold)" stroke="#92400e" stroke-width="1.4"/>
+                    <ellipse cx="30" cy="58" rx="6" ry="17" fill="rgba(255,255,255,.22)"/>
+                    <circle cx="28" cy="26" r="2" fill="rgba(255,255,255,.9)"/><circle cx="62" cy="24" r="1.6" fill="rgba(255,255,255,.8)"/>
                 </g>
-                <g transform="translate(72 92) scale(1.08)">
-                    <rect x="-26" y="-8" width="52" height="42" rx="5" fill="#b91c1c"/>
-                    <rect x="-26" y="-8" width="52" height="42" rx="5" fill="url(#xmas-gift-shade)"/>
-                    <rect x="-30" y="-20" width="60" height="14" rx="5" fill="#b91c1c" stroke="rgba(255,255,255,.55)" stroke-width="1.4"/>
-                    <rect x="-4.5" y="-20" width="9" height="54" fill="#f59e0b"/>
-                    <path d="M0 -20 C-16 -34 -28 -24 -20 -15 C-13 -8 -3 -13 0 -20 C3 -13 13 -8 20 -15 C28 -24 16 -34 0 -20Z" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
-                    <ellipse cx="-15" cy="2" rx="8" ry="16" fill="rgba(255,255,255,.2)"/>
+                <g id="xd-icon-ginger">
+                    <ellipse cx="50" cy="93" rx="26" ry="5" fill="rgba(0,0,0,.3)"/>
+                    <path d="M36 34 C20 24 9 34 15 45 L31 54 L27 84 C26 93 39 95 43 86 L50 66 L57 86 C61 95 74 93 73 84 L69 54 L85 45 C91 34 80 24 64 34Z" fill="url(#xd-ginger)" stroke="#6b3a12" stroke-width="2.6" stroke-linejoin="round"/>
+                    <circle cx="50" cy="24" r="19" fill="url(#xd-ginger)" stroke="#6b3a12" stroke-width="2.6"/>
+                    <ellipse cx="42" cy="48" rx="9" ry="22" fill="rgba(255,255,255,.16)"/>
+                    <path d="M34 15 Q50 6 66 15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 8"/>
+                    <circle cx="43" cy="22" r="2.7" fill="#3b2310"/><circle cx="44" cy="21" r=".9" fill="#fff"/>
+                    <circle cx="57" cy="22" r="2.7" fill="#3b2310"/><circle cx="58" cy="21" r=".9" fill="#fff"/>
+                    <circle cx="37" cy="29" r="3.6" fill="#fda4af" opacity=".9"/><circle cx="63" cy="29" r="3.6" fill="#fda4af" opacity=".9"/>
+                    <path d="M43 29 Q50 35 57 29" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M50 42 L38 36 L38 49Z M50 42 L62 36 L62 49Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.4" stroke-linejoin="round"/>
+                    <circle cx="50" cy="42" r="3.8" fill="#b91c1c"/>
+                    <circle cx="50" cy="57" r="3.8" fill="#fff"/><circle cx="48.8" cy="55.8" r="1.1" fill="#fda4af"/>
+                    <circle cx="50" cy="70" r="3.8" fill="#22c55e"/><circle cx="48.8" cy="68.8" r="1.1" fill="#bbf7d0"/>
+                    <circle cx="50" cy="83" r="3.4" fill="#f59e0b"/>
+                    <path d="M18 42 Q25 46 30 50 M82 42 Q75 46 70 50 M31 80 Q37 84 42 82 M69 80 Q63 84 58 82" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-dasharray="0.1 7"/>
                 </g>
-                <g transform="translate(112 34)">
-                    <path d="M0 0 Q14 -12 24 -6 Q14 6 0 0Z" fill="#166534"/><path d="M1 2 Q12 12 22 10 Q12 18 1 2Z" fill="#15803d"/>
-                    <circle cx="1" cy="2" r="4" fill="#dc2626"/><circle cx="8" cy="7" r="3.4" fill="#ef4444"/><circle cx="-4" cy="8" r="3" fill="#b91c1c"/>
+                <g id="xd-icon-pinecone">
+                    <ellipse cx="50" cy="94" rx="20" ry="4.6" fill="rgba(0,0,0,.3)"/>
+                    <path d="M50 4 C55 11 55 17 50 21 C45 17 45 11 50 4Z" fill="#365314"/>
+                    <path d="M30 26 Q42 48 54 26 Q42 19 30 26Z" fill="#8a5a24" stroke="#5d3a12" stroke-width="1.6"/><path d="M34 28 Q42 40 50 28" fill="none" stroke="rgba(255,220,170,.4)" stroke-width="2" stroke-linecap="round"/><path d="M46 26 Q58 48 70 26 Q58 19 46 26Z" fill="#a66a2a" stroke="#6f4517" stroke-width="1.6"/><path d="M50 28 Q58 40 66 28" fill="none" stroke="rgba(255,220,170,.4)" stroke-width="2" stroke-linecap="round"/><path d="M19 38 Q33 62 47 38 Q33 31 19 38Z" fill="#a66a2a" stroke="#6f4517" stroke-width="1.6"/><path d="M23 40 Q33 54 43 40" fill="none" stroke="rgba(255,220,170,.4)" stroke-width="2" stroke-linecap="round"/><path d="M36 38 Q50 62 64 38 Q50 31 36 38Z" fill="#7c4f1e" stroke="#4e3010" stroke-width="1.6"/><path d="M40 40 Q50 54 60 40" fill="none" stroke="rgba(255,220,170,.4)" stroke-width="2" stroke-linecap="round"/><path d="M53 38 Q67 62 81 38 Q67 31 53 38Z" fill="#96602a" stroke="#654014" stroke-width="1.6"/><path d="M57 40 Q67 54 77 40" fill="none" stroke="rgba(255,220,170,.4)" stroke-width="2" stroke-linecap="round"/><path d="M18 50 Q33 75 48 50 Q33 43 18 50Z" fill="#7c4f1e" stroke="#4e3010" stroke-width="1.6"/><path d="M22 52 Q33 67 44 52" fill="none" stroke="rgba(255,220,170,.4)" stroke-width="2" stroke-linecap="round"/><path d="M35 50 Q50 75 65 50 Q50 43 35 50Z" fill="#96602a" stroke="#654014" stroke-width="1.6"/><path d="M39 52 Q50 67 61 52" fill="none" stroke="rgba(255,220,170,.4)" stroke-width="2" stroke-linecap="round"/><path d="M52 50 Q67 75 82 50 Q67 43 52 50Z" fill="#835420" stroke="#54350f" stroke-width="1.6"/><path d="M56 52 Q67 67 78 52" fill="none" stroke="rgba(255,220,170,.4)" stroke-width="2" stroke-linecap="round"/><path d="M19 62 Q33 86 47 62 Q33 55 19 62Z" fill="#96602a" stroke="#654014" stroke-width="1.6"/><path d="M23 64 Q33 78 43 64" fill="none" stroke="rgba(255,220,170,.4)" stroke-width="2" stroke-linecap="round"/><path d="M36 62 Q50 86 64 62 Q50 55 36 62Z" fill="#835420" stroke="#54350f" stroke-width="1.6"/><path d="M40 64 Q50 78 60 64" fill="none" stroke="rgba(255,220,170,.4)" stroke-width="2" stroke-linecap="round"/><path d="M53 62 Q67 86 81 62 Q67 55 53 62Z" fill="#6f4517" stroke="#422a0c" stroke-width="1.6"/><path d="M57 64 Q67 78 77 64" fill="none" stroke="rgba(255,220,170,.4)" stroke-width="2" stroke-linecap="round"/><path d="M30 74 Q42 95 52 74 Q42 67 30 74Z" fill="#835420" stroke="#54350f" stroke-width="1.6"/><path d="M34 76 Q42 87 48 76" fill="none" stroke="rgba(255,220,170,.4)" stroke-width="2" stroke-linecap="round"/><path d="M48 74 Q58 95 70 74 Q58 67 48 74Z" fill="#6f4517" stroke="#422a0c" stroke-width="1.6"/><path d="M52 76 Q58 87 66 76" fill="none" stroke="rgba(255,220,170,.4)" stroke-width="2" stroke-linecap="round"/><path d="M42 84 Q50 102 58 84 Q50 77 42 84Z" fill="#6f4517" stroke="#422a0c" stroke-width="1.6"/><path d="M46 86 Q50 94 54 86" fill="none" stroke="rgba(255,220,170,.4)" stroke-width="2" stroke-linecap="round"/>
+                    <ellipse cx="38" cy="50" rx="5" ry="24" fill="rgba(255,255,255,.14)"/>
+                    <path d="M32 24 Q44 15 58 18 Q68 20 71 25 Q58 22 46 24 Q37 26 32 24Z" fill="rgba(255,255,255,.92)"/>
                 </g>
-                <path d="M24 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fbbf24"/>
-            </svg>
-            <svg id="xmas-decor-right" class="xmas-only xmas-side-decor" viewBox="0 0 140 140" aria-hidden="true">
-                <g transform="translate(112 54) scale(-0.9 0.9)">
-                    <path d="M0 46 L0 -18 C0 -38 30 -40 31 -22 C32 -9 20 -5 14 -11" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="15" stroke-linecap="round" transform="translate(2 3)"/>
-                    <path d="M0 46 L0 -18 C0 -38 30 -40 31 -22 C32 -9 20 -5 14 -11" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round"/>
-                    <path d="M0 46 L0 -18 C0 -38 30 -40 31 -22 C32 -9 20 -5 14 -11" fill="none" stroke="#dc2626" stroke-width="13" stroke-linecap="round" stroke-dasharray="9 13"/>
-                    <path d="M-3 42 L-3 -16 C-3 -32 22 -35 26 -24" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-linecap="round"/>
+                <g id="xd-icon-cane">
+                    <ellipse cx="48" cy="93" rx="20" ry="4.6" fill="rgba(0,0,0,.28)"/>
+                    <path d="M38 88 L38 34 C38 12 76 10 76 30 C76 44 60 46 55 37" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="19" stroke-linecap="round" transform="translate(2.5 3)"/>
+                    <path d="M38 88 L38 34 C38 12 76 10 76 30 C76 44 60 46 55 37" fill="none" stroke="#ffffff" stroke-width="17" stroke-linecap="round"/>
+                    <path d="M38 88 L38 34 C38 12 76 10 76 30 C76 44 60 46 55 37" fill="none" stroke="#dc2626" stroke-width="17" stroke-linecap="round" stroke-dasharray="11 15"/>
+                    <path d="M33 84 L33 34 C33 16 66 13 71 27" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="4" stroke-linecap="round"/>
+                    <g transform="translate(38 58)"><path d="M0 0 Q-15 -9 -22 -3 Q-13 7 0 0Z" fill="url(#xd-leaf)"/><path d="M0 0 Q15 -9 22 -3 Q13 7 0 0Z" fill="url(#xd-leaf)"/><circle cx="0" cy="1" r="4.4" fill="url(#xd-berry)"/></g>
                 </g>
-                <g transform="translate(28 96) scale(0.74)">
-                    <path d="M0 -30 C4 -22 3 -16 0 -12 C-3 -16 -4 -22 0 -30Z" fill="#365314"/>
-                    <path d="M-9 -14 Q0 -4 9 -14 Q0 -22 -9 -14Z" fill="#92400e" stroke="#451a03" stroke-width="1.1"/><path d="M-12 -3 Q0 7 12 -3 Q0 -11 -12 -3Z" fill="#b45309" stroke="#451a03" stroke-width="1.1"/><path d="M-15 8 Q0 18 15 8 Q0 0 -15 8Z" fill="#78350f" stroke="#451a03" stroke-width="1.1"/><path d="M-18 19 Q0 29 18 19 Q0 11 -18 19Z" fill="#a16207" stroke="#451a03" stroke-width="1.1"/><path d="M-15 30 Q0 40 15 30 Q0 22 -15 30Z" fill="#92400e" stroke="#451a03" stroke-width="1.1"/><path d="M-12 41 Q0 51 12 41 Q0 33 -12 41Z" fill="#b45309" stroke="#451a03" stroke-width="1.1"/>
-                    <ellipse cx="-7" cy="4" rx="5" ry="20" fill="rgba(255,255,255,.16)"/>
+                <g id="xd-icon-holly">
+                    <ellipse cx="50" cy="88" rx="24" ry="5" fill="rgba(0,0,0,.26)"/>
+                    <path d="M50 58 C30 34 14 30 8 34 C16 40 13 48 20 52 C13 56 18 64 26 64 C34 74 46 68 50 58Z" fill="url(#xd-leaf)" stroke="#14532d" stroke-width="1.6"/>
+                    <path d="M50 58 C70 34 86 30 92 34 C84 40 87 48 80 52 C87 56 82 64 74 64 C66 74 54 68 50 58Z" fill="url(#xd-leaf)" stroke="#14532d" stroke-width="1.6"/>
+                    <path d="M50 58 C42 34 46 16 50 8 C54 16 58 34 50 58Z" fill="url(#xd-leaf)" stroke="#14532d" stroke-width="1.6"/>
+                    <path d="M50 54 L18 42 M50 54 L82 42 M50 54 L50 16" stroke="rgba(255,255,255,.45)" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="42" cy="62" r="9" fill="url(#xd-berry)"/><circle cx="59" cy="62" r="9" fill="url(#xd-berry)"/>
+                    <circle cx="50" cy="74" r="9.5" fill="url(#xd-berry)"/>
+                    <ellipse cx="39" cy="58" rx="2.6" ry="1.8" fill="rgba(255,255,255,.9)"/><ellipse cx="56" cy="58" rx="2.6" ry="1.8" fill="rgba(255,255,255,.9)"/><ellipse cx="47" cy="70" rx="2.8" ry="1.9" fill="rgba(255,255,255,.9)"/>
                 </g>
-                <g transform="translate(66 66)">
-                    <path d="M-13 -18 C-34 -30 -46 -12 -34 0 L-16 8 L-20 42 C-21 52 -8 54 -4 45 L0 24 L5 45 C9 54 22 52 21 42 L16 8 L34 0 C46 -12 34 -30 13 -18Z" fill="#b45309" stroke="#78350f" stroke-width="2.4" stroke-linejoin="round"/>
-                    <circle cx="0" cy="-34" r="21" fill="#c2691d" stroke="#78350f" stroke-width="2.4"/>
-                    <path d="M-18 -42 Q0 -52 18 -42" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 7"/>
-                    <circle cx="-7" cy="-36" r="2.6" fill="#ffffff"/><circle cx="7" cy="-36" r="2.6" fill="#ffffff"/>
-                    <circle cx="-12" cy="-28" r="3.4" fill="#fda4af" opacity=".85"/><circle cx="12" cy="-28" r="3.4" fill="#fda4af" opacity=".85"/>
-                    <path d="M-7 -27 Q0 -21 7 -27" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-                    <path d="M0 -14 L-11 -20 L-11 -7Z M0 -14 L11 -20 L11 -7Z" fill="#dc2626"/>
-                    <circle cx="0" cy="-13.5" r="3.4" fill="#991b1b"/>
-                    <circle cx="0" cy="2" r="3.6" fill="#ffffff"/><circle cx="0" cy="15" r="3.6" fill="#22c55e"/><circle cx="0" cy="28" r="3.6" fill="#ffffff"/>
-                    <path d="M-31 -8 Q-24 -4 -18 1 M31 -8 Q24 -4 18 1 M-18 38 Q-12 42 -6 40 M18 38 Q12 42 6 40" stroke="#ffffff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-dasharray="1 6"/>
+                <g id="xd-icon-bauble">
+                    <path d="M50 2 L50 16" stroke="#d4af37" stroke-width="2.4"/>
+                    <ellipse cx="50" cy="92" rx="22" ry="4.6" fill="rgba(0,0,0,.28)"/>
+                    <circle cx="50" cy="56" r="34" fill="url(#xd-bauble)"/>
+                    <rect x="41" y="14" width="18" height="11" rx="3" fill="url(#xd-gold)" stroke="#92400e" stroke-width="1.3"/>
+                    <path d="M44 14 Q50 6 56 14" fill="none" stroke="#d4af37" stroke-width="2.6"/>
+                    <ellipse cx="37" cy="42" rx="8" ry="13" fill="rgba(255,255,255,.5)" transform="rotate(-24 37 42)"/>
+                    <path d="M50 44l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6-4.4-4.2 6-.8z" fill="rgba(255,255,255,.92)"/>
+                    <circle cx="34" cy="68" r="2" fill="rgba(255,255,255,.8)"/><circle cx="66" cy="68" r="2" fill="rgba(255,255,255,.8)"/><circle cx="50" cy="78" r="2" fill="rgba(255,255,255,.8)"/>
                 </g>
-                <g transform="translate(104 104) scale(0.72)">
-                    <rect x="-26" y="-8" width="52" height="42" rx="5" fill="#166534"/>
-                    <rect x="-26" y="-8" width="52" height="42" rx="5" fill="url(#xmas-gift-shade)"/>
-                    <rect x="-30" y="-20" width="60" height="14" rx="5" fill="#166534" stroke="rgba(255,255,255,.55)" stroke-width="1.4"/>
-                    <rect x="-4.5" y="-20" width="9" height="54" fill="#fbbf24"/>
-                    <path d="M0 -20 C-16 -34 -28 -24 -20 -15 C-13 -8 -3 -13 0 -20 C3 -13 13 -8 20 -15 C28 -24 16 -34 0 -20Z" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
-                    <ellipse cx="-15" cy="2" rx="8" ry="16" fill="rgba(255,255,255,.2)"/>
+                <g id="xd-icon-bauble-blue">
+                    <path d="M50 2 L50 16" stroke="#d4af37" stroke-width="2.4"/>
+                    <ellipse cx="50" cy="92" rx="22" ry="4.6" fill="rgba(0,0,0,.28)"/>
+                    <circle cx="50" cy="56" r="34" fill="url(#xd-bauble-blue)"/>
+                    <rect x="41" y="14" width="18" height="11" rx="3" fill="url(#xd-gold)" stroke="#92400e" stroke-width="1.3"/>
+                    <path d="M44 14 Q50 6 56 14" fill="none" stroke="#d4af37" stroke-width="2.6"/>
+                    <ellipse cx="37" cy="42" rx="8" ry="13" fill="rgba(255,255,255,.5)" transform="rotate(-24 37 42)"/>
+                    <path d="M50 44l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6-4.4-4.2 6-.8z" fill="rgba(255,255,255,.92)"/>
+                    <circle cx="34" cy="68" r="2" fill="rgba(255,255,255,.8)"/><circle cx="66" cy="68" r="2" fill="rgba(255,255,255,.8)"/><circle cx="50" cy="78" r="2" fill="rgba(255,255,255,.8)"/>
                 </g>
-                <path d="M20 24l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fbbf24"/>
-            </svg>
+                <g id="xd-icon-bauble-gold">
+                    <path d="M50 2 L50 16" stroke="#d4af37" stroke-width="2.4"/>
+                    <ellipse cx="50" cy="92" rx="22" ry="4.6" fill="rgba(0,0,0,.28)"/>
+                    <circle cx="50" cy="56" r="34" fill="url(#xd-bauble-gold)"/>
+                    <rect x="41" y="14" width="18" height="11" rx="3" fill="url(#xd-gold)" stroke="#92400e" stroke-width="1.3"/>
+                    <path d="M44 14 Q50 6 56 14" fill="none" stroke="#d4af37" stroke-width="2.6"/>
+                    <ellipse cx="37" cy="42" rx="8" ry="13" fill="rgba(255,255,255,.5)" transform="rotate(-24 37 42)"/>
+                    <path d="M50 44l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6-4.4-4.2 6-.8z" fill="rgba(255,255,255,.92)"/>
+                    <circle cx="34" cy="68" r="2" fill="rgba(255,255,255,.8)"/><circle cx="66" cy="68" r="2" fill="rgba(255,255,255,.8)"/><circle cx="50" cy="78" r="2" fill="rgba(255,255,255,.8)"/>
+                </g>
+                <g id="xd-icon-star">
+                    <path d="M50 6l11 27 29 3-21 19 6 29-25-15-25 15 6-29L10 36l29-3z" fill="url(#xd-gold)" stroke="#92400e" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M50 14l7 19-7-4-7 4z" fill="rgba(255,255,255,.55)"/>
+                </g>
+            </defs></svg>
+            <svg class="xmas-only xmas-decor-item xmas-decor-extra xmas-decor-l" viewBox="0 0 100 100" aria-hidden="true" style="--w:34px; top:13.5%; left:128px; animation-delay:.3s; animation-duration:4.4s"><use href="#xd-icon-star"/></svg>
+            <svg class="xmas-only xmas-decor-item xmas-decor-l" viewBox="0 0 100 100" aria-hidden="true" style="--w:90px; top:16%; left:24px; animation-delay:0s"><use href="#xd-icon-gift"/></svg>
+            <svg class="xmas-only xmas-decor-item xmas-decor-l" viewBox="0 0 100 100" aria-hidden="true" style="--w:64px; top:34%; left:54px; animation-delay:1.1s; animation-duration:5.8s"><use href="#xd-icon-cane"/></svg>
+            <svg class="xmas-only xmas-decor-item xmas-decor-l" viewBox="0 0 100 100" aria-hidden="true" style="--w:64px; top:51%; left:20px; animation-delay:.6s; animation-duration:4.8s"><use href="#xd-icon-pinecone"/></svg>
+            <svg class="xmas-only xmas-decor-item xmas-decor-l" viewBox="0 0 100 100" aria-hidden="true" style="--w:52px; top:66%; left:60px; animation-delay:1.6s; animation-duration:5.4s"><use href="#xd-icon-bauble-blue"/></svg>
+            <svg class="xmas-only xmas-decor-item xmas-decor-extra xmas-decor-l" viewBox="0 0 100 100" aria-hidden="true" style="--w:68px; top:78%; left:26px; animation-delay:.9s"><use href="#xd-icon-holly"/></svg>
+            <svg class="xmas-only xmas-decor-item xmas-decor-extra xmas-decor-r" viewBox="0 0 100 100" aria-hidden="true" style="--w:30px; top:24%; right:176px; animation-delay:1.3s; animation-duration:4.6s"><use href="#xd-icon-star"/></svg>
+            <svg class="xmas-only xmas-decor-item xmas-decor-r" viewBox="0 0 100 100" aria-hidden="true" style="--w:84px; top:28%; right:32px; animation-delay:1.4s"><use href="#xd-icon-ginger"/></svg>
+            <svg class="xmas-only xmas-decor-item xmas-decor-r" viewBox="0 0 100 100" aria-hidden="true" style="--w:74px; top:47%; right:60px; animation-delay:.4s; animation-duration:5.6s"><use href="#xd-icon-gift-green"/></svg>
+            <svg class="xmas-only xmas-decor-item xmas-decor-r" viewBox="0 0 100 100" aria-hidden="true" style="--w:62px; top:62%; right:24px; animation-delay:1.9s; animation-duration:4.9s"><use href="#xd-icon-cane"/></svg>
+            <svg class="xmas-only xmas-decor-item xmas-decor-extra xmas-decor-r" viewBox="0 0 100 100" aria-hidden="true" style="--w:56px; top:77%; right:66px; animation-delay:.8s; animation-duration:5.9s"><use href="#xd-icon-pinecone"/></svg>
+            <svg class="xmas-only xmas-decor-item xmas-decor-extra xmas-decor-l" viewBox="0 0 100 100" aria-hidden="true" style="--w:46px; top:82%; left:96px; animation-delay:2.2s"><use href="#xd-icon-bauble-gold"/></svg>
             <!-- XMAS 2026: tuần lộc chở ông già Noel, lâu lâu chạy qua hero (SVG inline) -->
             <div id="xmas-sleigh" class="xmas-only" aria-hidden="true">
                 <div class="xmas-sleigh-flip">
