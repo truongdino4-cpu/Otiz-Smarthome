@@ -288,8 +288,121 @@
         html.xmas-on footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
             background: linear-gradient(90deg, #b91c1c, #d4af37, #166534, #2E7DE9, #b91c1c); }
 
+        /* Icon Noel cạnh tiêu đề section: pseudo-element FontAwesome để không mất khi đổi VI/EN.
+           Icon dùng bản FA 6.5.1 free solid đang tải: tree f1bb, snowflake f2dc, gift f06b,
+           star f005, candy-cane f786, bell f0f3. */
+        html.xmas-on section h2::before, html.xmas-on section h2::after {
+            font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: .48em;
+            display: inline-block; vertical-align: .42em; animation: xmas-icon-sway 3.2s ease-in-out infinite alternate; }
+        html.xmas-on section h2::before { content: "\f2dc"; color: #38bdf8; margin-right: .38em; }
+        html.xmas-on section h2::after { content: "\f005"; color: #f59e0b; margin-left: .38em; animation-delay: 1.1s; }
+        html.xmas-on #features h2::before { content: "\f1bb"; color: #166534; }
+        html.xmas-on #aqara-products h2::before { content: "\f06b"; color: #dc2626; }
+        html.xmas-on #aqara-products h2::after { content: "\f2dc"; color: #38bdf8; }
+        html.xmas-on #demo h2::before { content: "\f786"; color: #dc2626; }
+        html.xmas-on #projects h2::before { content: "\f1bb"; color: #166534; }
+        html.xmas-on #process h2::before { content: "\f0f3"; color: #d4af37; }
+        html.xmas-on #packages h2::before { content: "\f06b"; color: #dc2626; }
+        html.xmas-on #packages h2::after { content: "\f786"; color: #dc2626; }
+        html.xmas-on #warranty h2::before { content: "\f005"; color: #f59e0b; }
+        html.xmas-on #faq h2::before { content: "\f786"; color: #dc2626; }
+        html.xmas-on #faq h2::after { content: "\f0f3"; color: #d4af37; }
+        html.xmas-on #contact h2::before { content: "\f06b"; color: #dc2626; }
+        html.xmas-on #contact h2::after { content: "\f1bb"; color: #166534; }
+        html.xmas-on #sig-type::before { content: "\f005"; font-family: "Font Awesome 6 Free"; font-weight: 900;
+            font-size: .62em; color: #f59e0b; margin-right: .4em; vertical-align: .28em; display: inline-block;
+            animation: xmas-icon-sway 3.2s ease-in-out infinite alternate; }
+        @keyframes xmas-icon-sway { from { transform: rotate(-7deg) translateY(0); } to { transform: rotate(7deg) translateY(-2px); } }
+        #xmas-footer-icons { gap: 14px; margin-top: 14px; font-size: 17px; align-items: center; }
+        #xmas-footer-icons i:nth-child(1) { color: #166534; } #xmas-footer-icons i:nth-child(2) { color: #dc2626; }
+        #xmas-footer-icons i:nth-child(3) { color: #dc2626; } #xmas-footer-icons i:nth-child(4) { color: #38bdf8; }
+        #xmas-footer-icons i:nth-child(5) { color: #f59e0b; } #xmas-footer-icons i:nth-child(6) { color: #d4af37; }
+        @media (max-width: 767px) { #xmas-footer-icons { justify-content: center; } }
+
+        /* Tuyết phủ một góc thẻ sản phẩm + tab danh mục: lớp phủ CSS, không sửa JS render,
+           không che ảnh/tên/giá, hover giữ nguyên. */
+        html.xmas-on #aqara-product-grid { padding-top: 8px; }
+        html.xmas-on #aqara-product-grid > div { position: relative; }
+        html.xmas-on #aqara-product-grid > div::before { content: ''; position: absolute; z-index: 3;
+            top: -7px; left: 10px; width: min(54%, 122px); height: 25px; pointer-events: none;
+            border-radius: 999px 999px 70% 30%;
+            background:
+                radial-gradient(ellipse 34% 92% at 15% 100%, #ffffff 97%, rgba(255,255,255,0) 100%),
+                radial-gradient(ellipse 42% 112% at 46% 100%, #ffffff 97%, rgba(255,255,255,0) 100%),
+                radial-gradient(ellipse 30% 78% at 78% 100%, rgba(255,255,255,.96) 97%, rgba(255,255,255,0) 100%);
+            filter: drop-shadow(0 3px 3px rgba(125,211,252,.5)); }
+        html.xmas-on #aqara-product-grid > div::after { content: "\f2dc"; position: absolute; z-index: 4;
+            top: 1px; left: 20px; pointer-events: none; font-family: "Font Awesome 6 Free"; font-weight: 900;
+            font-size: 12px; color: #38bdf8; text-shadow: 14px 3px 0 rgba(186,230,253,.95), 30px -1px 0 #ffffff;
+            animation: xmas-snow-twinkle 2.4s ease-in-out infinite alternate; }
+        @keyframes xmas-snow-twinkle { from { opacity: .55; transform: scale(.9) rotate(-8deg); } to { opacity: 1; transform: scale(1.08) rotate(8deg); } }
+        html.xmas-on #aqara-category-list { padding-top: 8px; }
+        html.xmas-on .category-item { position: relative; }
+        html.xmas-on .category-item::before { font-family: "Font Awesome 6 Free"; font-weight: 900;
+            display: inline-block; margin-right: 10px; font-size: .92em; }
+        html.xmas-on .category-item:nth-child(5n+1)::before { content: "\f2dc"; color: #38bdf8; }
+        html.xmas-on .category-item:nth-child(5n+2)::before { content: "\f06b"; color: #dc2626; }
+        html.xmas-on .category-item:nth-child(5n+3)::before { content: "\f1bb"; color: #166534; }
+        html.xmas-on .category-item:nth-child(5n+4)::before { content: "\f005"; color: #f59e0b; }
+        html.xmas-on .category-item:nth-child(5n)::before { content: "\f786"; color: #dc2626; }
+        html.xmas-on .category-item::after { content: ''; position: absolute; top: -4px; left: 16px;
+            width: 66px; height: 12px; pointer-events: none; border-radius: 999px;
+            background:
+                radial-gradient(ellipse 38% 100% at 18% 100%, #ffffff 97%, rgba(255,255,255,0) 100%),
+                radial-gradient(ellipse 44% 120% at 52% 100%, #ffffff 97%, rgba(255,255,255,0) 100%),
+                radial-gradient(ellipse 30% 84% at 84% 100%, rgba(255,255,255,.95) 97%, rgba(255,255,255,0) 100%);
+            filter: drop-shadow(0 2px 2px rgba(125,211,252,.45)); }
+
+        /* Tuần lộc chở ông già Noel: SVG inline, lâu lâu chạy qua hero, không chặn click. */
+        #xmas-sleigh { position: absolute; top: 112px; left: 0; z-index: 18; width: 320px; max-width: 72vw;
+            pointer-events: none; opacity: 0; transform: translateX(-120%); will-change: transform, opacity;
+            filter: drop-shadow(0 10px 16px rgba(0,0,0,.35)); }
+        #xmas-sleigh svg { display: block; width: 100%; height: auto; overflow: visible;
+            animation: xmas-sleigh-bob 1.6s ease-in-out infinite alternate; }
+        @keyframes xmas-sleigh-bob { from { transform: translateY(-3px) rotate(-.6deg); } to { transform: translateY(3px) rotate(.6deg); } }
+        #xmas-sleigh .xmas-sleigh-flip { transition: none; }
+        #xmas-sleigh.run-rtl .xmas-sleigh-flip { transform: scaleX(-1); }
+        #xmas-sleigh.run-ltr { animation: xmas-fly-ltr 9s linear forwards; }
+        #xmas-sleigh.run-rtl { animation: xmas-fly-rtl 9s linear forwards; }
+        @keyframes xmas-fly-ltr {
+            0% { opacity: 0; transform: translate(-120%, 10px); }
+            6% { opacity: 1; }
+            28% { transform: translate(26vw, -14px); }
+            52% { transform: translate(52vw, 8px); }
+            76% { transform: translate(78vw, -12px); }
+            94% { opacity: 1; }
+            100% { opacity: 0; transform: translate(calc(100vw + 24%), 6px); } }
+        @keyframes xmas-fly-rtl {
+            0% { opacity: 0; transform: translate(calc(100vw + 24%), 10px); }
+            6% { opacity: 1; }
+            28% { transform: translate(72vw, -14px); }
+            52% { transform: translate(46vw, 8px); }
+            76% { transform: translate(20vw, -12px); }
+            94% { opacity: 1; }
+            100% { opacity: 0; transform: translate(-120%, 6px); } }
+        #xmas-sleigh .xmas-bell { animation: xmas-bell-twinkle 1.1s ease-in-out infinite alternate; transform-origin: center; }
+        @keyframes xmas-bell-twinkle { from { opacity: .45; } to { opacity: 1; } }
+        @media (max-width: 768px) { #xmas-sleigh { top: 104px; width: 205px; } }
+
+
+        /* Con trỏ cây thông Noel (SVG data URI 32px, hotspot ở ngôi sao trên đỉnh):
+           chỉ khi xmas-on + chuột thật, cảm ứng giữ nguyên, ô nhập giữ I-beam. */
+        @media (pointer: fine) {
+            html.xmas-on, html.xmas-on body { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M16%200l1.8%203.7L22%204.3l-3%202.9.7%204.1L16%209.4l-3.7%201.9.7-4.1-3-2.9%204.2-.6z%27%20fill%3D%27%23f59e0b%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M16%207l6%208h-3.4L24%2022H8l5.4-7H10z%27%20fill%3D%27%23166534%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M13.5%2022h5v5h-5z%27%20fill%3D%27%2392400e%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271%27%2F%3E%3Ccircle%20cx%3D%2713%27%20cy%3D%2715%27%20r%3D%271.7%27%20fill%3D%27%23dc2626%27%2F%3E%3Ccircle%20cx%3D%2719%27%20cy%3D%2718%27%20r%3D%271.7%27%20fill%3D%27%23f59e0b%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2720.5%27%20r%3D%271.5%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") 16 2, auto; }
+            html.xmas-on a, html.xmas-on button, html.xmas-on [onclick], html.xmas-on select,
+            html.xmas-on label, html.xmas-on .category-item, html.xmas-on .demo-scene-btn,
+            html.xmas-on input[type="range"], html.xmas-on input[type="checkbox"] {
+                cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M13%200l1.8%203.7L19%204.3l-3%202.9.7%204.1L13%209.4l-3.7%201.9.7-4.1-3-2.9%204.2-.6z%27%20fill%3D%27%23fbbf24%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271%27%2F%3E%3Cpath%20d%3D%27M13%207l5.5%207.5h-3.1L20.5%2021h-15l5.1-6.5H7.5z%27%20fill%3D%27%2314532d%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M10.7%2021h4.6v4.6h-4.6z%27%20fill%3D%27%2392400e%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271%27%2F%3E%3Ccircle%20cx%3D%2710.5%27%20cy%3D%2714.5%27%20r%3D%271.6%27%20fill%3D%27%23dc2626%27%2F%3E%3Ccircle%20cx%3D%2715.8%27%20cy%3D%2717.5%27%20r%3D%271.6%27%20fill%3D%27%23f59e0b%27%2F%3E%3Crect%20x%3D%2719%27%20y%3D%2720%27%20width%3D%2710%27%20height%3D%279%27%20rx%3D%271.5%27%20fill%3D%27%23dc2626%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.2%27%2F%3E%3Cpath%20d%3D%27M24%2020v9M19%2024h10%27%20stroke%3D%27%23fbbf24%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M24%2020c-4%200-4.5-4-1.8-4C24.6%2016%2024%2020%2024%2020zm0%200c4%200%204.5-4%201.8-4C23.4%2016%2024%2020%2024%2020z%27%20fill%3D%27none%27%20stroke%3D%27%23fbbf24%27%20stroke-width%3D%271.6%27%2F%3E%3C%2Fsvg%3E") 13 2, pointer; }
+            html.xmas-on input[type="text"], html.xmas-on input[type="email"],
+            html.xmas-on input[type="tel"], html.xmas-on input[type="search"],
+            html.xmas-on textarea { cursor: text; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
-            .xmas-bulb { animation: none; }
+            .xmas-bulb, html.xmas-on section h2::before, html.xmas-on section h2::after,
+            html.xmas-on #sig-type::before, html.xmas-on #aqara-product-grid > div::after,
+            #xmas-sleigh .xmas-bell { animation: none; }
+            #xmas-sleigh { display: none !important; }
         }
     </style>
     <!-- ================= /XMAS 2026 head ================= -->
@@ -383,6 +496,59 @@
                 <path d="M60 104 L44 92 Q40 108 54 112 Z M60 104 L76 92 Q80 108 66 112 Z" fill="#b91c1c"/>
                 <circle cx="60" cy="104" r="5" fill="#dc2626" stroke="#d4af37" stroke-width="1.5"/>
             </svg>
+            <!-- XMAS 2026: tuần lộc chở ông già Noel, lâu lâu chạy qua hero (SVG inline) -->
+            <div id="xmas-sleigh" class="xmas-only" aria-hidden="true">
+                <div class="xmas-sleigh-flip">
+                <svg viewBox="0 0 380 118" role="presentation">
+                    <defs>
+                        <g id="xmas-deer">
+                            <path d="M-18 16 L-28 34 M-7 19 L-3 37 M15 17 L25 33 M24 14 L36 27" stroke="#7c2d12" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                            <path d="M-26 2 Q-36 -4 -34 -12 Q-26 -10 -22 -3 Z" fill="#c98a4b"/>
+                            <ellipse cx="0" cy="7" rx="28" ry="13.5" fill="#9a5b2e"/>
+                            <ellipse cx="-2" cy="12" rx="19" ry="7.5" fill="#c98a4b" opacity=".75"/>
+                            <path d="M18 -2 L34 -18 L43 -12 L29 8 Z" fill="#9a5b2e"/>
+                            <path d="M36 -22 C32 -34 26 -39 19 -43 M30 -33 L21 -34 M33 -27 L25 -23 M43 -23 C43 -35 47 -41 52 -46 M45 -34 L54 -36" stroke="#78350f" stroke-width="3" stroke-linecap="round" fill="none"/>
+                            <ellipse cx="31" cy="-19" rx="7" ry="3.6" fill="#c98a4b" transform="rotate(-32 31 -19)"/>
+                            <ellipse cx="41" cy="-16" rx="11.5" ry="8" fill="#a96a35" transform="rotate(-18 41 -16)"/>
+                            <ellipse cx="51" cy="-12" rx="6.5" ry="4.6" fill="#d9a05f"/>
+                            <circle cx="57" cy="-13" r="3.4" fill="#dc2626" stroke="#fff" stroke-width="1"/>
+                            <circle cx="43" cy="-18" r="1.9" fill="#1f2937"/>
+                            <path d="M27 -6 Q34 2 30 10" stroke="#b91c1c" stroke-width="5" fill="none" stroke-linecap="round"/>
+                            <circle class="xmas-bell" cx="30" cy="8" r="4.2" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>
+                        </g>
+                    </defs>
+                    <path d="M128 60 Q176 44 214 52 M128 64 Q238 40 278 44 M128 68 Q292 52 340 56" stroke="#d4af37" stroke-width="2" stroke-dasharray="5 4" fill="none" opacity=".9"/>
+                    <use href="#xmas-deer" transform="translate(188 52) scale(.9)"/>
+                    <use href="#xmas-deer" transform="translate(252 42) scale(1.02)"/>
+                    <use href="#xmas-deer" transform="translate(314 54) scale(.88)"/>
+                    <g>
+                        <rect x="20" y="38" width="24" height="22" rx="3" fill="#166534" stroke="#fff" stroke-width="1.4"/>
+                        <path d="M32 38v22M20 49h24" stroke="#f59e0b" stroke-width="3"/>
+                        <rect x="38" y="28" width="19" height="17" rx="3" fill="#d4af37" stroke="#fff" stroke-width="1.4"/>
+                        <path d="M47.5 28v17M38 36.5h19" stroke="#b91c1c" stroke-width="3"/>
+                        <path d="M58 44 Q50 74 66 84 L96 84 Q106 62 92 44 Q75 34 58 44Z" fill="#b91c1c"/>
+                        <path d="M60 66h42" stroke="#1f2937" stroke-width="7"/>
+                        <rect x="76" y="62" width="10" height="8" rx="2" fill="#f59e0b"/>
+                        <circle cx="78" cy="34" r="13" fill="#f2c49b"/>
+                        <path d="M64 38 Q66 58 78 62 Q90 58 92 38 Q86 46 78 46 Q70 46 64 38Z" fill="#ffffff"/>
+                        <path d="M63 30 Q66 12 86 14 Q98 16 100 8 Q104 20 94 27 Q78 20 63 30Z" fill="#dc2626"/>
+                        <circle cx="100" cy="9" r="5" fill="#ffffff"/>
+                        <path d="M63 30 Q78 22 93 28" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <circle cx="73" cy="33" r="1.8" fill="#1f2937"/><circle cx="84" cy="33" r="1.8" fill="#1f2937"/>
+                        <circle cx="78.5" cy="38" r="2.6" fill="#e58e7a"/>
+                        <path d="M92 52 Q108 50 116 58" stroke="#b91c1c" stroke-width="9" fill="none" stroke-linecap="round"/>
+                        <circle cx="118" cy="59" r="5.5" fill="#166534" stroke="#fff" stroke-width="1.2"/>
+                    </g>
+                    <path d="M16 64 Q12 90 44 92 L112 92 Q134 90 138 64 L124 58 Q120 76 100 78 L42 78 Q26 76 25 58 Z" fill="#b91c1c" stroke="#d4af37" stroke-width="2.4" stroke-linejoin="round"/>
+                    <circle class="xmas-bell" cx="44" cy="85" r="3.6" fill="#f59e0b"/><circle class="xmas-bell" cx="78" cy="87" r="3.6" fill="#ffffff"/>
+                    <circle class="xmas-bell" cx="112" cy="85" r="3.6" fill="#22c55e"/>
+                    <path d="M34 92 L28 102 M112 92 L118 102" stroke="#d4af37" stroke-width="3.4" stroke-linecap="round"/>
+                    <path d="M10 104 Q72 114 146 102 Q156 100 154 92" stroke="#d4af37" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <path class="xmas-bell" d="M150 26l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fbbf24"/>
+                    <path class="xmas-bell" d="M226 14l1.7 4.2 4.2 1.7-4.2 1.7L226 26l-1.7-4.4-4.2-1.7 4.2-1.7z" fill="#ffffff"/>
+                </svg>
+                </div>
+            </div>
             <!-- /XMAS 2026 hero decor -->
             <div class="absolute inset-0 z-0">
                 <video autoplay loop muted playsinline poster="images/demo-can-ho.jpg" class="w-full h-full object-cover">
@@ -395,9 +561,9 @@
                         <div class="relative z-10 max-w-7xl mx-auto px-6 w-full flex flex-col items-center text-center mt-20">
                 <!-- XMAS 2026: badge + lời chúc (không hứa khuyến mãi) -->
                 <div id="xmas-hero-badge" class="xmas-only xmas-only-flex mb-5">
-                    <i class="fa-solid fa-tree"></i>
+                    <i class="fa-solid fa-tree"></i><i class="fa-solid fa-gift"></i>
                     <span class="lang-text" data-vi="Giáng Sinh 2026" data-en="Christmas 2026">Giáng Sinh 2026</span>
-                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-candy-cane"></i><i class="fa-solid fa-star"></i>
                 </div>
                 <p id="xmas-hero-wish" class="xmas-only lang-text text-base md:text-lg mb-6 max-w-2xl" data-vi="Chúc anh chị một mùa Giáng Sinh ấm áp trong ngôi nhà thông minh." data-en="Wishing you a warm Christmas in your smart home.">Chúc anh chị một mùa Giáng Sinh ấm áp trong ngôi nhà thông minh.</p>
                 <!-- /XMAS 2026 badge -->
@@ -792,6 +958,10 @@
                             <span class="text-2xl font-extrabold text-gray-900 tracking-wide drop-shadow-sm">Otiz<span class="text-cyan-600">Smarthome</span></span>
                         </a>
                         <p class="text-gray-600 font-medium text-sm">otizsmarthome.io.vn &copy; 2026. All rights reserved.</p>
+                        <!-- XMAS 2026: hàng icon Noel ở footer, tự ẩn hết mùa -->
+                        <div id="xmas-footer-icons" class="xmas-only xmas-only-flex" aria-hidden="true">
+                            <i class="fa-solid fa-tree"></i><i class="fa-solid fa-gift"></i><i class="fa-solid fa-candy-cane"></i><i class="fa-solid fa-snowflake"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-bell"></i>
+                        </div>
                     </div>
 
                     <div class="flex flex-col gap-3 text-gray-800 font-bold">
@@ -3321,6 +3491,38 @@
                     garland.appendChild(b);
                 }
             }
+            // Tuần lộc chở ông già Noel: chạy lần đầu sau 3,5 giây cho dễ thấy khi xem trước,
+            // sau đó mỗi ~28 giây một lượt 9 giây, đổi chiều qua lại. Nút tắt tuyết tắt luôn tuần lộc.
+            var sleigh = document.getElementById('xmas-sleigh');
+            var sleighReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var sleighEnabled = !sleighReduced, sleighTimer = null, sleighLtr = true;
+            function sleighSchedule(delay) {
+                clearTimeout(sleighTimer);
+                if (!sleigh || !sleighEnabled) return;
+                sleighTimer = setTimeout(sleighRun, delay);
+            }
+            function sleighRun() {
+                if (!sleigh || !sleighEnabled) return;
+                if (document.hidden) { sleighSchedule(5000); return; }
+                sleigh.classList.remove('run-ltr', 'run-rtl');
+                void sleigh.offsetWidth;
+                sleigh.classList.add(sleighLtr ? 'run-ltr' : 'run-rtl');
+                sleighLtr = !sleighLtr;
+                sleighSchedule(28000);
+            }
+            if (sleigh) sleigh.addEventListener('animationend', function () {
+                sleigh.classList.remove('run-ltr', 'run-rtl');
+            });
+            function setSleigh(on) {
+                sleighEnabled = !!on && !sleighReduced;
+                if (!sleighEnabled) {
+                    clearTimeout(sleighTimer);
+                    if (sleigh) sleigh.classList.remove('run-ltr', 'run-rtl');
+                } else {
+                    sleighSchedule(2500);
+                }
+            }
+            sleighSchedule(3500);
             // Tuyết rơi canvas: nhẹ trên mobile, tắt khi prefers-reduced-motion,
             // tạm dừng khi tab ẩn, nút góc dưới trái bật/tắt thủ công.
             var canvas = document.getElementById('xmas-snow');
@@ -3372,7 +3574,7 @@
                 if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = null; }
                 else if (running && !raf) raf = requestAnimationFrame(frame);
             });
-            if (toggle) toggle.addEventListener('click', function () { setSnow(!running); });
+            if (toggle) toggle.addEventListener('click', function () { setSnow(!running); setSleigh(running); });
             setSnow(running);
         })();
     </script>
