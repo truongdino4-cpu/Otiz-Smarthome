@@ -251,7 +251,7 @@
            đui đèn nhỏ, bóng thủy tinh có điểm sáng phản chiếu + quầng sáng mềm.
            Mỗi bóng tự đổi màu luân phiên đỏ/vàng/xanh lá/xanh dương/hồng/tím,
            lệch pha nhau như đèn nháy thật, sáng tối nhịp nhàng, không gắt. */
-        #xmas-garland { position: absolute; top: 72px; left: 0; right: 0; height: 62px; z-index: 20;
+        #xmas-garland { position: absolute; top: 76px; left: 0; right: 0; height: 62px; z-index: 20;
             display: none; pointer-events: none; overflow: visible; }
         html.xmas-on #xmas-garland { display: block; }
         #xmas-garland svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -299,7 +299,7 @@
         @media (max-width: 1024px) { .xmas-decor-item { width: calc(var(--w, 72px) * .78); opacity: .95; } }
         @media (max-width: 768px) {
             #xmas-wreath { width: 78px; height: 78px; top: 92px; right: 10px; opacity: .95; }
-            #xmas-garland { top: 66px; }
+            #xmas-garland { top: 70px; }
             .xmas-decor-item { width: calc(var(--w, 72px) * .56); opacity: .92; }
             html.xmas-on .xmas-decor-extra { display: none !important; }
             .xmas-decor-l { left: 6px !important; } .xmas-decor-r { right: 6px !important; } }
@@ -310,7 +310,7 @@
             backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
             border-bottom: 1px solid rgba(212,175,55,.55) !important;
             box-shadow: 0 14px 36px rgba(3,32,22,.45), inset 0 1px 0 rgba(255,255,255,.16) !important;
-            padding-top: 1.7rem; overflow: visible; }
+            padding-top: 1.95rem; overflow: visible; }
         html.xmas-on #navbar:hover {
             background: linear-gradient(92deg, rgba(6,46,31,.97) 0%, rgba(10,74,45,.95) 42%, rgba(13,58,84,.96) 100%) !important; }
         html.xmas-on #navbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
@@ -318,9 +318,10 @@
         html.xmas-on .xmas-logo-main { color: #ffffff !important; position: relative; display: inline-block;
             text-shadow: 0 2px 12px rgba(0,0,0,.45); }
         html.xmas-on .xmas-logo-sub { color: #fcd34d !important; text-shadow: 0 2px 10px rgba(0,0,0,.4); }
-        /* Mũ Giáng Sinh đội lệch trên chữ O của OTIZ, chóp mũ quay sang trái */
-        #xmas-santa-hat { position: absolute; z-index: 2; width: 1.22em; height: auto;
-            left: -.13em; top: -.6em; transform: rotate(13deg) scaleX(-1); pointer-events: none;
+        /* Mũ Giáng Sinh đội lệch trên chữ O của OTIZ, nghiêng trái 30 độ,
+           nhấc lên để viền lông chỉ chạm nhẹ đỉnh chữ O, không đè che chữ */
+        #xmas-santa-hat { position: absolute; z-index: 2; width: 1.12em; height: auto;
+            left: -.02em; top: -.72em; transform: rotate(30deg) scaleX(-1); pointer-events: none;
             filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
         html.xmas-on #navbar a.lang-text { color: #ffffff !important; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
         html.xmas-on #navbar a.lang-text:hover { color: #fde68a !important; }
