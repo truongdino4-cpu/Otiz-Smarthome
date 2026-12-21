@@ -3520,6 +3520,8 @@
                 // Hình ảnh (3 ảnh tự động theo chuẩn tên tiếng Anh hoặc mảng images tùy chỉnh)
                 if (!preserveSelections) {
                     const imgArr = prodObj.images ? prodObj.images : [`${baseNameFile}.png`, `${baseNameFile}-2.png`, `${baseNameFile}-3.png`];
+                    // Ảnh chính Để Bàn dùng chung ảnh S1 Plus như lưới sản phẩm (không có file desktop riêng).
+                    if (imgArr[0] === 'hub-s1-plus-desktop.png') imgArr[0] = 'hub-s1-plus.png';
                     const mainImg = document.getElementById('pd-main-img');
                     mainImg.src = `images/${imgArr[0]}`;
                     mainImg.onerror = function() {
